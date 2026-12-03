@@ -28,7 +28,7 @@ const HERO = `<!-- ═══ HERO v2 ═══ -->
     <div class="hero-v2-grid">
 
       <div class="hv2-copy">
-        <span class="hv2-kicker"><span class="pulse" aria-hidden="true"></span> פנוי לשיחת ייעוץ · ללא עלות</span>
+        <span class="hv2-kicker"><span class="pulse" aria-hidden="true"></span> שיחת היכרות בלי התחייבות</span>
 
         <h1>
           ייעוץ משכנתאות.
