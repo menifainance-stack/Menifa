@@ -1060,7 +1060,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       <div class="drawer-hero-cta">
         <div class="eyebrow">פנוי עכשיו</div>
         <h3>שיחת ייעוץ — חינם וללא התחייבות</h3>
-        <p>שיחת היכרות בלי התחייבות — בלי הבטחה מראש</p>
+        <p>שיחת היכרות בלי התחייבות</p>
         <div class="btn-row">
           <a href="tel:052-4502821">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.27 1.06l-2 1.69a11 11 0 005.62 5.62l1.69-2a1 1 0 011.06-.27l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
