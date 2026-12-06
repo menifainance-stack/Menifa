@@ -172,6 +172,26 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .sheetacts{display:flex;gap:8px;margin-top:14px}
 .sheetacts .btn{flex:1}
 
+
+/* social preview */
+.social{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:start}
+.cover{width:112px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line);position:relative;display:flex;align-items:flex-end}
+.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover .ph{padding:8px;font-size:11px;font-weight:800;line-height:1.35;color:var(--gold2)}
+.cover .ph small{display:block;color:var(--dim);font-weight:500;margin-top:4px}
+.cover .grid{position:absolute;inset-inline:0;top:12.5%;bottom:12.5%;border-block:1px dashed rgba(255,255,255,.35);pointer-events:none}
+.ig{font-size:13.5px;line-height:1.55;min-width:0}
+.ig .who{font-weight:800;font-size:13px;margin-bottom:2px}
+.ig .who span{color:var(--muted);font-weight:500}
+.ig .cap{white-space:pre-wrap;word-break:break-word;max-height:7.6em;overflow:hidden;position:relative}
+.ig .cap.open{max-height:none}
+.ig .morebtn{color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
+.ig .fc{margin-top:8px;background:var(--bg2);border-radius:10px;padding:7px 9px;font-size:12.5px;white-space:pre-wrap}
+.ig .fc b{display:block;font-size:11px;color:var(--muted)}
+.nets{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.net{font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.net.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:12px;max-width:520px;margin:0 auto;z-index:50;background:var(--ok);color:#06231A;font-weight:700;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateY(-220%);visibility:hidden;transition:transform .25s,visibility .25s}
 .toast.on{transform:none;visibility:visible}
@@ -274,7 +294,7 @@ $("#lf").addEventListener("submit",async ev=>{
 /* ---------- data ---------- */
 const visible=()=>{const t=todayISO();return rows.filter(r=>r.date>=t).sort((a,b)=>a.date.localeCompare(b.date))};
 const row=d=>rows.find(r=>r.date===d);
-const hash=r=>JSON.stringify([r.status,r.fix_stage,r.script,r.script_new,r.audio_rev,r.audio_path,r.fix_error,r.fix_note,r.topic,r.hook]);
+const hash=r=>JSON.stringify([r.caption,r.first_comment,r.yt_title,r.cover_path,r.metricool,r.status,r.fix_stage,r.script,r.script_new,r.audio_rev,r.audio_path,r.fix_error,r.fix_note,r.topic,r.hook]);
 const isFixing=r=>r&&["received","script_ready","voicing","waiting_claude"].includes(r.fix_stage);
 
 async function load(first){
@@ -372,6 +392,10 @@ function renderCard({dir,keepScroll}={}){
       ${canEdit?`<div class="hint">👆 מילה נשמעת לא טוב? הקש עליה ותקן את ההגייה.</div>`:""}
       ${pq.length?`<div class="track" style="margin-top:8px"><h4>🗣️ ${pq.length} תיקוני הגייה מוכנים לשליחה</h4><p>${pq.map(x=>esc(x.word)+" ← "+esc(x.spoken)).join(" · ")}</p><div class="edbar"><button class="tbtn gold" data-a="sendpron">שלח והפק קול מחדש</button><button class="tbtn" data-a="clearpron">נקה</button></div></div>`:""}</div>
     </div>
+    <div class="sec">
+      <div class="sech"><h3>איך זה ייראה ברשתות</h3>${canEdit?`<div class="tools"><button class="tbtn" data-a="post">✏️ כיתוב ותגובה</button></div>`:""}</div>
+      ${socialHTML(r)}
+    </div>
     ${r.summary||srcs?`<details class="more"><summary>הנתונים והמקורות</summary>${r.summary?`<p class="small">${esc(r.summary)}</p>`:""}${srcs?`<ul class="src">${srcs}</ul>`:""}</details>`:""}
     ${r.virality&&(bm||r.virality.takeaways)?`<details class="more"><summary>📈 למה זה יכול להתפוצץ</summary>${bm?`<ul class="src">${bm}</ul>`:""}${r.virality.takeaways?`<p class="small"><b>מה לוקחים:</b> ${esc(r.virality.takeaways)}</p>`:""}${r.virality.our_edge?`<p class="small"><b>היתרון שלנו:</b> ${esc(r.virality.our_edge)}</p>`:""}</details>`:""}
   </article>`;
@@ -447,6 +471,8 @@ document.addEventListener("click",async e=>{
   if(a==="approve")return approve();
   if(a==="unapprove")return act("unapprove",{},"האישור בוטל");
   if(a==="swap")return openSwap();
+  if(a==="post")return openPost();
+  if(a==="capmore"){const c=$("#cap");if(c){c.classList.toggle("open");b.textContent=c.classList.contains("open")?"פחות":"עוד…"}return}
   if(a==="sendpron")return sendPron();
   if(a==="clearpron"){delete pronQueue[cur];renderCard({keepScroll:true});return}
 });
@@ -492,6 +518,36 @@ function startEdit(){
     const ok=await act("edit",{script:v,fix_pron:pron},"✓ נשמר. הקול החדש בהכנה");
     if(ok){localStorage.removeItem("studio-draft-"+date);delete pronQueue[date];load()}else delete optimistic[date];
   };
+}
+
+
+/* ---------- social preview (cover + caption + first comment + networks) ---------- */
+const NETS=[["instagram","אינסטגרם + אלי"],["facebook","פייסבוק"],["tiktok","טיקטוק"],["youtube","יוטיוב Shorts"],["gmb","Google"]];
+function socialHTML(r){
+  const coverSrc=r.cover_path?`/api/studio/cover?date=${encodeURIComponent(r.date)}&v=${encodeURIComponent(r.cover_rev||r.cover_path)}`:"";
+  const cap=r.caption||"";
+  const fc=r.first_comment||defaultComment(r);
+  const posted=r.metricool&&r.metricool.networks?new Set(r.metricool.networks):null;
+  return `<div class="social">
+    <div class="cover">${coverSrc?`<img src="${coverSrc}" alt="קאבר" loading="lazy" onerror="this.remove()"><div class="grid" title="מה שרואים בגריד"></div>`:`<div class="ph">${esc(r.hook||r.topic)}<small>הקאבר לגריד נוצר בהפקה</small></div>`}</div>
+    <div class="ig"><div class="who">tamirgarame <span>· eli.yaish</span></div>
+      ${cap?`<div class="cap" id="cap">${esc(cap)}</div><button class="morebtn" data-a="capmore">עוד…</button>`:`<div class="cap" style="color:var(--dim)">הכיתוב ייכתב עם התסריט</div>`}
+      <div class="fc"><b>💬 תגובה ראשונה</b>${esc(fc)}</div>
+    </div></div>
+    <div class="nets">${NETS.map(([k,l])=>`<span class="net ${posted?(posted.has(k)?"on":""):"on"}">${posted&&posted.has(k)?"✓ ":""}${l}</span>`).join("")}${r.yt_title?`<span class="net">🎬 ${esc(r.yt_title)}</span>`:""}</div>`;
+}
+function defaultComment(r){return (r.comment_word?`כתבו "${r.comment_word}" ואשלח לכם בפרטי 👇\n\n`:"")+"מעדיפים לדבר? שיחת אפיון ללא עלות: 052-4502821"}
+function openPost(){
+  const r=row(cur);if(!r)return;
+  openSheet(`<h3>כיתוב, תגובה ראשונה וכותרת</h3><p>נשמר מיד. הקול לא משתנה.</p>
+    <label>כיתוב לפוסט</label><textarea id="cIn" style="min-height:200px">${esc(r.caption||"")}</textarea>
+    <label>תגובה ראשונה (אינסטגרם)</label><textarea id="fIn">${esc(r.first_comment||defaultComment(r))}</textarea>
+    <label>כותרת ליוטיוב ולטיקטוק</label><input id="yIn" maxlength="100" value="${esc(r.yt_title||"")}" placeholder="${esc((r.hook||r.topic||"").slice(0,90))}">
+    <div class="sheetacts"><button class="btn btn-gold" id="cSave">שמור עכשיו</button><button class="btn btn-soft" id="cNo">ביטול</button></div>`);
+  $("#cNo").onclick=closeSheet;
+  $("#cSave").onclick=async()=>{const caption=$("#cIn").value,first_comment=$("#fIn").value,yt_title=$("#yIn").value;closeSheet();
+    const rr=row(cur);Object.assign(rr,{caption,first_comment,yt_title});renderCard({keepScroll:true});
+    await act("post",{caption,first_comment,yt_title},"✓ הכיתוב נשמר")};
 }
 
 /* ---------- sheets ---------- */
@@ -544,6 +600,8 @@ $("#infoBtn").onclick=()=>openSheet(`<h3>איך זה עובד</h3>
   <p>✏️ ערוך טקסט: משנים את התסריט ישירות, והשמירה מיידית. הקול נוצר מחדש ברקע.</p>
   <p>✓ אשר: הריל יופק ויעלה בשעה שנקבעה, ואפשר לבטל עד ההפקה. אחרי אישור עוברים אוטומטית לתוכן הבא.</p>
   <p>↔ החלקה ימינה ושמאלה עוברת בין הימים.</p>
+  <p>📱 בכל תוכן רואים את הקאבר לגריד, הכיתוב והתגובה הראשונה, ואפשר לערוך אותם מיד.</p>
+  <p>🚀 אחרי אישור: הריל מופק ומתוזמן ב־Metricool לאינסטגרם (עם אלי כשותף), פייסבוק, טיקטוק, יוטיוב Shorts ו־Google.</p>
   <p style="color:var(--dim)">שעות פרסום: א׳–ה׳ 19:27 · שישי 14:27 · מוצ״ש 20:27</p>
   <div class="sheetacts"><button class="btn btn-gold" onclick="closeSheet()">הבנתי</button></div>`);
 

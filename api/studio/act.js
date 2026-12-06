@@ -34,6 +34,15 @@ module.exports = async (req, res) => {
       Object.assign(d, { script: sc, status: "changes", fix_stage: "received", fix_content: "", fix_pron: fp, fix_sent_at: now(),
         fix_error: "", fix_note: "", script_new: "", pron_map: [], history: hist, decided_at: now() });
       msg = `studio: direct script edit ${date}`;
+    } else if (b.action === "post") {
+      // Caption / first comment / YouTube title: saved at once, no new voice, status unchanged.
+      const hist = d.history || [];
+      const before = { caption: d.caption || "", first_comment: d.first_comment || "", yt_title: d.yt_title || "" };
+      if (typeof b.caption === "string") d.caption = b.caption.trim().slice(0, 2200);
+      if (typeof b.first_comment === "string") d.first_comment = b.first_comment.trim().slice(0, 1000);
+      if (typeof b.yt_title === "string") d.yt_title = b.yt_title.trim().slice(0, 100);
+      hist.push({ at: now(), post_edit: true, before, by: "עריכת כיתוב בדשבורד" });
+      d.history = hist; msg = `studio: caption edit ${date}`;
     } else if (b.action === "unapprove") {
       if (d.status !== "approved") return res.status(409).json({ error: "state", doc: d });
       Object.assign(d, { status: "pending", decided_at: now() }); msg = `studio: undo approve ${date}`;
