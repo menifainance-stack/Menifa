@@ -24,6 +24,19 @@ module.exports = async (req, res) => {
       Object.assign(d, { status: "changes", fix_stage: "received", fix_content: fc, fix_pron: fp, fix_sent_at: now(),
         fix_error: "", fix_note: "", script_new: "", pron_map: [], decided_at: now() });
       msg = `studio: correction ${date}`;
+    } else if (b.action === "edit") {
+      // Direct text edit: the new script is saved at once; the voice worker (fix_stage "received") re-voices it in the background.
+      const sc = String(b.script || "").trim().slice(0, 3000);
+      const fp = String(b.fix_pron || "").slice(0, 1000);
+      if (sc.length < 40) return res.status(400).json({ error: "short" });
+      const hist = d.history || [];
+      hist.push({ at: now(), edit: true, before: d.script || "", fix_pron: fp, by: "עריכה ישירה בדשבורד" });
+      Object.assign(d, { script: sc, status: "changes", fix_stage: "received", fix_content: "", fix_pron: fp, fix_sent_at: now(),
+        fix_error: "", fix_note: "", script_new: "", pron_map: [], history: hist, decided_at: now() });
+      msg = `studio: direct script edit ${date}`;
+    } else if (b.action === "unapprove") {
+      if (d.status !== "approved") return res.status(409).json({ error: "state", doc: d });
+      Object.assign(d, { status: "pending", decided_at: now() }); msg = `studio: undo approve ${date}`;
     } else return res.status(400).json({ error: "action" });
     const w = await writeJson(path, d, cur.sha, msg);
     if (w.ok) return res.status(200).json({ ok: true, doc: d });
