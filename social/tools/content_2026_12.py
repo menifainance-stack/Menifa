@@ -3,7 +3,7 @@
 # Built from live research saved in social/research/2026-12.md (Facebook community hunt 30.10.2026,
 # Instagram competitor scan, BoI directives 329/451 read directly, news check). Every item carries
 # src and conf (1-10). Worked examples are computed in Python and say "להמחשה".
-# The 23.11.2026 rate decision is NOT known at writing time, so no slide states a current rate.
+# ההחלטה ב-23.11.2026 הותירה את הריבית ללא שינוי, 3.25%. ההחלטה הבאה ב-04.01.2027.
 STYLE = "templates"
 PHOTO = "assets/tamir_cut.png"  # Tamir on every hook slide (request 01.11.2026)
 DIS = "מידע כללי בלבד, לא ייעוץ משפטי או ייעוץ מס."
