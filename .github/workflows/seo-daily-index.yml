@@ -2,7 +2,7 @@ name: SEO — אינדוקס יומי (Search Console + IndexNow)
 
 # רץ כל בוקר, גם כשלא היה push:
 # 1. מגיש את sitemap-index.xml ל-Google Search Console דרך ה-API
-#    (דורש את הסוד GSC_SERVICE_ACCOUNT_JSON; בלעדיו השלב מדלג).
+#    (OAuth: GSC_OAUTH_CLIENT_ID/_SECRET/_REFRESH_TOKEN, או GSC_SERVICE_ACCOUNT_JSON; בלי הרשאה מדלג).
 # 2. דוחף את כל כתובות ה-sitemap ל-IndexNow (Bing, Yandex, Seznam, Naver).
 #
 # הערה: "Request Indexing" לכתובת בודדת קיים בגוגל רק בממשק הידני.
@@ -35,6 +35,9 @@ jobs:
         continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
         run: |
           if [ -n "$GSC_SERVICE_ACCOUNT_JSON" ]; then
             pip install --quiet google-auth requests
@@ -48,7 +51,14 @@ jobs:
         continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-        run: python3 tools/gsc_export_performance.py
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
+        run: |
+          if [ -n "$GSC_SERVICE_ACCOUNT_JSON" ] && [ -z "$GSC_OAUTH_REFRESH_TOKEN" ]; then
+            pip install --quiet google-auth requests
+          fi
+          python3 tools/gsc_export_performance.py
 
       - name: שמירת פירוט השאילתות כ-artifact פרטי
         uses: actions/upload-artifact@v4

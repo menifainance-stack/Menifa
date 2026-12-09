@@ -8,8 +8,8 @@ gsc_export_performance.py — מושך מ-Google Search Console את נתוני 
 כך המשימות הקבועות של Claude מקבלות נתון אמיתי על המיקום בגוגל
 בלי גישה ישירה ל-Search Console.
 
-משתמש באותו סוד כמו gsc_submit_sitemap.py: GSC_SERVICE_ACCOUNT_JSON.
-בלי הסוד הסקריפט מדלג ויוצא ב-0.
+הרשאה: GSC_OAUTH_CLIENT_ID + GSC_OAUTH_CLIENT_SECRET + GSC_OAUTH_REFRESH_TOKEN
+(scope webmasters.readonly), ואם חסרים, GSC_SERVICE_ACCOUNT_JSON. בלי הרשאה מדלג ויוצא ב-0.
 """
 
 import csv
@@ -23,7 +23,7 @@ import urllib.request
 _TOOLS = os.path.dirname(os.path.abspath(__file__))
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
-from gsc_submit_sitemap import access_token, find_property, API  # noqa: E402
+from gsc_submit_sitemap import get_token, find_property, API  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(_TOOLS), "docs", "seo", "gsc")
 # הריפו ציבורי: לפי דף + סיכומים נשמרים בריפו; פירוט לפי שאילתה (מידע
@@ -42,11 +42,10 @@ def query(token, prop, start, end, dim, limit=250):
 
 
 def main():
-    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
-    if not raw:
-        print("GSC_SERVICE_ACCOUNT_JSON לא מוגדר — מדלג על ייצוא נתוני Search Console.")
+    token = get_token()
+    if not token:
+        print("אין הרשאת Search Console (OAuth או GSC_SERVICE_ACCOUNT_JSON) — מדלג על ייצוא.")
         return 0
-    token = access_token(json.loads(raw))
     prop = find_property(token)
     os.makedirs(OUT, exist_ok=True)
     end = dt.date.today() - dt.timedelta(days=3)  # הנתונים בגוגל מתעכבים כ-2–3 ימים

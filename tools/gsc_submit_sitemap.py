@@ -38,6 +38,34 @@ SCOPE = "https://www.googleapis.com/auth/webmasters"
 API = "https://www.googleapis.com/webmasters/v3"
 
 
+def oauth_env():
+    """GSC_OAUTH_CLIENT_ID / _SECRET / _REFRESH_TOKEN: OAuth עם החשבון של תמיר."""
+    keys = ("GSC_OAUTH_CLIENT_ID", "GSC_OAUTH_CLIENT_SECRET", "GSC_OAUTH_REFRESH_TOKEN")
+    vals = [os.environ.get(k, "").strip() for k in keys]
+    return vals if all(vals) else None
+
+
+def oauth_access_token(client_id, client_secret, refresh_token):
+    body = urllib.parse.urlencode({
+        "client_id": client_id, "client_secret": client_secret,
+        "refresh_token": refresh_token, "grant_type": "refresh_token"}).encode()
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body,
+                                 method="POST")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode())["access_token"]
+
+
+def get_token():
+    """OAuth אם שלושת הסודות קיימים, אחרת Service Account. None = אין הרשאה."""
+    oauth = oauth_env()
+    if oauth:
+        return oauth_access_token(*oauth)
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
+    if raw:
+        return access_token(json.loads(raw))
+    return None
+
+
 def access_token(info):
     from google.oauth2 import service_account
     from google.auth.transport.requests import Request
@@ -68,11 +96,10 @@ def find_property(token):
 
 
 def main():
-    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
-    if not raw:
-        print("GSC_SERVICE_ACCOUNT_JSON לא מוגדר — מדלג על הגשה ל-Search Console.")
+    token = get_token()
+    if not token:
+        print("אין הרשאת Search Console (OAuth או GSC_SERVICE_ACCOUNT_JSON) — מדלג על הגשה.")
         return 0
-    token = access_token(json.loads(raw))
     prop = find_property(token)
     enc_prop = urllib.parse.quote(prop, safe="")
     for sitemap in SITEMAPS:
