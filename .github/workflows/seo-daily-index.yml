@@ -32,6 +32,7 @@ jobs:
           python-version: '3.12'
 
       - name: הגשת sitemap ל-Google Search Console
+        continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -44,6 +45,7 @@ jobs:
         run: python3 tools/push_indexnow.py
 
       - name: ייצוא נתוני ביצועים מ-Search Console
+        continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: python3 tools/gsc_export_performance.py
