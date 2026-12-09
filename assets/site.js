@@ -8,6 +8,8 @@
     phone: '052-4502821',
     // Lead webhook (e.g. Make.com custom webhook -> Google Sheets CRM). Empty = WhatsApp hand-off only.
     leadWebhook: 'https://hook.us2.make.com/9pclkzy81xfnlh1nfyista793l9hbdig',
+    // Meta Conversions API (scenario 7379937). Same body, fire-and-forget; Make sends Lead with eventID only when cookie_marketing=כן.
+    capiWebhook: 'https://hook.us2.make.com/hash85v8nzw6cwxma5d9l7tao957141o',
     // Tracking IDs load ONLY after the visitor consents to that category.
     // IDs are set in parts.py -> TRACKING and injected as window.MENIFA_TRACK
     ga4: (window.MENIFA_TRACK || {}).ga4 || 'G-8ZP1G2VP40', // statistics. Property 557328779.
@@ -665,6 +667,7 @@
         var body = new URLSearchParams();
         Object.keys(data).forEach(function (k) { var v = data[k]; body.append(k, Array.isArray(v) ? v.join(' | ') : (v === true ? 'כן' : v === false ? 'לא' : String(v == null ? '' : v))); });
         var done = false, t = setTimeout(function () { if (!done) { done = true; finish(false); } }, 6000);
+        if (CONFIG.capiWebhook && data.cookie_marketing === 'כן') { try { fetch(CONFIG.capiWebhook, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(body) }).catch(function () {}); } catch (er) {} }
         fetch(CONFIG.leadWebhook, { method: 'POST', mode: 'cors', keepalive: true, body: body })
           .then(function (res) {
             if (done) return;
