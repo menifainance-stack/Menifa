@@ -610,6 +610,13 @@
       return { now: '₪' + fmt(a), next: '₪' + fmt(b), freed: '₪' + fmt(a - b), cls: cmp,
         _note: 'מחשבון איחוד הלוואות: חוב ' + fmt(v.debt) + ' ₪. היום ' + v.cur + '% ל-' + v.curyears + ' שנים = ' + fmt(a) + ' ₪/חודש. אחרי ' + v.next + '% ל-' + v.nextyears + ' שנים = ' + fmt(b) + ' ₪/חודש' };
     },
+    hon: function (v) {
+      var base = Math.max(0, v.value * 0.5 - v.balance), max = Math.max(0, v.value * v.ltv / 100 - v.balance), extra = max - base;
+      var a = pmt(extra, v.bank, v.years), b = pmt(extra, v.nonbank, v.years), d = (b - a) * v.years * 12;
+      var cls = extra > 0 ? '<span class="pill ok">מימון בנקאי חוסך כ-' + fmt(d) + ' ₪ על ההון הנוסף</span>' : '<span class="pill mid">בתרחיש הזה אין הון נוסף מעל 50%</span>';
+      return { base: '₪' + fmt(base), max: '₪' + fmt(max), extra: '₪' + fmt(extra), cmp: extra > 0 ? '₪' + fmt(a) + ' מול ₪' + fmt(b) : '—', cls: cls,
+        _note: 'מחשבון חילוץ הון: נכס ' + fmt(v.value) + ' ₪, יתרת משכנתא ' + fmt(v.balance) + ' ₪, תרחיש מימון ' + v.ltv + '%. הון ב-50% = ' + fmt(base) + ' ₪, בתרחיש = ' + fmt(max) + ' ₪. על ההון הנוסף: בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש, ל-' + v.years + ' שנים' };
+    },
     shtei: function (v) {
       var single = [[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], [Infinity, 10]], additional = [[6055070, 8], [Infinity, 10]];
       var tax = function (p, b) { var t = 0, prev = 0; for (var k = 0; k < b.length; k++) { if (p > prev) t += (Math.min(p, b[k][0]) - prev) * b[k][1] / 100; prev = b[k][0]; } return t; };
