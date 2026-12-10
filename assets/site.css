@@ -697,3 +697,5 @@ img.avatar{display:block;object-fit:cover;object-position:50% 22%;padding:0;back
 @media (max-width:620px){.portrait-about{float:none;width:min(280px,80%);margin:0 auto 24px}}
 
 /* v16: Private Bank = full dramatic effects (rays, sweep, gold dust, fan glow) + refined extras */
+.form-note{font-size:.82rem;line-height:1.55;color:var(--muted);margin:0}
+.on-paper .form-note{color:var(--ink-soft)}
