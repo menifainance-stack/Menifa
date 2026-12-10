@@ -8,7 +8,7 @@
 - [x] Existing Menifa fonts/CSS/assets only (`assets/style.css`, `logo-nav.png`, `tamir-small.jpg` / `tamir-og.jpg`)
 - [x] Hero tints rotate among existing `t-blue` / `t-copper` / `t-green` / `t-turquoise` — **not** `t-purple`
 - [x] RTL article body, right-aligned hero (not a centered LP template)
-- [x] Photos from `/assets/` only; Hebrew alt on Tamir (`תמיר גרמה — יועץ משכנתאות מוסמך, מניפה פיננסית`)
+- [x] Photos from `/assets/` only; Hebrew alt on Tamir (`תמיר גרמה — יועץ משכנתאות, מניפה פיננסית`)
 - [x] No VR / full 3D / stock AI-art / glossy fake photos
 - [x] Homepage services: 4 existing cards + **plain text links** for the rest (no 12 identical icons)
 

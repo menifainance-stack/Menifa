@@ -1163,7 +1163,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
       <div class="drawer-footer">
         <p style="font-family: var(--font-display); font-size: 1rem; color: #fff; font-weight: 600;">מניפה פיננסית · תמיר גרמה</p>
-        <p>יועץ משכנתאות מוסמך · 10 שנות ניסיון</p>
+        <p>יועץ משכנתאות · 10 שנות ניסיון</p>
         <div class="drawer-social">
           <a href="mailto:menifainance@gmail.com" aria-label="אימייל">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>

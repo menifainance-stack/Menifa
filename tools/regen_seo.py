@@ -281,7 +281,7 @@ def build_rss(arts, limit=30):
            f'    <link>{SITE}/blog.html</link>\n'
            f'    <atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n'
            '    <description>מאמרים מעודכנים על משכנתאות בישראל — ריביות, מחזור, '
-           'תמהיל, מסלולים, שוק הדיור. תמיר גרמה, יועץ משכנתאות מוסמך.</description>\n'
+           'תמהיל, מסלולים, שוק הדיור. תמיר גרמה, יועץ משכנתאות.</description>\n'
            '    <language>he-IL</language>\n'
            '    <copyright>© מניפה פיננסית — תמיר גרמה</copyright>\n'
            '    <managingEditor>menifainance@gmail.com (תמיר גרמה)</managingEditor>\n'

@@ -140,7 +140,7 @@ const LEDGER = `<!-- ═══ LEDGER — same mortgage, two readings ═══ 
     <div class="tamir-grid">
 
       <div class="tamir-photo">
-        <img src="assets/images/tamir-large.jpg" alt="תמיר גרמה — יועץ משכנתאות מוסמך" width="800" height="826" loading="lazy" decoding="async">
+        <img src="assets/images/tamir-large.jpg" alt="תמיר גרמה — יועץ משכנתאות" width="800" height="826" loading="lazy" decoding="async">
         <div class="badge"><b><span data-count="500" data-suffix="+">0</span></b>תיקים שטופלו</div>
       </div>
 
@@ -154,7 +154,7 @@ const LEDGER = `<!-- ═══ LEDGER — same mortgage, two readings ═══ 
           משכנתא היא ההלוואה הכי גדולה בחיים שלכם. מגיע לכם מישהו שמסתכל עליה כמו על שלו.
         </blockquote>
         <div class="cred-row">
-          <span class="cred verified">יועץ משכנתאות מוסמך</span>
+          <span class="cred verified">יועץ משכנתאות</span>
           <a class="cred verified" href="https://hfca.org.il/userprofile/?id=1863" target="_blank" rel="noopener">חבר התאחדות יועצי המשכנתאות</a>
           <a class="cred" href="https://www.facebook.com/tamir.grama" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
