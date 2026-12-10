@@ -32,6 +32,27 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://menifa.org/machshevon-iskat-balon.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-iskat-balon.html"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-ihud-halvaot.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-ihud-halvaot.html"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-limkor-o-lehachzik.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-limkor-o-lehachzik.html"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/blog.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog.html"/>
     <lastmod>2026-10-16</lastmod>

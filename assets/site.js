@@ -597,6 +597,30 @@
       for (var k = 0; k < n; k++) { bal *= (1 + g); var p = pmt(bal, v.rate, (n - k) / 12); var intr = bal * i; paid += p; bal -= (p - intr); }
       return { total: '₪' + fmt(paid), extra: '₪' + fmt(paid - base * n) };
     },
+    balon: function (v) {
+      var gap = Math.max(0, v.price * (1 - v.paid / 100 - v.ltv / 100)), n = v.years * 12;
+      var a = pmt(gap, v.bank, v.years), b = pmt(gap, v.nonbank, v.years), d = b - a;
+      return { gap: '₪' + fmt(gap), bankm: '₪' + fmt(a), nbm: '₪' + fmt(b), diffm: '₪' + fmt(d), difft: '₪' + fmt(d * n),
+        _note: 'מחשבון עסקת בלון: דירה ' + fmt(v.price) + ' ₪, שולם ' + v.paid + '%, מימון בנקאי ' + v.ltv + '%, חסר ' + fmt(gap) + ' ₪ ל-' + v.years + ' שנים. בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש' };
+    },
+    ihud: function (v) {
+      var a = pmt(v.debt, v.cur, v.curyears), b = pmt(v.debt, v.next, v.nextyears);
+      var ia = a * v.curyears * 12 - v.debt, ib = b * v.nextyears * 12 - v.debt, di = ib - ia;
+      var cmp = di > 0 ? '<span class="pill mid">סך הריבית גבוה ב-' + fmt(di) + ' ₪, כי הפריסה ארוכה יותר</span>' : '<span class="pill ok">גם סך הריבית נמוך ב-' + fmt(-di) + ' ₪</span>';
+      return { now: '₪' + fmt(a), next: '₪' + fmt(b), freed: '₪' + fmt(a - b), cls: cmp,
+        _note: 'מחשבון איחוד הלוואות: חוב ' + fmt(v.debt) + ' ₪. היום ' + v.cur + '% ל-' + v.curyears + ' שנים = ' + fmt(a) + ' ₪/חודש. אחרי ' + v.next + '% ל-' + v.nextyears + ' שנים = ' + fmt(b) + ' ₪/חודש' };
+    },
+    shtei: function (v) {
+      var single = [[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], [Infinity, 10]], additional = [[6055070, 8], [Infinity, 10]];
+      var tax = function (p, b) { var t = 0, prev = 0; for (var k = 0; k < b.length; k++) { if (p > prev) t += (Math.min(p, b[k][0]) - prev) * b[k][1] / 100; prev = b[k][0]; } return t; };
+      var extra = tax(v.newprice, additional) - tax(v.newprice, single);
+      var flow = v.rent * (1 - v.costs / 100) - v.pay, gain = v.value * (Math.pow(1 + v.growth / 100, v.horizon) - 1);
+      var capcost = v.equity * v.rate / 100 * v.horizon;
+      var net = gain + flow * 12 * v.horizon - extra - capcost;
+      var cls = net > 0 ? '<span class="pill ok">בתרחיש הזה ההחזקה מובילה ב-' + fmt(net) + ' ₪</span>' : '<span class="pill bad">בתרחיש הזה המכירה עדיפה ב-' + fmt(-net) + ' ₪</span>';
+      return { flow: (flow < 0 ? '-₪' : '₪') + fmt(Math.abs(flow)), extra: '₪' + fmt(extra), capcost: '₪' + fmt(capcost), gain: '₪' + fmt(gain), cls: cls,
+        _note: 'מחשבון למכור או להחזיק: דירה קיימת ' + fmt(v.value) + ' ₪, שכירות ' + fmt(v.rent) + ' ₪, משכנתא עליה ' + fmt(v.pay) + ' ₪/חודש, דירה חדשה ' + fmt(v.newprice) + ' ₪, תוספת מס רכישה ' + fmt(extra) + ' ₪, אופק ' + v.horizon + ' שנים' };
+    },
     selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
   };
   $$('[data-calc]').forEach(function (box) {
@@ -609,6 +633,7 @@
         if (out) { var u = inp.getAttribute('data-unit') || ''; var val = parseFloat(inp.value); out.textContent = u === '₪' ? '₪' + fmt(val) : (u === '%' ? val.toFixed(2).replace(/\.?0+$/, '') + '%' : val + (u ? ' ' + u : '')); }
       });
       var r = fn(v);
+      if (r._note) { box.setAttribute('data-summary', r._note); delete r._note; }
       Object.keys(r).forEach(function (k) { var el = $('[data-out="' + k + '"]', box); if (el) { if (k === 'cls') el.innerHTML = r[k]; else el.textContent = r[k]; } });
     };
     $$('input', box).forEach(function (inp) { inp.addEventListener('input', run); });
@@ -640,6 +665,8 @@
       if (!/^0?5\d[-\s]?\d{3}[-\s]?\d{4}$/.test((data.phone || '').replace(/\s/g, '')) && !/^\+?972/.test(data.phone || '')) { err.textContent = 'נא למלא מספר נייד תקין, לדוגמה 050-1234567.'; $('[name=phone]', form).focus(); return; }
       if (!data.consent) { err.textContent = 'כדי שתמיר יוכל לחזור אליכם יש לאשר את מדיניות הפרטיות.'; $('[name=consent]', form).focus(); return; }
       err.textContent = '';
+      var calcBox = form.getAttribute('data-calc-note') && document.getElementById(form.getAttribute('data-calc-note'));
+      if (calcBox && calcBox.getAttribute('data-summary')) data.note = (data.note ? data.note + ' | ' : '') + calcBox.getAttribute('data-summary');
       data.page = location.pathname; data.source = form.getAttribute('data-lead'); data.ts = new Date().toISOString();
       data.form_version = 'site-v1';
       var ids = window.menifaIds ? window.menifaIds() : {};
