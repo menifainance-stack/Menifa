@@ -20,20 +20,51 @@
     "effectiveFromNote": "decisionDate is the BOI press-release date (https://www.boi.org.il/publications/pressreleases/01-09-26/), not the day the 3.25% rate takes effect. The previous window is valid through 2026-09-02 (BOI monetary tools: בתוקף עד 02/09/26). The new rate is effective 2026-09-03 (Bank Hapoalim: החל מ-3.9.2026). The live ticker must read: מאז ההחלטה מ-1.9.2026 · ההחלטה הבאה ב-4.1.2027, ולא ידוע מה תהיה. decisionDate and asOf record the 2026-11-23 hold at 3.25% (prime 4.75%). Do not copy decisionDate or GetInterest lastPublishedDate into the ticker label. A next business day after 2026-09-01 is 2026-09-02, which is the last day of the old window, not the start of the new rate. effectiveFrom is stored explicitly and must be checked against Hapoalim and https://www.boi.org.il/roles/markets/monetarytools/ before the weekly rate run rewrites the ticker."
   },
   "mortgageAverages": {
-    "periodMonth": "2026-09",
-    "periodLabelHe": "ספטמבר 2026",
-    "effectiveFrom": "2026-10-19",
+    "periodMonth": "2026-11",
+    "periodLabelHe": "נובמבר 2026",
+    "effectiveFrom": "2026-12-13",
     "sourceUrl": "https://www.boi.org.il/information/interestrates/mortgage/",
     "tracks": {
-      "klacApproxPercent": 4.55,
-      "cpiLinkedApproxPercent": 3.49,
-      "variable5yApproxPercent": null
+      "klacApproxPercent": 4.53,
+      "cpiLinkedApproxPercent": 3.32,
+      "variable5yApproxPercent": null,
+      "fixedUnlinkedPercent": 4.78,
+      "weightedNominalAllPercent": 4.42
     },
     "labelsHe": {
       "klacApproxPercent": "לא צמודות (כל המשכנתאות החדשות הלא צמודות, קבועה ומשתנה יחד)",
       "cpiLinkedApproxPercent": "צמודות למדד (כל המשכנתאות החדשות הצמודות, קבועה ומשתנה יחד)"
     },
-    "notesHe": "ממוצעים משוקללים להלוואות חדשות שפורסמו ע״י בנק ישראל לחודש ספטמבר 2026 (פרסום אחרון, דף בנק ישראל עודכן ב-18.10.2026, בתוקף מ-19.10.2026, חודש דיווח 30.09.2026). klacApproxPercent הוא שם מפתח היסטורי: 4.55% הוא עיגול של 4.545864869178216, ממוצע כל המשכנתאות הלא צמודות (קבועה ומשתנה יחד), לא ממוצע קל״צ בלבד. 3.49% הוא עיגול של 3.4909803402847603, ממוצע כל המשכנתאות הצמודות למדד. ריבית מדיניות/פריים אינן ממוצע חודש דיווח.",
-    "checkedAt": "2026-10-19"
+    "notesHe": "ממוצעים להלוואות חדשות לחודש נובמבר 2026, לפי נתוני בנק ישראל שפורסמו ב-13.12.2026. לא צמודות (קבועה ומשתנה יחד) 4.53% (אוקטובר 4.52%), צמודות למדד 3.32% (אוקטובר 3.36%), קבועה לא צמודה בלבד 4.78% (אוקטובר 4.72%), ריבית נומינלית משוקללת לכל המשכנתאות החדשות 4.42% (ללא שינוי מאוקטובר). מקורות משניים: funder.co.il/article/217706 (טבלאות 11.1-11.2 של בנק ישראל), kore.co.il/viewArticle/227600. הגישה הישירה לאתר בנק ישראל חסומה מסביבת העבודה, ולכן הנתונים לא נבדקו מול הטבלה המקורית. klacApproxPercent הוא שם מפתח היסטורי: זה ממוצע כל הלא צמודות, לא קל״צ בלבד.",
+    "checkedAt": "2026-12-15",
+    "secondarySources": [
+      "https://www.funder.co.il/article/217706",
+      "https://www.kore.co.il/viewArticle/227600",
+      "https://www.bizportal.co.il/realestates/news/article/20052706"
+    ]
+  },
+  "cpi": {
+    "month": "2026-11",
+    "indexPoints": 105.0,
+    "base": "ממוצע 2024=100",
+    "monthlyPercent": -0.2,
+    "annualPercent": 1.4,
+    "published": "2026-12-15",
+    "nextPublication": "2027-01-15",
+    "sources": [
+      "https://www.davar1.co.il/712854/",
+      "https://www.globes.co.il/finance/IndexPrice/begin.asp?lang=he"
+    ]
+  },
+  "housingPriceIndex": {
+    "period": "ספטמבר–אוקטובר 2026",
+    "monthlyPercent": 0.2,
+    "annualPercent": -0.7,
+    "newDwellingsMonthlyPercent": -0.7,
+    "published": "2026-12-15",
+    "sources": [
+      "https://www.davar1.co.il/712854/",
+      "https://www.kikar.co.il/economy/cbs-cpi-november-2026-housing-rent"
+    ]
   }
 }

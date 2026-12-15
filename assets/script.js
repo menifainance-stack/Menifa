@@ -256,17 +256,17 @@ fetchMarketData();
    klacApproxPercent is a legacy key name: BOI defines 4.55% as the average of ALL
    new non-indexed mortgages (fixed + variable), not fixed non-indexed only.
    cpiLinkedApproxPercent is the average of ALL new CPI-indexed mortgages.
-   September 2026 is the latest published reporting month (BOI page updated 2026-10-18).
+   November 2026 is the latest published reporting month (BOI data published 2026-12-13).
    ═══════════════════════════════════════════════════════════════ */
 const BOI_AVERAGES_JSON_PATH = 'assets/data/boi-mortgage-averages.json';
 const BOI_AVERAGES_FALLBACK = {
   mortgageAverages: {
-    periodMonth: '2026-09',
-    periodLabelHe: 'ספטמבר 2026',
+    periodMonth: '2026-11',
+    periodLabelHe: 'נובמבר 2026',
     sourceUrl: 'https://www.boi.org.il/information/interestrates/mortgage/',
     tracks: {
-      klacApproxPercent: 4.55,
-      cpiLinkedApproxPercent: 3.49,
+      klacApproxPercent: 4.53,
+      cpiLinkedApproxPercent: 3.32,
       variable5yApproxPercent: null
     }
   }
