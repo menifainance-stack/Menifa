@@ -23,7 +23,7 @@ import urllib.request
 _TOOLS = os.path.dirname(os.path.abspath(__file__))
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
-from gsc_submit_sitemap import get_token, find_property, API  # noqa: E402
+from gsc_submit_sitemap import get_token, find_property, call, API  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(_TOOLS), "docs", "seo", "gsc")
 # הריפו ציבורי: לפי דף + סיכומים נשמרים בריפו; פירוט לפי שאילתה (מידע
@@ -39,6 +39,46 @@ def query(token, prop, start, end, dim, limit=250):
         "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read().decode()).get("rows", [])
+
+
+def export_social(token, end):
+    """נכסי פלטפורמה (אינסטגרם, טיקטוק, יוטיוב, X) שתמיר חיבר ב-Search Console.
+    ה-API מחזיר אותם עם הקידומת sc-creator-profile: (תמיכה מ-09/12/2026).
+    לפי פוסט + סיכום נשמרים בריפו (הפוסטים ציבוריים ממילא); לפי שאילתה רק לתיקייה הפרטית."""
+    _, data = call("GET", f"{API}/sites", token)
+    props = [s["siteUrl"] for s in data.get("siteEntry", [])
+             if s["siteUrl"].startswith("sc-creator-profile:")]
+    if not props:
+        print("אין עדיין נכסי רשתות חברתיות ב-Search Console — מדלג.")
+        return
+    out = os.path.join(OUT, "social")
+    os.makedirs(out, exist_ok=True)
+    start = end - dt.timedelta(days=27)
+    summary = {"end": end.isoformat(), "start": start.isoformat(), "profiles": {}}
+    for prop in props:
+        slug = prop.split(":", 1)[1].replace("/", "_").replace(".", "-")
+        try:
+            for dim in ("page", "query"):
+                rows = query(token, prop, start.isoformat(), end.isoformat(), dim)
+                folder = out if dim == "page" else PRIVATE_OUT
+                os.makedirs(folder, exist_ok=True)
+                path = os.path.join(folder, f"{slug}-28d-{dim}.csv")
+                with open(path, "w", newline="", encoding="utf-8") as f:
+                    w = csv.writer(f)
+                    w.writerow([dim, "clicks", "impressions", "ctr", "position"])
+                    for r in rows:
+                        w.writerow([r["keys"][0], r["clicks"], r["impressions"],
+                                    round(r["ctr"], 4), round(r["position"], 1)])
+                if dim == "page":
+                    summary["profiles"][prop] = {
+                        "posts": len(rows),
+                        "clicks": sum(r["clicks"] for r in rows),
+                        "impressions": sum(r["impressions"] for r in rows)}
+                print(f"✓ {path}: {len(rows)} שורות")
+        except Exception as err:  # נכס שהאימות שלו פג לא יפיל את כל הריצה
+            print(f"⚠ {prop}: {err}")
+    with open(os.path.join(out, "summary.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
 
 
 def main():
@@ -80,6 +120,7 @@ def main():
             w.writerow(["end_date", "clicks_7d", "impressions_7d", "queries_7d"])
         p = summary["periods"]["7d"]
         w.writerow([end.isoformat(), p["clicks"], p["impressions"], p["queries"]])
+    export_social(token, end)
     return 0
 
 
