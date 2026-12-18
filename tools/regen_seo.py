@@ -45,6 +45,7 @@ PAGES = [
     ("/machshevon-ihud-halvaot.html", "0.90", "monthly"),
     ("/machshevon-limkor-o-lehachzik.html", "0.90", "monthly"),
     ("/machshevon-chilutz-hon-atzmi.html", "0.90", "monthly"),
+    ("/machshevon-halvaat-gishur.html", "0.90", "monthly"),
     ("/blog.html",              "0.93", "daily"),
     ("/about.html",             "0.90", "monthly"),
     ("/contact.html",           "0.90", "monthly"),

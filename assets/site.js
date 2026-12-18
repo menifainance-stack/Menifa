@@ -348,7 +348,8 @@
     quiz_complete: { quiz: 1 },
     form_start: { form_id: 1, page_path: 1, lead_source: 1 },
     contact_phone: { page: 1, page_path: 1 },
-    calculator_use: { calculator: 1, page: 1, page_path: 1 }
+    calculator_use: { calculator: 1, page: 1, page_path: 1 },
+    filecheck_cta_click: { cta_location: 1, cta_kind: 1, page_path: 1 }
   };
   var BLOCK_KEYS = { need: 1, answers: 1, currency: 1, value: 1, phone: 1, name: 1, email: 1, form: 1, link_text: 1, note: 1, income: 1, loan: 1, balance: 1, equity: 1, health: 1, amount: 1, text: 1, message: 1, ua: 1 };
   function sensitiveValue(v) {
@@ -616,6 +617,14 @@
       var cls = extra > 0 ? '<span class="pill ok">מימון בנקאי חוסך כ-' + fmt(d) + ' ₪ על ההון הנוסף</span>' : '<span class="pill mid">בתרחיש הזה אין הון נוסף מעל 50%</span>';
       return { base: '₪' + fmt(base), max: '₪' + fmt(max), extra: '₪' + fmt(extra), cmp: extra > 0 ? '₪' + fmt(a) + ' מול ₪' + fmt(b) : '—', cls: cls,
         _note: 'מחשבון חילוץ הון: נכס ' + fmt(v.value) + ' ₪, יתרת משכנתא ' + fmt(v.balance) + ' ₪, תרחיש מימון ' + v.ltv + '%. הון ב-50% = ' + fmt(base) + ' ₪, בתרחיש = ' + fmt(max) + ' ₪. על ההון הנוסף: בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש, ל-' + v.years + ' שנים' };
+    },
+    gishur: function (v) {
+      var net = Math.max(0, v.oldvalue - v.oldbal), gap = Math.max(0, v.newprice - v.cash);
+      var bridge = Math.min(net, gap), longterm = Math.max(0, gap - net), monthly = bridge * v.rate / 100 / 12;
+      var assets = v.newprice + v.oldvalue, debt = v.oldbal + bridge + longterm, ratio = assets ? debt / assets * 100 : 0;
+      var cls = bridge > 0 ? '<span class="pill mid">כל חודש נוסף עד המכירה עולה כ-' + fmt(monthly) + ' ₪</span>' : '<span class="pill ok">בתרחיש הזה לא נדרש גישור</span>';
+      return { net: '₪' + fmt(net), bridge: '₪' + fmt(bridge), longterm: '₪' + fmt(longterm), monthly: '₪' + fmt(monthly), total: '₪' + fmt(monthly * v.months), ltv: ratio.toFixed(0) + '%', cls: cls,
+        _note: 'מחשבון גישור: דירה חדשה ' + fmt(v.newprice) + ' ₪, הון זמין ' + fmt(v.cash) + ' ₪, דירה ישנה ' + fmt(v.oldvalue) + ' ₪ עם יתרה ' + fmt(v.oldbal) + ' ₪. גישור ' + fmt(bridge) + ' ₪ ב-' + v.rate + '% = ' + fmt(monthly) + ' ₪/חודש, ' + v.months + ' חודשים = ' + fmt(monthly * v.months) + ' ₪. משכנתא קבועה ' + fmt(longterm) + ' ₪' };
     },
     shtei: function (v) {
       var single = [[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], [Infinity, 10]], additional = [[6055070, 8], [Infinity, 10]];
@@ -1188,5 +1197,40 @@
     if (cookie && window.ResizeObserver) new ResizeObserver(schedule).observe(cookie);
     var dock = document.querySelector('.aic-dock');
     if (dock && window.ResizeObserver) new ResizeObserver(schedule).observe(dock);
+  })();
+  /* Free file check CTA inside blog articles: one card after the second
+     H2 of the article body. Jumps to the page's own lead form (field
+     names untouched) or opens WhatsApp. Added 18.12.2026. */
+  (function mountFileCheckCta() {
+    if (!/^\/blog\/./.test(String(location.pathname || ''))) return;
+    var prose = document.querySelector('main .prose');
+    if (!prose || prose.querySelector('.filecheck-cta')) return;
+    var heads = prose.querySelectorAll(':scope > h2');
+    var at = heads[1] || heads[0];
+    if (!at) return;
+    var form = document.querySelector('form[data-lead]');
+    var topic = (document.querySelector('h1') || {}).textContent || '';
+    topic = topic.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 72);
+    var waText = 'שלום תמיר, אשמח לבדיקת תיק ללא עלות' + (topic ? '\nעמוד: ' + topic : '');
+    var box = document.createElement('aside');
+    box.className = 'filecheck-cta';
+    box.setAttribute('aria-label', 'בדיקת תיק ללא עלות');
+    box.innerHTML = '<p class="filecheck-t">בדיקת תיק ללא עלות</p>' +
+      '<p class="filecheck-d">תמיר עובר על המשכנתא או על העסקה שלכם ואומר בשיחה אחת אם יש כאן כסף לחסוך. 30 דקות, בלי התחייבות.</p>' +
+      '<div class="filecheck-acts">' +
+      (form ? '<a class="btn btn-a" href="#form" data-filecheck="form">השארת פרטים לבדיקה</a>' : '<a class="btn btn-a" href="../contact.html" data-filecheck="contact">השארת פרטים לבדיקה</a>') +
+      '<a class="btn btn-wa" href="' + waLink(waText) + '" data-filecheck="wa" rel="noopener noreferrer">וואטסאפ לתמיר</a></div>';
+    prose.insertBefore(box, at);
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-filecheck]'); if (!a) return;
+      var kind = a.getAttribute('data-filecheck');
+      if (window.menifaTrack) window.menifaTrack('filecheck_cta_click', { cta_location: 'article_inline', cta_kind: kind, page_path: location.pathname });
+      if (kind === 'form' && form) {
+        e.preventDefault();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var first = form.querySelector('[name=name]');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 450);
+      }
+    });
   })();
 })();
