@@ -626,6 +626,18 @@
       return { net: '₪' + fmt(net), bridge: '₪' + fmt(bridge), longterm: '₪' + fmt(longterm), monthly: '₪' + fmt(monthly), total: '₪' + fmt(monthly * v.months), ltv: ratio.toFixed(0) + '%', cls: cls,
         _note: 'מחשבון גישור: דירה חדשה ' + fmt(v.newprice) + ' ₪, הון זמין ' + fmt(v.cash) + ' ₪, דירה ישנה ' + fmt(v.oldvalue) + ' ₪ עם יתרה ' + fmt(v.oldbal) + ' ₪. גישור ' + fmt(bridge) + ' ₪ ב-' + v.rate + '% = ' + fmt(monthly) + ' ₪/חודש, ' + v.months + ' חודשים = ' + fmt(monthly * v.months) + ' ₪. משכנתא קבועה ' + fmt(longterm) + ' ₪' };
     },
+    gerushin: function (v) {
+      var equity = Math.max(0, v.value - v.balance), payout = equity * (100 - v.share) / 100;
+      var loan = Math.max(0, v.balance + payout - v.cash), ltv = v.value ? loan / v.value * 100 : 0;
+      var pay = loan ? pmt(loan, v.rate, v.years) : 0, free = Math.max(1, v.income - v.oblig), pti = pay / free * 100;
+      var need = pay / 0.4 + v.oblig, net = Math.max(0, v.value * 0.975 - v.balance);
+      var cls = ltv > 75 ? '<span class="pill bad">המשכנתא עוברת את תקרת 75% לדירה יחידה. חסרים כ-' + fmt(loan - v.value * 0.75) + ' ₪ הון</span>'
+        : (pti > 40 ? '<span class="pill mid">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה הפנויה, מעל 40%. כדאי לבדוק הון נוסף, תקופה ארוכה יותר או מכירה</span>'
+        : '<span class="pill ok">בתרחיש הזה המימון וההחזר בתוך הרף המקובל</span>');
+      return { equity: '₪' + fmt(equity), payout: '₪' + fmt(payout), newloan: '₪' + fmt(loan), ltv: ltv.toFixed(0) + '%', pay: '₪' + fmt(pay), pti: pti.toFixed(0) + '%', need: '₪' + fmt(need),
+        sale: '₪' + fmt(net * v.share / 100), cls: cls,
+        _note: 'מחשבון גירושין: דירה ' + fmt(v.value) + ' ₪, יתרה ' + fmt(v.balance) + ' ₪, חלק ' + v.share + '%, הון זמין ' + fmt(v.cash) + ' ₪. תשלום לבן הזוג ' + fmt(payout) + ' ₪, משכנתא חדשה ' + fmt(loan) + ' ₪ (' + ltv.toFixed(0) + '%), החזר ' + fmt(pay) + ' ₪/חודש. הכנסה נטו ' + fmt(v.income) + ' ₪, התחייבויות ' + fmt(v.oblig) + ' ₪, יחס החזר ' + pti.toFixed(0) + '%' };
+    },
     shtei: function (v) {
       var single = [[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], [Infinity, 10]], additional = [[6055070, 8], [Infinity, 10]];
       var tax = function (p, b) { var t = 0, prev = 0; for (var k = 0; k < b.length; k++) { if (p > prev) t += (Math.min(p, b[k][0]) - prev) * b[k][1] / 100; prev = b[k][0]; } return t; };
