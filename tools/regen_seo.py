@@ -65,6 +65,8 @@ PAGES = [
     ("/yoetz-mashkantaot-online.html", "0.86", "weekly"),
     ("/yoetz-mashkantaot-rosh-haayin.html", "0.86", "weekly"),
     ("/mechir-dira-memutza-lefi-ir.html", "0.88", "monthly"),
+    ("/madad-menifa.html", "0.88", "monthly"),
+    ("/hatraat-mihzur.html", "0.88", "monthly"),
     ("/yoetz-mashkantaot-tel-aviv.html", "0.84", "monthly"),
     ("/yoetz-mashkantaot-yerushalayim.html", "0.84", "monthly"),
     ("/yoetz-mashkantaot-haifa.html", "0.84", "monthly"),
