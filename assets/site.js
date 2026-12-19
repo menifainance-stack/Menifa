@@ -649,6 +649,17 @@
       return { flow: (flow < 0 ? '-₪' : '₪') + fmt(Math.abs(flow)), extra: '₪' + fmt(extra), capcost: '₪' + fmt(capcost), gain: '₪' + fmt(gain), cls: cls,
         _note: 'מחשבון למכור או להחזיק: דירה קיימת ' + fmt(v.value) + ' ₪, שכירות ' + fmt(v.rent) + ' ₪, משכנתא עליה ' + fmt(v.pay) + ' ₪/חודש, דירה חדשה ' + fmt(v.newprice) + ' ₪, תוספת מס רכישה ' + fmt(extra) + ' ₪, אופק ' + v.horizon + ' שנים' };
     },
+    horim: function (v) {
+      var need = v.price * 0.25, gap = Math.max(0, need - v.own), max = Math.max(0, v.value * 0.5 - v.balance);
+      var pay = gap ? pmt(gap, v.rate, v.years) : 0, pti = v.income ? pay / v.income * 100 : 0;
+      var cls = gap <= 0 ? '<span class="pill ok">לילד יש מספיק הון עצמי לדירה יחידה. עזרה תקטין את המשכנתא שלו</span>'
+        : gap > max ? '<span class="pill bad">על דירת ההורים אפשר לגייס עד כ-' + fmt(max) + ' ₪. חסרים עוד כ-' + fmt(gap - max) + ' ₪</span>'
+        : pti > 40 ? '<span class="pill bad">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה של ההורים, מעל 40%. כדאי לבדוק תקופה ארוכה יותר או סכום קטן יותר</span>'
+        : pti > 30 ? '<span class="pill mid">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה של ההורים. כדאי לבדוק איך זה נראה גם אחרי הפרישה</span>'
+        : '<span class="pill ok">בתרחיש הזה ההורים יכולים לסגור את הפער, וההחזר בטווח סביר</span>';
+      return { need: '₪' + fmt(need), gap: '₪' + fmt(gap), max: '₪' + fmt(max), pay: '₪' + fmt(pay), pti: pti.toFixed(0) + '%', cls: cls,
+        _note: 'מחשבון עזרת הורים: דירת הילד ' + fmt(v.price) + ' ₪, הון של הילד ' + fmt(v.own) + ' ₪, חסר ' + fmt(gap) + ' ₪. דירת ההורים ' + fmt(v.value) + ' ₪, יתרה ' + fmt(v.balance) + ' ₪, אפשר לגייס עד ' + fmt(max) + ' ₪. הכנסת ההורים ' + fmt(v.income) + ' ₪, החזר ' + fmt(pay) + ' ₪/חודש (' + pti.toFixed(0) + '%) ב-' + v.rate + '% ל-' + v.years + ' שנים' };
+    },
     selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
   };
   $$('[data-calc]').forEach(function (box) {
