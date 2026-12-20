@@ -348,7 +348,8 @@
     quiz_complete: { quiz: 1 },
     form_start: { form_id: 1, page_path: 1, lead_source: 1 },
     contact_phone: { page: 1, page_path: 1 },
-    calculator_use: { calculator: 1, page: 1, page_path: 1 }
+    calculator_use: { calculator: 1, page: 1, page_path: 1 },
+    filecheck_cta_click: { cta_location: 1, cta_kind: 1, page_path: 1 }
   };
   var BLOCK_KEYS = { need: 1, answers: 1, currency: 1, value: 1, phone: 1, name: 1, email: 1, form: 1, link_text: 1, note: 1, income: 1, loan: 1, balance: 1, equity: 1, health: 1, amount: 1, text: 1, message: 1, ua: 1 };
   function sensitiveValue(v) {
@@ -617,6 +618,26 @@
       return { base: '₪' + fmt(base), max: '₪' + fmt(max), extra: '₪' + fmt(extra), cmp: extra > 0 ? '₪' + fmt(a) + ' מול ₪' + fmt(b) : '—', cls: cls,
         _note: 'מחשבון חילוץ הון: נכס ' + fmt(v.value) + ' ₪, יתרת משכנתא ' + fmt(v.balance) + ' ₪, תרחיש מימון ' + v.ltv + '%. הון ב-50% = ' + fmt(base) + ' ₪, בתרחיש = ' + fmt(max) + ' ₪. על ההון הנוסף: בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש, ל-' + v.years + ' שנים' };
     },
+    gishur: function (v) {
+      var net = Math.max(0, v.oldvalue - v.oldbal), gap = Math.max(0, v.newprice - v.cash);
+      var bridge = Math.min(net, gap), longterm = Math.max(0, gap - net), monthly = bridge * v.rate / 100 / 12;
+      var assets = v.newprice + v.oldvalue, debt = v.oldbal + bridge + longterm, ratio = assets ? debt / assets * 100 : 0;
+      var cls = bridge > 0 ? '<span class="pill mid">כל חודש נוסף עד המכירה עולה כ-' + fmt(monthly) + ' ₪</span>' : '<span class="pill ok">בתרחיש הזה לא נדרש גישור</span>';
+      return { net: '₪' + fmt(net), bridge: '₪' + fmt(bridge), longterm: '₪' + fmt(longterm), monthly: '₪' + fmt(monthly), total: '₪' + fmt(monthly * v.months), ltv: ratio.toFixed(0) + '%', cls: cls,
+        _note: 'מחשבון גישור: דירה חדשה ' + fmt(v.newprice) + ' ₪, הון זמין ' + fmt(v.cash) + ' ₪, דירה ישנה ' + fmt(v.oldvalue) + ' ₪ עם יתרה ' + fmt(v.oldbal) + ' ₪. גישור ' + fmt(bridge) + ' ₪ ב-' + v.rate + '% = ' + fmt(monthly) + ' ₪/חודש, ' + v.months + ' חודשים = ' + fmt(monthly * v.months) + ' ₪. משכנתא קבועה ' + fmt(longterm) + ' ₪' };
+    },
+    gerushin: function (v) {
+      var equity = Math.max(0, v.value - v.balance), payout = equity * (100 - v.share) / 100;
+      var loan = Math.max(0, v.balance + payout - v.cash), ltv = v.value ? loan / v.value * 100 : 0;
+      var pay = loan ? pmt(loan, v.rate, v.years) : 0, free = Math.max(1, v.income - v.oblig), pti = pay / free * 100;
+      var need = pay / 0.4 + v.oblig, net = Math.max(0, v.value * 0.975 - v.balance);
+      var cls = ltv > 75 ? '<span class="pill bad">המשכנתא עוברת את תקרת 75% לדירה יחידה. חסרים כ-' + fmt(loan - v.value * 0.75) + ' ₪ הון</span>'
+        : (pti > 40 ? '<span class="pill mid">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה הפנויה, מעל 40%. כדאי לבדוק הון נוסף, תקופה ארוכה יותר או מכירה</span>'
+        : '<span class="pill ok">בתרחיש הזה המימון וההחזר בתוך הרף המקובל</span>');
+      return { equity: '₪' + fmt(equity), payout: '₪' + fmt(payout), newloan: '₪' + fmt(loan), ltv: ltv.toFixed(0) + '%', pay: '₪' + fmt(pay), pti: pti.toFixed(0) + '%', need: '₪' + fmt(need),
+        sale: '₪' + fmt(net * v.share / 100), cls: cls,
+        _note: 'מחשבון גירושין: דירה ' + fmt(v.value) + ' ₪, יתרה ' + fmt(v.balance) + ' ₪, חלק ' + v.share + '%, הון זמין ' + fmt(v.cash) + ' ₪. תשלום לבן הזוג ' + fmt(payout) + ' ₪, משכנתא חדשה ' + fmt(loan) + ' ₪ (' + ltv.toFixed(0) + '%), החזר ' + fmt(pay) + ' ₪/חודש. הכנסה נטו ' + fmt(v.income) + ' ₪, התחייבויות ' + fmt(v.oblig) + ' ₪, יחס החזר ' + pti.toFixed(0) + '%' };
+    },
     shtei: function (v) {
       var single = [[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], [Infinity, 10]], additional = [[6055070, 8], [Infinity, 10]];
       var tax = function (p, b) { var t = 0, prev = 0; for (var k = 0; k < b.length; k++) { if (p > prev) t += (Math.min(p, b[k][0]) - prev) * b[k][1] / 100; prev = b[k][0]; } return t; };
@@ -627,6 +648,17 @@
       var cls = net > 0 ? '<span class="pill ok">בתרחיש הזה ההחזקה מובילה ב-' + fmt(net) + ' ₪</span>' : '<span class="pill bad">בתרחיש הזה המכירה עדיפה ב-' + fmt(-net) + ' ₪</span>';
       return { flow: (flow < 0 ? '-₪' : '₪') + fmt(Math.abs(flow)), extra: '₪' + fmt(extra), capcost: '₪' + fmt(capcost), gain: '₪' + fmt(gain), cls: cls,
         _note: 'מחשבון למכור או להחזיק: דירה קיימת ' + fmt(v.value) + ' ₪, שכירות ' + fmt(v.rent) + ' ₪, משכנתא עליה ' + fmt(v.pay) + ' ₪/חודש, דירה חדשה ' + fmt(v.newprice) + ' ₪, תוספת מס רכישה ' + fmt(extra) + ' ₪, אופק ' + v.horizon + ' שנים' };
+    },
+    horim: function (v) {
+      var need = v.price * 0.25, gap = Math.max(0, need - v.own), max = Math.max(0, v.value * 0.5 - v.balance);
+      var pay = gap ? pmt(gap, v.rate, v.years) : 0, pti = v.income ? pay / v.income * 100 : 0;
+      var cls = gap <= 0 ? '<span class="pill ok">לילד יש מספיק הון עצמי לדירה יחידה. עזרה תקטין את המשכנתא שלו</span>'
+        : gap > max ? '<span class="pill bad">על דירת ההורים אפשר לגייס עד כ-' + fmt(max) + ' ₪. חסרים עוד כ-' + fmt(gap - max) + ' ₪</span>'
+        : pti > 40 ? '<span class="pill bad">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה של ההורים, מעל 40%. כדאי לבדוק תקופה ארוכה יותר או סכום קטן יותר</span>'
+        : pti > 30 ? '<span class="pill mid">ההחזר הוא ' + pti.toFixed(0) + '% מההכנסה של ההורים. כדאי לבדוק איך זה נראה גם אחרי הפרישה</span>'
+        : '<span class="pill ok">בתרחיש הזה ההורים יכולים לסגור את הפער, וההחזר בטווח סביר</span>';
+      return { need: '₪' + fmt(need), gap: '₪' + fmt(gap), max: '₪' + fmt(max), pay: '₪' + fmt(pay), pti: pti.toFixed(0) + '%', cls: cls,
+        _note: 'מחשבון עזרת הורים: דירת הילד ' + fmt(v.price) + ' ₪, הון של הילד ' + fmt(v.own) + ' ₪, חסר ' + fmt(gap) + ' ₪. דירת ההורים ' + fmt(v.value) + ' ₪, יתרה ' + fmt(v.balance) + ' ₪, אפשר לגייס עד ' + fmt(max) + ' ₪. הכנסת ההורים ' + fmt(v.income) + ' ₪, החזר ' + fmt(pay) + ' ₪/חודש (' + pti.toFixed(0) + '%) ב-' + v.rate + '% ל-' + v.years + ' שנים' };
     },
     selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
   };
@@ -1188,5 +1220,40 @@
     if (cookie && window.ResizeObserver) new ResizeObserver(schedule).observe(cookie);
     var dock = document.querySelector('.aic-dock');
     if (dock && window.ResizeObserver) new ResizeObserver(schedule).observe(dock);
+  })();
+  /* Free file check CTA inside blog articles: one card after the second
+     H2 of the article body. Jumps to the page's own lead form (field
+     names untouched) or opens WhatsApp. Added 18.12.2026. */
+  (function mountFileCheckCta() {
+    if (!/^\/blog\/./.test(String(location.pathname || ''))) return;
+    var prose = document.querySelector('main .prose');
+    if (!prose || prose.querySelector('.filecheck-cta')) return;
+    var heads = prose.querySelectorAll(':scope > h2');
+    var at = heads[1] || heads[0];
+    if (!at) return;
+    var form = document.querySelector('form[data-lead]');
+    var topic = (document.querySelector('h1') || {}).textContent || '';
+    topic = topic.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 72);
+    var waText = 'שלום תמיר, אשמח לבדיקת תיק ללא עלות' + (topic ? '\nעמוד: ' + topic : '');
+    var box = document.createElement('aside');
+    box.className = 'filecheck-cta';
+    box.setAttribute('aria-label', 'בדיקת תיק ללא עלות');
+    box.innerHTML = '<p class="filecheck-t">בדיקת תיק ללא עלות</p>' +
+      '<p class="filecheck-d">תמיר עובר על המשכנתא או על העסקה שלכם ואומר בשיחה אחת אם יש כאן כסף לחסוך. 30 דקות, בלי התחייבות.</p>' +
+      '<div class="filecheck-acts">' +
+      (form ? '<a class="btn btn-a" href="#form" data-filecheck="form">השארת פרטים לבדיקה</a>' : '<a class="btn btn-a" href="../contact.html" data-filecheck="contact">השארת פרטים לבדיקה</a>') +
+      '<a class="btn btn-wa" href="' + waLink(waText) + '" data-filecheck="wa" rel="noopener noreferrer">וואטסאפ לתמיר</a></div>';
+    prose.insertBefore(box, at);
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-filecheck]'); if (!a) return;
+      var kind = a.getAttribute('data-filecheck');
+      if (window.menifaTrack) window.menifaTrack('filecheck_cta_click', { cta_location: 'article_inline', cta_kind: kind, page_path: location.pathname });
+      if (kind === 'form' && form) {
+        e.preventDefault();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var first = form.querySelector('[name=name]');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 450);
+      }
+    });
   })();
 })();
