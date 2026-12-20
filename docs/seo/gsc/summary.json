@@ -1,17 +1,17 @@
 {
   "property": "sc-domain:menifa.org",
-  "end": "2026-12-14",
+  "end": "2026-12-17",
   "periods": {
     "7d": {
-      "start": "2026-12-08",
-      "clicks": 8,
-      "impressions": 824,
-      "queries": 191
+      "start": "2026-12-11",
+      "clicks": 9,
+      "impressions": 793,
+      "queries": 193
     },
     "28d": {
-      "start": "2026-11-17",
-      "clicks": 17,
-      "impressions": 2316,
+      "start": "2026-11-20",
+      "clicks": 18,
+      "impressions": 2286,
       "queries": 250
     }
   }
