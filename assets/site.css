@@ -699,6 +699,15 @@ img.avatar{display:block;object-fit:cover;object-position:50% 22%;padding:0;back
 /* v16: Private Bank = full dramatic effects (rays, sweep, gold dust, fan glow) + refined extras */
 .form-note{font-size:.82rem;line-height:1.55;color:var(--muted);margin:0}
 .on-paper .form-note{color:var(--ink-soft)}
+/* Free file check card inside blog articles (injected by site.js, 18.12.2026) */
+.filecheck-cta{margin:28px 0;padding:20px 22px;border-radius:12px;background:var(--paper);color:var(--ink);border:1px solid rgba(184,146,89,.45);border-right:4px solid var(--gold)}
+.filecheck-cta .filecheck-t{margin:0 0 6px;font-family:var(--f-display);font-size:1.35rem;font-weight:500;color:var(--ink)}
+.filecheck-cta .filecheck-d{margin:0 0 14px;color:var(--ink-soft);line-height:1.6}
+.filecheck-cta .filecheck-acts{display:flex;flex-wrap:wrap;gap:10px}
+.filecheck-cta .btn{min-height:46px;text-decoration:none}
+.prose .filecheck-cta a.btn-wa,.prose .filecheck-cta a.btn-wa:hover{color:#fff;text-decoration:none}
+.prose .filecheck-cta a.btn-a,.prose .filecheck-cta a.btn-a:hover{color:var(--em-800);text-decoration:none}
+.prose .calc-teaser a.btn-a,.prose .calc-teaser a.btn-a:hover{color:var(--em-800);text-decoration:none}
 
 /* =========================================================
    UNSLOP PASS (15.12.2026) — heydamir/unslop, CC BY 4.0

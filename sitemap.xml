@@ -60,6 +60,27 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://menifa.org/machshevon-halvaat-gishur.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-halvaat-gishur.html"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-ezrat-horim.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-ezrat-horim.html"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/mashkanta-begerushin.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/mashkanta-begerushin.html"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/blog.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog.html"/>
     <lastmod>2026-10-16</lastmod>
@@ -186,6 +207,153 @@
     <priority>0.86</priority>
   </url>
   <url>
+    <loc>https://menifa.org/mechir-dira-memutza-lefi-ir.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/mechir-dira-memutza-lefi-ir.html"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/madad-menifa.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/madad-menifa.html"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/hatraat-mihzur.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/hatraat-mihzur.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-tel-aviv.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-tel-aviv.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-yerushalayim.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-yerushalayim.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-haifa.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-haifa.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-rishon-letzion.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-rishon-letzion.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-petah-tikva.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-petah-tikva.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-ashdod.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-ashdod.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-netanya.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-netanya.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-beer-sheva.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-beer-sheva.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-holon.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-holon.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-bnei-brak.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-bnei-brak.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-ramat-gan.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-ramat-gan.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-rehovot.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-rehovot.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-bat-yam.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-bat-yam.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-kfar-saba.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-kfar-saba.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-herzliya.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-herzliya.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-hadera.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-hadera.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-ashkelon.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-ashkelon.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/yoetz-mashkantaot-beit-shemesh.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-beit-shemesh.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/kama-ole-yoetz-mashkantaot.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/kama-ole-yoetz-mashkantaot.html"/>
     <lastmod>2026-10-15</lastmod>
@@ -264,6 +432,13 @@
   </url>
 
   <url>
+    <loc>https://menifa.org/blog/%D7%94%D7%97%D7%96%D7%A8-%D7%97%D7%95%D7%93%D7%A9%D7%99-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%98%D7%91%D7%9C%D7%94.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%94%D7%97%D7%96%D7%A8-%D7%97%D7%95%D7%93%D7%A9%D7%99-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%98%D7%91%D7%9C%D7%94.html"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/blog/%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%9E%D7%91%D7%A0%D7%94-%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9B%D7%9E%D7%94-%D7%9C%D7%91%D7%98%D7%97.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%9E%D7%91%D7%A0%D7%94-%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9B%D7%9E%D7%94-%D7%9C%D7%91%D7%98%D7%97.html"/>
     <lastmod>2026-12-13</lastmod>
@@ -296,7 +471,7 @@
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%9E%D7%99%D7%9E%D7%95%D7%9F-%D7%A9%D7%99%D7%A4%D7%95%D7%A5-%D7%91%D7%A9%D7%A2%D7%91%D7%95%D7%93-%D7%94%D7%93%D7%99%D7%A8%D7%94.html"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://menifa.org/blog/%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%97%D7%99%D7%99%D7%9D-%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9E%D7%94-%D7%94%D7%91%D7%A0%D7%A7-%D7%9C%D7%90-%D7%9E%D7%A1%D7%A4%D7%A8.html</loc>
@@ -322,21 +497,21 @@
   <url>
     <loc>https://menifa.org/blog/%D7%A9%D7%95%D7%A7-%D7%94%D7%93%D7%99%D7%95%D7%A8-%D7%93%D7%A6%D7%9E%D7%91%D7%A8-2026-5-%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%A9%D7%95%D7%A7-%D7%94%D7%93%D7%99%D7%95%D7%A8-%D7%93%D7%A6%D7%9E%D7%91%D7%A8-2026-5-%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://menifa.org/blog/%D7%99%D7%A9%D7%99%D7%91%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%99%D7%A0%D7%95%D7%90%D7%A8-2027-%D7%9C%D7%94%D7%99%D7%A2%D7%A8%D7%9A.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%99%D7%A9%D7%99%D7%91%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%99%D7%A0%D7%95%D7%90%D7%A8-2027-%D7%9C%D7%94%D7%99%D7%A2%D7%A8%D7%9A.html"/>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://menifa.org/blog/%D7%A1%D7%99%D7%9B%D7%95%D7%9D-%D7%A9%D7%95%D7%A7-%D7%94%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90%D7%95%D7%AA-2026.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%A1%D7%99%D7%9B%D7%95%D7%9D-%D7%A9%D7%95%D7%A7-%D7%94%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90%D7%95%D7%AA-2026.html"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -364,9 +539,9 @@
   <url>
     <loc>https://menifa.org/blog/%D7%9E%D7%93%D7%93-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026-%D7%99%D7%A8%D7%93-%D7%90%D7%99%D7%A0%D7%A4%D7%9C%D7%A6%D7%99%D7%94-1-1-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%9E%D7%93%D7%93-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026-%D7%99%D7%A8%D7%93-%D7%90%D7%99%D7%A0%D7%A4%D7%9C%D7%A6%D7%99%D7%94-1-1-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8.html"/>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://menifa.org/blog/%D7%94%D7%97%D7%9C%D7%98%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026-%D7%9E%D7%94-%D7%A6%D7%A4%D7%95%D7%99.html</loc>
@@ -406,7 +581,7 @@
   <url>
     <loc>https://menifa.org/blog/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9C%D7%A4%D7%A0%D7%99-%D7%A1%D7%95%D7%A3-%D7%A9%D7%A0%D7%94-2026.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9C%D7%A4%D7%A0%D7%99-%D7%A1%D7%95%D7%A3-%D7%A9%D7%A0%D7%94-2026.html"/>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -471,7 +646,7 @@
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%A0%D7%99%D7%95%D7%93-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-2026-%D7%9C%D7%A2%D7%91%D7%95%D7%A8-%D7%9C%D7%91%D7%A0%D7%A7-%D7%90%D7%97%D7%A8.html"/>
     <lastmod>2026-10-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://menifa.org/blog/%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F-%D7%9E%D7%94%D7%95%D7%A8%D7%93%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%9E%D7%94-%D7%9C%D7%A2%D7%A9%D7%95%D7%AA.html</loc>
@@ -518,7 +693,7 @@
   <url>
     <loc>https://menifa.org/blog/%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%94%D7%99%D7%95%D7%9D.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%94%D7%99%D7%95%D7%9D.html"/>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -623,7 +798,7 @@
   <url>
     <loc>https://menifa.org/blog/%D7%94%D7%9C%D7%95%D7%95%D7%90%D7%AA-%D7%92%D7%99%D7%A9%D7%95%D7%A8-%D7%9C%D7%A7%D7%A0%D7%99%D7%99%D7%AA-%D7%93%D7%99%D7%A8%D7%94.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%94%D7%9C%D7%95%D7%95%D7%90%D7%AA-%D7%92%D7%99%D7%A9%D7%95%D7%A8-%D7%9C%D7%A7%D7%A0%D7%99%D7%99%D7%AA-%D7%93%D7%99%D7%A8%D7%94.html"/>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -798,7 +973,7 @@
   <url>
     <loc>https://menifa.org/blog/%D7%94%D7%97%D7%9C%D7%98%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%91%D7%A0%D7%A7-%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%94%D7%A9%D7%A4%D7%A2%D7%94-%D7%A2%D7%9C-%D7%94%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%94%D7%97%D7%9C%D7%98%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-%D7%91%D7%A0%D7%A7-%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%94%D7%A9%D7%A4%D7%A2%D7%94-%D7%A2%D7%9C-%D7%94%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90.html"/>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -840,7 +1015,7 @@
   <url>
     <loc>https://menifa.org/blog/%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D-2026.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/blog/%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D-2026.html"/>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
