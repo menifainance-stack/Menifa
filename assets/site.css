@@ -708,3 +708,116 @@ img.avatar{display:block;object-fit:cover;object-position:50% 22%;padding:0;back
 .prose .filecheck-cta a.btn-wa,.prose .filecheck-cta a.btn-wa:hover{color:#fff;text-decoration:none}
 .prose .filecheck-cta a.btn-a,.prose .filecheck-cta a.btn-a:hover{color:var(--em-800);text-decoration:none}
 .prose .calc-teaser a.btn-a,.prose .calc-teaser a.btn-a:hover{color:var(--em-800);text-decoration:none}
+
+/* =========================================================
+   UNSLOP PASS (15.12.2026) — heydamir/unslop, CC BY 4.0
+   Polish mode on the existing brand: navy + champagne gold,
+   Frank Ruhl Libre + IBM Plex Sans Hebrew, the fan as signature.
+   Direction
+   - Product: an independent mortgage adviser who sits on the
+     client's side of the bank counter.
+   - Character: exact, calm, on your side.
+   - World: bank paperwork read from the other side of the desk,
+     ink on paper, a ledger, one gold signature line.
+   - Moments: the hero fan and the calculator's big number.
+   - Signature: the fan and a single gold hairline.
+   This layer only overrides. Delete it to roll back.
+   ========================================================= */
+
+/* 9. Motion: nothing loops or floats for decoration */
+.rays,.rays2,.sweep,.dust,.fan-glow{display:none!important}
+html.fx-refined body::after{content:none!important}
+html.fx-refined .bg-hero{animation:none!important;background-size:auto!important}
+html.fx-refined .btn::after{content:none!important}
+html.fx-refined .btn{overflow:visible}
+html.fx-refined .rv{transform:none;transition:none}
+html.fx-refined .card:hover{transform:none;box-shadow:none}
+html.fx-refined .fan{transform:none!important}
+.post-card:hover{transform:none}
+.bank:hover{transform:none}
+.svc{transition:background-color .2s ease-out}
+.svc:hover{padding-inline:0;background:none}
+.svc .arr{transition:border-color .2s ease-out,color .2s ease-out}
+.svc:hover .arr{transform:none}
+.ticker{overflow-x:auto;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker-in{animation:none!important;padding-inline:clamp(16px,4vw,56px);gap:32px}
+.ticker-in>[aria-hidden="true"][style*="contents"]{display:none!important}
+.wheel-ring,.ring-in,.wheel .bank-logo,.ring-in .bank-logo{animation:none!important}
+.btn,.chip,.card,.post-card,.blade,.yr-bar,.pt-chip>span{transition-property:color,background-color,border-color,opacity}
+.btn,.chip{transition-duration:.18s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.btn:active{transform:scale(.98)}
+
+/* 2. Color: flat surfaces, gold only where it means something */
+.bg-hero{background:var(--em-800)}
+.bg-guil,.bg-pin,.bg-grid{background:var(--em-800)}
+.bg-ivory{background:var(--paper)}
+.bg-ox{background:var(--ox-900)}
+.bg-gold{background:var(--gold-hi)}
+.bg-cta{background:var(--paper);color:var(--ink)}
+.bg-cta .eyebrow{color:var(--gold-ink)}
+.gold-rule{background:rgb(var(--gold-hi-rgb) / .35)}
+.gold-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold-hi)}
+.h-xl em,.g{font-weight:inherit}
+.btn-a{background:var(--gold-hi);color:var(--em-900);box-shadow:none}
+.btn-a:hover{background:var(--gold-pale);color:var(--em-900);filter:none}
+.panel{background:var(--em-850)}
+.aside-card{background:var(--em-800)}
+.result-card{background:var(--gold-hi);color:var(--on-gold)}
+.prose blockquote{background:var(--em-800)}
+.prose hr{background:rgb(var(--paper-line-rgb) / .35)}
+.wa-pop header{background:var(--em-800)}
+.blade:hover{box-shadow:none}
+.blade[aria-pressed="true"]{background:var(--gold-hi);box-shadow:none}
+.hub{background:var(--gold-hi)}
+.bank:hover,html .bank:hover{box-shadow:inset 0 0 0 6px #FBF8F1,inset 0 0 0 7px var(--gold),0 14px 34px rgba(0,0,0,.35)!important}
+.bank{background:#F7F2E7!important}
+.wheel .bank-logo{background:var(--em-850);box-shadow:none}
+.wheel .bank:hover .bank-logo{box-shadow:none}
+.wheel::before{box-shadow:none}
+.yr-bar{background:var(--gold-deep);box-shadow:none}
+.yr.on .yr-bar,.yr:last-child .yr-bar{background:var(--gold-hi)}
+.yr.on .yr-bar{box-shadow:0 0 0 2px var(--ivory)}
+.yr-part .yr-bar{background:repeating-linear-gradient(135deg,var(--gold-deep) 0 6px,rgb(var(--gold-deep-rgb) / .55) 6px 12px)}
+.pt{box-shadow:none}
+.portrait-frame{box-shadow:0 0 0 1px rgb(var(--gold-rgb) / .5)}
+html.fx-refined .sec-head::after{background:var(--gold)}
+.monogram{background:var(--em-800)}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{box-shadow:0 0 0 3px rgb(var(--gold-hi-rgb) / .2)}
+
+/* 5. Type: Hebrew gets no tracking, real weights, no fake italic */
+body{font-weight:400}
+.h-xl,.h-hero,.page-hero h1,.wc-n{font-weight:400}
+.h-hero,html.fx-refined .h-hero{letter-spacing:0}
+.eyebrow,.lbl-sm,.ticker,.nav a,.nav-dd>button,.btn,.post-card .meta,.bank .kind,.field-row,
+.lead-form label,.calc-box .result span,.a11y-panel h5,.wc-t,.wc-s,.yr-y,.pt-badge,.pt-fs legend,
+.pt-lbl,.pt-table th,.pt-tips-h,.pal b,.pal .grp,.blade .lbl{letter-spacing:0}
+.eyebrow,.lbl-sm{font-size:.875rem}
+.eyebrow::before{width:24px}
+.brand-name span{letter-spacing:.2em}
+.bank small{letter-spacing:.12em}
+.blade .no{font-style:normal}
+.cookie.cookie-campaign #ck-all,.cookie.cookie-campaign #ck-none{font-weight:600}
+.prose strong{font-weight:600}
+[style*="letter-spacing"]:lang(he){letter-spacing:0!important}
+
+/* 7. Details: radius by size, not a pill on everything */
+.btn{border-radius:6px}
+.chip,.wa-topics a{border-radius:6px}
+.pt-badge{border-radius:4px}
+.skip{border-radius:4px}
+.yr-bar{border-radius:3px 3px 0 0}
+.pt-chip>span,.pt-field,.pt-more,.pt-table-w,.pt-cash>div{border-radius:8px}
+
+/* RTL: logical sides for the few physical ones left */
+.skip{right:auto;inset-inline-start:16px}
+.nav-dd .menu{right:auto;inset-inline-start:-20px}
+.pt-tips{border-right:0;border-inline-start:2px solid var(--gold);padding:4px 0 4px 0;padding-inline-start:16px}
+.prose th,.pt-table th,.pt-table td,.pt-table caption{text-align:start}
+/* status dots instead of emoji in pros/cons lists */
+.prose ul li.mk{list-style:none;position:relative}
+.prose ul li.mk::before{content:"";position:absolute;inset-inline-start:-1.1em;top:.72em;width:8px;height:8px;border-radius:50%}
+.prose li.mk-yes::before{background:#3E8E63}
+.prose li.mk-warn::before{background:#B8893A}
+.prose li.mk-no::before{background:#A8434F}
+.h-hero{font-size:clamp(2.75rem,7.2vw,7.25rem)}

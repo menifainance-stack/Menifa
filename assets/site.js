@@ -787,17 +787,6 @@
       });
     }, { threshold: .6 });
     $$('.testi .save').forEach(function (el) { cio.observe(el); });
-    // gentle 3D tilt of the fan following the cursor
-    var fan = $('#fan');
-    if (fan) {
-      var hero = fan.closest('section');
-      hero.addEventListener('mousemove', function (e) {
-        if (!root.classList.contains('fx-refined') || root.classList.contains('a11y-nomotion')) return;
-        var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        fan.style.transform = 'perspective(900px) rotateY(' + (x * 8).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
-      });
-      hero.addEventListener('mouseleave', function () { fan.style.transform = ''; });
-    }
   })();
 
   var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
