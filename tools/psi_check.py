@@ -19,6 +19,8 @@ PAGES = [
     "https://menifa.org/blog/" + urllib.parse.quote("הלוואת-גישור-לקניית-דירה.html"),
     "https://menifa.org/blog/" + urllib.parse.quote("ריבית-משכנתא-היום.html"),
     "https://menifa.org/yoetz-mashkantaot-tel-aviv.html",
+    # השוואה: דף הבית של מידרג (אושר 21.12.2026, סעיף 8 ברשימת הפעולות)
+    "https://www.midrag.co.il/",
 ]
 METRICS = {"lcp": "largest-contentful-paint", "fcp": "first-contentful-paint",
            "tbt": "total-blocking-time", "cls": "cumulative-layout-shift", "si": "speed-index"}
@@ -48,11 +50,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     for u in PAGES:
-        try:
-            rows.append(run(u))
-            print("OK", rows[-1])
-        except Exception as e:  # noqa
-            print("FAIL", u, e, file=sys.stderr)
+        for attempt in range(3):
+            try:
+                rows.append(run(u))
+                print("OK", rows[-1])
+                break
+            except Exception as e:  # noqa
+                # בלי PSI_API_KEY גוגל מחזירה 429 לכתובות IP משותפות של GitHub. ממתינים ומנסים שוב.
+                print("FAIL", u, attempt + 1, e, file=sys.stderr)
+                if "429" not in str(e):
+                    break
+                time.sleep(20 * (attempt + 1))
         time.sleep(3)
     if not rows:
         return

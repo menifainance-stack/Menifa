@@ -341,15 +341,15 @@
   /* ===== conversion events. Meta receives only PageView (in loadTrackers) and Lead (after the webhook). ===== */
   var evQ = [];
   var GA_ALLOW = {
-    form_submit_success: { form_id: 1, lead_uuid: 1, page_path: 1, landing_page_path: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 },
-    whatsapp_click: { wa_variant: 1, cta_location: 1, link_url: 1 },
+    form_submit_success: { hero_variant: 1, form_id: 1, lead_uuid: 1, page_path: 1, landing_page_path: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 },
+    whatsapp_click: { hero_variant: 1, wa_variant: 1, cta_location: 1, link_url: 1 },
     quiz_step: { step_number: 1 },
     quiz_start: { quiz: 1 },
-    quiz_complete: { quiz: 1 },
+    quiz_complete: { hero_variant: 1, quiz: 1 },
     form_start: { form_id: 1, page_path: 1, lead_source: 1 },
-    contact_phone: { page: 1, page_path: 1 },
+    contact_phone: { hero_variant: 1, page: 1, page_path: 1 },
     calculator_use: { calculator: 1, page: 1, page_path: 1 },
-    filecheck_cta_click: { cta_location: 1, cta_kind: 1, page_path: 1 }
+    filecheck_cta_click: { hero_variant: 1, cta_location: 1, cta_kind: 1, page_path: 1 }
   };
   var BLOCK_KEYS = { need: 1, answers: 1, currency: 1, value: 1, phone: 1, name: 1, email: 1, form: 1, link_text: 1, note: 1, income: 1, loan: 1, balance: 1, equity: 1, health: 1, amount: 1, text: 1, message: 1, ua: 1 };
   function sensitiveValue(v) {
@@ -373,6 +373,8 @@
     return clean;
   }
   function sendEvent(name, params) {
+    var hv = null; try { hv = localStorage.getItem('menifa-hero'); } catch (e) {}
+    if (hv === 'a' || hv === 'b') params = Object.assign({ hero_variant: hv }, params || {});
     var clean = cleanGaParams(name, params);
     (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, clean));
     if (window.__menifaGaRevoked || gaOff() || !consent || !consent.statistics) return;
@@ -660,6 +662,46 @@
       return { need: '₪' + fmt(need), gap: '₪' + fmt(gap), max: '₪' + fmt(max), pay: '₪' + fmt(pay), pti: pti.toFixed(0) + '%', cls: cls,
         _note: 'מחשבון עזרת הורים: דירת הילד ' + fmt(v.price) + ' ₪, הון של הילד ' + fmt(v.own) + ' ₪, חסר ' + fmt(gap) + ' ₪. דירת ההורים ' + fmt(v.value) + ' ₪, יתרה ' + fmt(v.balance) + ' ₪, אפשר לגייס עד ' + fmt(max) + ' ₪. הכנסת ההורים ' + fmt(v.income) + ' ₪, החזר ' + fmt(pay) + ' ₪/חודש (' + pti.toFixed(0) + '%) ב-' + v.rate + '% ל-' + v.years + ' שנים' };
     },
+    piraon: function (v) {
+      var n = v.years * 12, pay = pmt(v.balance, v.rate, v.years), pv = function (r) { var i = r / 100 / 12; return i === 0 ? pay * n : pay * (1 - Math.pow(1 + i, -n)) / i; };
+      var cap = v.avg < v.rate ? Math.max(0, pv(v.avg) - v.balance) : 0, disc = v.age >= 5 ? 30 : (v.age >= 3 ? 20 : 0);
+      var capNet = cap * (1 - disc / 100), notice = v.notice >= 10 ? 0 : v.balance * 0.001, total = capNet + notice + 60;
+      var cls = cap === 0 ? '<span class="pill ok">הריבית הממוצעת היום לא נמוכה מהריבית בחוזה, ולכן אין עמלת היוון</span>'
+        : (total > v.balance * 0.05 ? '<span class="pill bad">עמלה גבוהה. כדאי לבדוק פירעון חלקי, מועד אחר או מחזור רק של המסלולים בלי עמלה</span>' : '<span class="pill mid">יש עמלת היוון. בודקים אם החיסכון במחזור גדול ממנה</span>');
+      return { cap: '₪' + fmt(cap), disc: disc + '%', capnet: '₪' + fmt(capNet), notice: '₪' + fmt(notice), total: '₪' + fmt(total), cls: cls,
+        _note: 'מחשבון עמלת פירעון: מסלול קבוע ' + fmt(v.balance) + ' ₪, ריבית בחוזה ' + v.rate + '%, ממוצעת היום ' + v.avg + '%, ' + v.years + ' שנים שנותרו, ותק ' + v.age + ' שנים. עמלה משוערת ' + fmt(total) + ' ₪' };
+    },
+    kdaiut: function (v) {
+      var a = pmt(v.balance, v.cur, v.years), b = pmt(v.balance + v.fee, v.next, v.years), save = a - b, gross = save * v.years * 12, net = gross - v.costs;
+      var back = save > 0 ? Math.ceil(v.costs / save) : 0;
+      var cls = save <= 0 ? '<span class="pill bad">אחרי העמלה ההחזר לא יורד. בתרחיש הזה מחזור מלא לא משתלם</span>'
+        : (back > 60 ? '<span class="pill mid">העלויות חוזרות רק אחרי ' + back + ' חודשים. כדאי לבדוק מחזור חלקי</span>' : '<span class="pill ok">העלויות חוזרות תוך כ-' + back + ' חודשים</span>');
+      return { now: '₪' + fmt(a), next: '₪' + fmt(b), monthly: (save < 0 ? '-₪' : '₪') + fmt(Math.abs(save)), net: (net < 0 ? '-₪' : '₪') + fmt(Math.abs(net)), back: back ? back + ' חודשים' : '—', cls: cls,
+        _note: 'מחשבון כדאיות מחזור: יתרה ' + fmt(v.balance) + ' ₪, ' + v.cur + '% היום מול ' + v.next + '% אחרי, ' + v.years + ' שנים, עמלת פירעון ' + fmt(v.fee) + ' ₪, עלויות ' + fmt(v.costs) + ' ₪. חיסכון חודשי ' + fmt(save) + ' ₪, נטו לתקופה ' + fmt(net) + ' ₪' };
+    },
+    mivne: function (v) {
+      var min = Math.max(0, v.balance - v.land), cap = min * 1.2, gapTotal = Math.max(0, v.reinst - min);
+      var ratio = v.reinst > 0 ? Math.min(1, min / v.reinst) : 1, partial = v.damage * ratio, gapPart = v.damage - partial;
+      var cls = v.balance <= 30000 ? '<span class="pill ok">יתרה של 30,000 ₪ ומטה: לפי הוראה 451 אין חובה לביטוח נכס</span>'
+        : (gapTotal > 0 ? '<span class="pill bad">ביטוח לפי דרישת הבנק בלבד משאיר פער של כ-' + fmt(gapTotal) + ' ₪ באובדן מלא</span>' : '<span class="pill ok">הסכום שהבנק דורש מכסה את ערך הכינון</span>');
+      return { min: '₪' + fmt(min), cap: '₪' + fmt(cap), gap: '₪' + fmt(gapTotal), partial: '₪' + fmt(partial), gappart: '₪' + fmt(gapPart), cls: cls,
+        _note: 'מחשבון ביטוח מבנה: יתרה ' + fmt(v.balance) + ' ₪, ערך קרקע ' + fmt(v.land) + ' ₪, ערך כינון ' + fmt(v.reinst) + ' ₪. הבנק דורש ' + fmt(min) + ' ₪, פער באובדן מלא ' + fmt(gapTotal) + ' ₪' };
+    },
+    kamadira: function (v) {
+      var pay = Math.max(0, v.income * v.pti / 100 - v.oblig), i = v.rate / 100 / 12, n = v.years * 12;
+      var loanInc = i === 0 ? pay * n : pay * (1 - Math.pow(1 + i, -n)) / i;
+      var byEquity = v.ltv < 100 ? v.equity / (1 - v.ltv / 100) : Infinity, byIncome = v.equity + loanInc;
+      var price = Math.min(byEquity, byIncome), loan = Math.max(0, price - v.equity);
+      var cls = byEquity < byIncome ? '<span class="pill mid">ההון העצמי הוא מה שמגביל אתכם. כל 100 אלף ₪ הון נוסף מגדילים את התקרה בכ-' + fmt(100000 / (1 - v.ltv / 100)) + ' ₪</span>'
+        : '<span class="pill mid">ההכנסה היא מה שמגבילה אתכם. הארכת תקופה או סגירת הלוואות קיימות מגדילות את התקרה</span>';
+      return { pay: '₪' + fmt(pay), price: '₪' + fmt(price), loan: '₪' + fmt(loan), byeq: '₪' + fmt(byEquity), byinc: '₪' + fmt(byIncome), cls: cls,
+        _note: 'מחשבון כמה דירה: הכנסה נטו ' + fmt(v.income) + ' ₪, התחייבויות ' + fmt(v.oblig) + ' ₪, הון ' + fmt(v.equity) + ' ₪, מימון עד ' + v.ltv + '%, יחס החזר ' + v.pti + '%, ' + v.rate + '% ל-' + v.years + ' שנים. מחיר מקסימלי ' + fmt(price) + ' ₪, משכנתא ' + fmt(loan) + ' ₪' };
+    },
+    tsumot: function (v) {
+      var linked = v.amount * v.share / 100, growth = Math.pow(1 + v.idx / 100, v.months / 12) - 1, cost = linked * growth;
+      return { linked: '₪' + fmt(linked), cost: '₪' + fmt(cost), monthly: '₪' + fmt(v.months ? cost / v.months : 0),
+        _note: 'מחשבון הצמדה לתשומות: יתרת תשלומים לקבלן ' + fmt(v.amount) + ' ₪, צמוד ' + v.share + '%, ' + v.months + ' חודשים, מדד שנתי ' + v.idx + '%. הצמדה משוערת ' + fmt(cost) + ' ₪' };
+    },
     selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
   };
   $$('[data-calc]').forEach(function (box) {
@@ -677,6 +719,29 @@
     };
     $$('input', box).forEach(function (inp) { inp.addEventListener('input', run); });
     run();
+  });
+
+  /* ===== step-by-step quiz forms (form[data-steps]): one fieldset at a time ===== */
+  $$('form[data-steps]').forEach(function (form) {
+    var steps = $$('fieldset.step', form), cur = 0, started = false;
+    var back = $('[data-step-back]', form), count = $('.steps-count', form), quiz = form.getAttribute('data-lead') || 'quiz';
+    var show = function (k) {
+      cur = Math.max(0, Math.min(k, steps.length - 1));
+      steps.forEach(function (fs, j) { fs.hidden = j !== cur; });
+      if (back) back.hidden = cur === 0;
+      if (count) count.textContent = 'שלב ' + (cur + 1) + ' מתוך ' + steps.length;
+      var first = $('input:checked, input', steps[cur]); if (first && k > 0) first.focus();
+    };
+    $$('input[type=radio]', form).forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!started) { started = true; window.menifaTrack('quiz_start', { quiz: quiz }); }
+        window.menifaTrack('quiz_step', { step_number: cur + 1 });
+        if (cur < steps.length - 1) show(cur + 1);
+        if (cur === steps.length - 1) window.menifaTrack('quiz_complete', { quiz: quiz });
+      });
+    });
+    if (back) back.addEventListener('click', function () { show(cur - 1); });
+    show(0);
   });
 
   /* ===== lead forms ===== */
@@ -743,6 +808,7 @@
               if (isCampaignLead(data.source)) fireMetaLead(data.event_id);
               trackFormSuccess(form, data);
               finish(true);
+              if (!isCampaignLead(data.source) && !form.hasAttribute('data-no-todah')) location.assign('/todah.html?f=' + encodeURIComponent(String(data.source || '').slice(0, 40)));
             } else finish(false);
           }, function () { if (!done) { done = true; clearTimeout(t); finish(false); } });
       } else finish(false);
@@ -1230,7 +1296,7 @@
     box.innerHTML = '<p class="filecheck-t">בדיקת תיק ללא עלות</p>' +
       '<p class="filecheck-d">תמיר עובר על המשכנתא או על העסקה שלכם ואומר בשיחה אחת אם יש כאן כסף לחסוך. 30 דקות, בלי התחייבות.</p>' +
       '<div class="filecheck-acts">' +
-      (form ? '<a class="btn btn-a" href="#form" data-filecheck="form">השארת פרטים לבדיקה</a>' : '<a class="btn btn-a" href="../contact.html" data-filecheck="contact">השארת פרטים לבדיקה</a>') +
+      (form ? '<a class="btn btn-a" href="#form" data-filecheck="form">השארת פרטים לבדיקה</a>' : '<a class="btn btn-a" href="/bdikat-tik.html" data-filecheck="quiz">שאלון בדיקת תיק (דקה)</a>') +
       '<a class="btn btn-wa" href="' + waLink(waText) + '" data-filecheck="wa" rel="noopener noreferrer">וואטסאפ לתמיר</a></div>';
     prose.insertBefore(box, at);
     box.addEventListener('click', function (e) {

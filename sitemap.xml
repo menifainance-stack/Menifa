@@ -20,7 +20,7 @@
   <url>
     <loc>https://menifa.org/faq.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/faq.html"/>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -77,6 +77,76 @@
     <loc>https://menifa.org/mashkanta-begerushin.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/mashkanta-begerushin.html"/>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-kdaiut-mihzur.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-kdaiut-mihzur.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-amlat-piraon-mukdam.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-amlat-piraon-mukdam.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-kama-dira.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-kama-dira.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-bituach-mivne.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-bituach-mivne.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/machshevon-mas-rechisha.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/machshevon-mas-rechisha.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/ribit-prime-hayom.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/ribit-prime-hayom.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/madad-tsumot-habniya.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/madad-tsumot-habniya.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/mashkanta-hafucha.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/mashkanta-hafucha.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/milon-mashkanta.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/milon-mashkanta.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://menifa.org/bdikat-tik.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/bdikat-tik.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
