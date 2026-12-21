@@ -187,9 +187,7 @@
       "promise": "טבלת השוואה מזומן / לינארי / 20/80 מול הקבלן + צ'קליסט שאלות",
       "url": "https://menifa.org/g/mezuman/",
       "post": "2026-12-21 15:00 קרוסלה"
-    }
-  },
-  "assets_pending": {
+    },
     "טופס": {
       "promise": "צ'קליסט: 6 מצבים לבדיקת החזר מס לשכירים + טופס 135",
       "url": "https://menifa.org/g/tofes/",
@@ -250,5 +248,6 @@
       "url": "https://menifa.org/machshevon-ezrat-horim.html",
       "reel": "דור ההורים #1, טרם תוזמן"
     }
-  }
+  },
+  "assets_pending": {}
 }
