@@ -823,3 +823,13 @@ body{font-weight:400}
 .h-hero{font-size:clamp(2.75rem,7.2vw,7.25rem)}
 /* GEO: תשובה ישירה בפתיחת דף ("בקצרה") */
 .prose p.summary{border-inline-start:3px solid var(--gold-deep);padding:4px 16px 4px 0;margin-bottom:28px}
+/* quiz forms (bdikat-tik) */
+.quiz fieldset.step{border:0;padding:0;margin:0;display:grid;gap:14px}
+.quiz legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:10px;padding:0}
+.quiz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.quiz label.opt{display:flex;flex-direction:row;justify-content:flex-start;text-align:start;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border:1px solid rgba(230,201,128,.35);border-radius:12px;cursor:pointer}
+.quiz .opt:hover,.quiz .opt:focus-within{border-color:var(--gold)}
+.quiz .opt input{accent-color:var(--gold);width:18px;height:18px;flex:none}
+.quiz .steps-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.quiz .steps-count{font-size:.85rem;color:var(--muted)}
+.todah-video video{width:100%;max-width:420px;border-radius:14px}
