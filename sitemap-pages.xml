@@ -228,6 +228,13 @@
     <priority>0.88</priority>
   </url>
   <url>
+    <loc>https://menifa.org/shutafim.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/shutafim.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/yoetz-mashkantaot-tel-aviv.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/yoetz-mashkantaot-tel-aviv.html"/>
     <lastmod>2026-10-15</lastmod>
