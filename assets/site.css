@@ -821,3 +821,5 @@ body{font-weight:400}
 .prose li.mk-warn::before{background:#B8893A}
 .prose li.mk-no::before{background:#A8434F}
 .h-hero{font-size:clamp(2.75rem,7.2vw,7.25rem)}
+/* GEO: תשובה ישירה בפתיחת דף ("בקצרה") */
+.prose p.summary{border-inline-start:3px solid var(--gold-deep);padding:4px 16px 4px 0;margin-bottom:28px}

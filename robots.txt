@@ -2,4 +2,22 @@ User-agent: *
 Disallow: /studio/
 Disallow: /api/
 Allow: /
+
+# מנועי חיפוש ותשובות AI: גישה מלאה לתוכן הציבורי
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Disallow: /studio/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://menifa.org/sitemap-index.xml
 Sitemap: https://menifa.org/sitemap.xml
