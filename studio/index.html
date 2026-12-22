@@ -248,7 +248,7 @@ details.more[open] summary::after{transform:rotate(180deg)}
 <script>
 "use strict";
 const ST={voicing:"מכין קול",producing:"בהפקה",skipped:"לא עלה",pending:"ממתין לך",approved:"מאושר",changes:"מתעדכן",rejected:"נושא מתחלף",queued:"בתור לפרסום",published:"פורסם"};
-const LAY={split:"מסך מפוצל",pip:"דמות קטנה + כתבות",full:"רק תמיר",anim:"שכבת אנימציה"};
+const LAY={split:"מסך מפוצל",pip:"דמות קטנה + כתבות",full:"רק תמיר",anim:"תלת־ממד",anim3d:"תלת־ממד"};
 const DAYS=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"], DAYL=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const CLOSED=["queued","published","producing","skipped"];
 const $=s=>document.querySelector(s);
@@ -384,7 +384,7 @@ function renderCard({dir,keepScroll}={}){
     <div class="meta"><span class="when">יום ${DAYL[d.getDay()]} · ${d.getDate()}.${d.getMonth()+1}${r.slot?" · "+esc(r.slot):""}</span><span class="pill p-${esc(st)}">${esc(ST[st]||st)}</span></div>
     <h2>${esc(r.topic)}</h2>
     ${r.hook?`<div class="hook"><span>פתיח</span><b>${esc(r.hook)}</b></div>`:""}
-    <div class="chips">${vir?`<span class="chip score">🔥 ויראליות ${esc(vir)}/10</span>`:""}${r.pillar?`<span class="chip">${esc(r.pillar)}</span>`:""}${r.layout?`<span class="chip">${esc(LAY[r.layout]||r.layout)}</span>`:""}${r.comment_word?`<span class="chip">מילת תגובה: ${esc(r.comment_word)}</span>`:""}</div>
+    <div class="chips">${r.voice&&r.audio_path?`<span class="chip">🎙️ ${esc(r.voice.split("(")[0].trim())}</span>`:""}${vir?`<span class="chip score">🔥 ויראליות ${esc(vir)}/10</span>`:""}${r.pillar?`<span class="chip">${esc(r.pillar)}</span>`:""}${r.layout?`<span class="chip">${esc(LAY[r.layout]||r.layout)}</span>`:""}${r.comment_word?`<span class="chip">מילת תגובה: ${esc(r.comment_word)}</span>`:""}</div>
     ${trackHTML(r)}
     <div class="sec">
       <div class="sech"><h3>התסריט</h3>${canEdit?`<div class="tools"><button class="tbtn gold" data-a="edit">✏️ ערוך טקסט</button><button class="tbtn" data-a="ask">💬 בקשה</button></div>`:""}</div>
@@ -421,7 +421,7 @@ const rates=[1,1.15,1.3,1.5];
 $("#spd").textContent=rate+"×";
 $("#spd").onclick=()=>{rate=rates[(rates.indexOf(rate)+1)%rates.length];au.playbackRate=rate;$("#spd").textContent=rate+"×";LS.set("studio-rate",rate)};
 function setAudio(){
-  const r=row(cur);const src=r&&r.audio_path?`/api/studio/audio?date=${encodeURIComponent(r.date)}&v=${encodeURIComponent(r.audio_rev||"")}`:"";
+  const r=row(cur);const src=r&&r.audio_path?`/api/studio/audio?date=${encodeURIComponent(r.date)}&v=${encodeURIComponent((r.audio_rev||"")+"|"+r.audio_path)}`:"";
   const busy=isFixing(r)&&r.fix_stage!=="waiting_claude";
   $("#playBtn").disabled=!src||busy;
   if(au.dataset.src!==src){au.pause();au.dataset.src=src;if(src)au.src=src;else au.removeAttribute("src");$("#barI").style.width="0";$("#tm").textContent=src?"0:00":"אין קול";paint(-1)}
