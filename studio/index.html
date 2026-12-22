@@ -91,6 +91,8 @@ main{max-width:720px;margin:0 auto;padding:6px 14px calc(170px + var(--safe-b))}
 .p-approved,.p-queued,.p-published,.p-producing{background:var(--ok-bg);color:var(--ok)}
 .p-changes{background:var(--info-bg);color:var(--info)}
 .p-rejected{background:var(--bad-bg);color:var(--bad)}
+.p-stopping,.p-stopped{background:var(--bad-bg);color:var(--bad)}
+.s-stopping .dot,.s-stopped .dot{background:var(--bad)}
 .p-skipped{background:var(--card2);color:var(--muted)}
 h2{font-size:21px;line-height:1.35;margin:10px 0 8px;font-weight:800}
 .hook{background:var(--gold-bg);border-radius:14px;padding:10px 12px;font-size:15px;margin:0 0 10px}
@@ -192,6 +194,15 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .net{font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
 .net.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 
+/* finished video + stuck reels */
+.vid{width:100%;max-height:64dvh;border-radius:14px;background:#000;display:block}
+.btn-stop{background:var(--bad-bg);color:var(--bad)}
+.stuckbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:start;background:var(--gold-bg);color:var(--gold2);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;margin:4px 0 12px}
+.stk{border-top:1px solid var(--line);padding:14px 0}
+.stk b{display:block;font-size:15px;line-height:1.45}
+.stk small{display:block;color:var(--muted);font-size:13px;margin:2px 0 10px}
+.stk select{width:100%;font:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:12px;margin-bottom:8px}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:12px;max-width:520px;margin:0 auto;z-index:50;background:var(--ok);color:#06231A;font-weight:700;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateY(-220%);visibility:hidden;transition:transform .25s,visibility .25s}
 .toast.on{transform:none;visibility:visible}
@@ -247,10 +258,10 @@ details.more[open] summary::after{transform:rotate(180deg)}
 
 <script>
 "use strict";
-const ST={voicing:"מכין קול",producing:"בהפקה",skipped:"לא עלה",pending:"ממתין לך",approved:"מאושר",changes:"מתעדכן",rejected:"נושא מתחלף",queued:"בתור לפרסום",published:"פורסם"};
+const ST={voicing:"מכין קול",producing:"בהפקה",skipped:"לא עלה",pending:"ממתין לך",approved:"מאושר",changes:"מתעדכן",rejected:"נושא מתחלף",queued:"בתור לפרסום",stopping:"ממתין לעצירה",stopped:"הפרסום נעצר",published:"פורסם"};
 const LAY={split:"מסך מפוצל",pip:"דמות קטנה + כתבות",full:"רק תמיר",anim:"תלת־ממד",anim3d:"תלת־ממד"};
 const DAYS=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"], DAYL=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
-const CLOSED=["queued","published","producing","skipped"];
+const CLOSED=["queued","published","producing","skipped","stopped"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const todayISO=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date());
@@ -258,6 +269,7 @@ const fmt=t=>!isFinite(t)?"0:00":Math.floor(t/60)+":"+String(Math.floor(t%60)).p
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
+let stuck=[], free=[];
 let rows=[], meta={}, cur=null, pollT=null, editing=false, sheetOpen=false, pendingRender=false;
 let optimistic={}; // date -> {script, at}
 let pronQueue={};  // date -> [{word, spoken}]
@@ -294,7 +306,16 @@ $("#lf").addEventListener("submit",async ev=>{
 /* ---------- data ---------- */
 const visible=()=>{const t=todayISO();return rows.filter(r=>r.date>=t).sort((a,b)=>a.date.localeCompare(b.date))};
 const row=d=>rows.find(r=>r.date===d);
-const hash=r=>JSON.stringify([r.caption,r.first_comment,r.yt_title,r.cover_path,r.metricool,r.status,r.fix_stage,r.script,r.script_new,r.audio_rev,r.audio_path,r.fix_error,r.fix_note,r.topic,r.hook]);
+const hash=r=>JSON.stringify([r.video_path,r.stop_requested_at,r.caption,r.first_comment,r.yt_title,r.cover_path,r.metricool,r.status,r.fix_stage,r.script,r.script_new,r.audio_rev,r.audio_path,r.fix_error,r.fix_note,r.topic,r.hook]);
+const stateOf=r=>isFixing(r)?"changes":r.status==="queued"&&r.stop_requested_at?"stopping":r.status;
+const dow=iso=>new Date(iso+"T12:00:00").getDay();
+const dayName=iso=>`${dow(iso)===6?"מוצאי שבת":"יום "+DAYL[dow(iso)]} ${+iso.slice(8)}.${+iso.slice(5,7)}`;
+const goesUp=r=>((r.metricool&&r.metricool.scheduled_for)||"").slice(11,16)||r.slot||"";
+const nowHM=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit"}).format(new Date());
+const stopBy=iso=>({5:"13:55",6:"20:10"})[dow(iso)]||"17:30"; // keep equal to stopBy in api/studio/_lib.js
+const canStop=r=>r.date>todayISO()||(r.date===todayISO()&&nowHM()<stopBy(r.date));
+const planner=r=>/^https:\/\/app\.metricool\.com\//.test((r.metricool&&r.metricool.planner_url)||"")?r.metricool.planner_url:"https://app.metricool.com/planner/calendar?blogId=7258485";
+const watching=()=>{const v=$("#vid");return v&&(!v.paused||(v.currentTime>0&&!v.ended))};
 const isFixing=r=>r&&["received","script_ready","voicing","waiting_claude"].includes(r.fix_stage);
 
 async function load(first){
@@ -311,7 +332,7 @@ async function load(first){
       cur=(saved&&v.some(r=>r.date===saved)&&saved)||(v.find(r=>r.status==="pending")||v.find(r=>r.date===t)||v[0]||{}).date||null}
     renderChrome();
     const changed=!cur||old!==hash(row(cur));
-    if(first)renderCard();else if(changed)softRender();
+    if(first){renderCard();loadStuck()}else if(changed)softRender();
   }catch(e){if(e.code===500||e.code===503){showLogin();$("#lerr").textContent="חסרות הגדרות ב־Vercel (STUDIO_PASSWORD, GH_TOKEN)";return}
     if(e.code!==401)$("#sync").classList.add("off")}
   const busy=rows.some(isFixing);
@@ -320,8 +341,8 @@ async function load(first){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 
 /* never re-render under the user's fingers: wait until he stops editing / closes a sheet */
-function softRender(){if(editing||sheetOpen){pendingRender=true;return}renderCard({keepScroll:true})}
-function flushRender(){if(pendingRender&&!editing&&!sheetOpen){pendingRender=false;renderCard({keepScroll:true})}}
+function softRender(){if(editing||sheetOpen||watching()){pendingRender=true;return}renderCard({keepScroll:true})}
+function flushRender(){if(pendingRender&&!editing&&!sheetOpen&&!watching()){pendingRender=false;renderCard({keepScroll:true})}}
 
 /* ---------- chrome: progress + week strip + banner ---------- */
 function renderChrome(){
@@ -333,11 +354,11 @@ function renderChrome(){
   const days=meta.credits!=null?Math.floor(meta.credits/32):null;
   $("#sub").textContent=pend?`${pend} ממתינים לאישור שלך`:(v.length?"הכול מטופל ✓":"אין תכנים לשבוע הקרוב")+(days!=null?` · קרדיטים ל־${days} ימים`:"");
   const t=todayISO();
-  $("#week").innerHTML=v.map(r=>{const d=new Date(r.date+"T12:00:00");const st=isFixing(r)?"changes":r.status;
+  $("#week").innerHTML=v.map(r=>{const d=new Date(r.date+"T12:00:00");const st=stateOf(r);
     return `<button class="day s-${esc(st)} ${r.date===cur?"on":""} ${r.date===t?"today":""}" data-go="${esc(r.date)}" aria-label="${DAYL[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}, ${esc(ST[st]||st)}">
       <span class="dn">${DAYS[d.getDay()]}</span><span class="dd">${d.getDate()}</span><span class="dot"></span></button>`}).join("");
   const on=$(".day.on");if(on)on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
-  $("#banner").innerHTML=meta.alert?`<details class="banner"><summary>⚠️ הודעה מהרוטינה · הקש לפרטים</summary><div style="margin-top:6px">${esc(meta.alert)}</div></details>`:"";
+  $("#banner").innerHTML=(stuck.length?`<button class="stuckbtn" data-a="stuck"><span>${stuck.length===1?"ריל אחד שאישרת ולא עלה":stuck.length+" רילסים שאישרת ולא עלו"}</span><span>בחר יום ←</span></button>`:"")+(meta.alert?`<details class="banner"><summary>⚠️ הודעה מהרוטינה · הקש לפרטים</summary><div style="margin-top:6px">${esc(meta.alert)}</div></details>`:"");
 }
 $("#week").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 
@@ -367,12 +388,19 @@ function trackHTML(r){
   const lbl={received:"הטקסט נשמר. מכין את הקול החדש…",script_ready:"הטקסט מוכן. מייצר את הקול שלך…",voicing:"מייצר את הקול שלך (כ־2 דקות)…"}[s];
   return `<div class="track"><h4>🛠️ ${lbl}</h4><div class="steps">${[0,1,2].map(k=>`<i class="${k<n?"d":k===n?"n":""}"></i>`).join("")}</div><p>אפשר לעבור לתוכן הבא, זה ממשיך ברקע.</p></div>`;
 }
+function stopHint(r){
+  const link=`<a href="${esc(planner(r))}" target="_blank" rel="noopener">פתח ב־Metricool</a>`;
+  if(r.status==="stopped")return `<div class="hint">הפרסום נעצר, והריל שמור כטיוטה. ${link}</div>`;
+  if(r.status!=="queued")return"";
+  if(r.stop_requested_at)return `<div class="track errk"><h4>בקשת העצירה נשמרה</h4><p>הפוסט יהפוך לטיוטה לפני השעה ${esc(goesUp(r))}, וכאן יופיע "הפרסום נעצר". רוצה לעצור מיד? ${link}</p></div>`;
+  return canStop(r)?`<div class="hint">אפשר לעצור כאן עד ${stopBy(r.date)} ביום הפרסום.</div>`:`<div class="hint">לעצירה בשלב הזה: ${link}</div>`;
+}
 function renderCard({dir,keepScroll}={}){
   $("#dock").classList.toggle("hidden",editing);
   const stage=$("#stage");const y=window.scrollY;
   const r=row(cur);
   if(!r){stage.innerHTML='<div class="empty">אין עדיין תכנים מתוכננים.<br>התכנון השבועי ימלא את השבוע הקרוב.</div>';renderDock();return}
-  const d=new Date(r.date+"T12:00:00");const st=isFixing(r)?"changes":r.status;
+  const d=new Date(r.date+"T12:00:00");const st=stateOf(r);
   const script=(optimistic[r.date]&&optimistic[r.date].script)||r.script_new||r.script||"";
   const fixw=new Set([...(r.pron_fixed||[]),...(r.pron_map||[]),...(pronQueue[r.date]||[])].map(x=>x.word));
   const vir=r.virality&&r.virality.confidence?r.virality.confidence:r.confidence;
@@ -386,6 +414,9 @@ function renderCard({dir,keepScroll}={}){
     ${r.hook?`<div class="hook"><span>פתיח</span><b>${esc(r.hook)}</b></div>`:""}
     <div class="chips">${r.voice&&r.audio_path?`<span class="chip">🎙️ ${esc(r.voice.split("(")[0].trim())}</span>`:""}${vir?`<span class="chip score">🔥 ויראליות ${esc(vir)}/10</span>`:""}${r.pillar?`<span class="chip">${esc(r.pillar)}</span>`:""}${r.layout?`<span class="chip">${esc(LAY[r.layout]||r.layout)}</span>`:""}${r.comment_word?`<span class="chip">מילת תגובה: ${esc(r.comment_word)}</span>`:""}</div>
     ${trackHTML(r)}
+    ${r.video_path?`<div class="sec"><div class="sech"><h3>הסרטון המוכן</h3></div>
+      <video class="vid" id="vid" controls playsinline preload="none" ${r.cover_path?`poster="/api/studio/cover?date=${encodeURIComponent(r.date)}&v=${encodeURIComponent(r.cover_rev||r.cover_path)}"`:""} src="/api/studio/video?date=${encodeURIComponent(r.date)}&v=${encodeURIComponent(r.video_url||r.video_path)}"></video>
+      ${stopHint(r)}</div>`:stopHint(r)}
     <div class="sec">
       <div class="sech"><h3>התסריט</h3>${canEdit?`<div class="tools"><button class="tbtn gold" data-a="edit">✏️ ערוך טקסט</button><button class="tbtn" data-a="ask">💬 בקשה</button></div>`:""}</div>
       <div id="scriptBox"><div class="script" id="script">${words(script,fixw)}</div>
@@ -412,7 +443,10 @@ function renderDock(){
   const navn=`<button class="btn btn-soft" data-a="next" ${i>=v.length-1?"disabled":""} aria-label="הבא" style="flex:.5">←</button>`;
   if(isFixing(r)&&r.fix_stage!=="waiting_claude"){a.innerHTML=`${nav}<div class="dockmsg" style="flex:3">הקול החדש בהכנה…</div>${navn}`;return}
   if(r.status==="approved"){a.innerHTML=`${nav}<button class="btn btn-soft" data-a="unapprove">↺ בטל אישור</button><div class="dockmsg" style="flex:1.4;color:var(--ok)">✓ מאושר</div>${navn}`;return}
-  if(CLOSED.includes(r.status)){a.innerHTML=`${nav}<div class="dockmsg" style="flex:3">${esc(ST[r.status])}${r.status==="queued"?" · יעלה ב־"+esc(r.slot||""):""}</div>${navn}`;return}
+  if(r.status==="queued"&&canStop(r)){a.innerHTML=r.stop_requested_at
+    ?`${nav}<button class="btn btn-soft" data-a="unstop" style="flex:3">↺ בטל את העצירה</button>${navn}`
+    :`${nav}<div class="dockmsg" style="flex:1.6">יעלה ב־${esc(goesUp(r))}</div><button class="btn btn-stop" data-a="stop" style="flex:1.6">עצור פרסום</button>${navn}`;return}
+  if(CLOSED.includes(r.status)){a.innerHTML=`${nav}<div class="dockmsg" style="flex:3">${esc(ST[r.status])}${r.status==="queued"?" · יעלה ב־"+esc(goesUp(r)):""}</div>${navn}`;return}
   a.innerHTML=`${nav}<button class="btn btn-soft" data-a="swap">החלף נושא</button><button class="btn btn-ok" data-a="approve" ${r.audio_path?"":"disabled"}>✓ אשר</button>${navn}`;
 }
 
@@ -472,6 +506,9 @@ document.addEventListener("click",async e=>{
   if(a==="unapprove")return act("unapprove",{},"האישור בוטל");
   if(a==="swap")return openSwap();
   if(a==="post")return openPost();
+  if(a==="stuck")return openStuck();
+  if(a==="stop")return openStop();
+  if(a==="unstop")return act("unstop",{},"העצירה בוטלה, הריל יעלה כרגיל");
   if(a==="capmore"){const c=$("#cap");if(c){c.classList.toggle("open");b.textContent=c.classList.contains("open")?"פחות":"עוד…"}return}
   if(a==="sendpron")return sendPron();
   if(a==="clearpron"){delete pronQueue[cur];renderCard({keepScroll:true});return}
@@ -484,7 +521,7 @@ async function act(action,extra,okMsg,{optimisticStatus}={}){
     const i=rows.findIndex(x=>x.date===date);if(i>=0&&res.doc)rows[i]=res.doc;
     renderChrome();if(date===cur)renderCard({keepScroll:true});okMsg&&toast(okMsg);return true}
   catch(err){if(prev){const i=rows.findIndex(x=>x.date===date);rows[i]=err.doc||prev}renderChrome();if(date===cur)renderCard({keepScroll:true});
-    if(err.code!==401)toast(err.message==="locked"?"התוכן כבר בהפקה ולא ניתן לשנות":"השמירה לא הצליחה, נסה שוב",{err:true});return false}
+    if(err.code!==401)toast(err.message==="late"?"מאוחר מדי לעצור מכאן, אפשר לעצור ב־Metricool":err.message==="locked"?"התוכן כבר בהפקה ולא ניתן לשנות":"השמירה לא הצליחה, נסה שוב",{err:true});return false}
 }
 async function approve(){
   const date=cur;buzz(25);stopAudio();
@@ -551,7 +588,7 @@ function openPost(){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html,onOpen){$("#sheetBody").innerHTML=html;sheetOpen=true;$("#scrim").classList.add("on");$("#sheet").classList.add("on");onOpen&&setTimeout(onOpen,220)}
+function openSheet(html,onOpen){$("#sheetBody").onclick=null;$("#sheetBody").innerHTML=html;sheetOpen=true;$("#scrim").classList.add("on");$("#sheet").classList.add("on");onOpen&&setTimeout(onOpen,220)}
 function closeSheet(){sheetOpen=false;$("#scrim").classList.remove("on");$("#sheet").classList.remove("on");setTimeout(flushRender,260)}
 $("#scrim").onclick=closeSheet;
 (function swipeSheet(){let y0=null;const s=$("#sheet");s.addEventListener("touchstart",e=>{if(s.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});
@@ -594,6 +631,31 @@ function openSwap(){
   $("#sNo").onclick=closeSheet;
   $("#sGo").onclick=async()=>{const v=$("#sIn").value.trim();closeSheet();stopAudio();await act("reject",{fix_content:v||"החלף נושא"},"✓ נושא חדש בהכנה",{optimisticStatus:"rejected"})};
 }
+function openStop(){
+  const r=row(cur);
+  openSheet(`<h3>לעצור את הפרסום?</h3><p>"${esc(r.topic)}" לא יעלה ב־${esc(goesUp(r))}. הריל יישמר כטיוטה ב־Metricool.</p>
+    <div class="sheetacts"><button class="btn btn-stop" id="stGo">עצור פרסום</button><button class="btn btn-soft" id="stNo">השאר בתור</button></div>`);
+  $("#stNo").onclick=closeSheet;
+  $("#stGo").onclick=async()=>{closeSheet();await act("stop",{},"בקשת העצירה נשמרה")};
+}
+
+/* ---------- approved reels that never went up ---------- */
+async function loadStuck(){try{const j=await api("stuck");stuck=j.stuck||[];free=j.free||[];renderChrome()}catch(e){/* the rest of the dashboard works without it */}}
+function openStuck(){
+  openSheet(`<h3>אישרת, ועדיין לא עלו</h3><p>בחר יום פנוי. הקול יוקלט מחדש בקול הקבוע, והריל יחזור אליך לאישור.</p>
+    ${stuck.map(s=>`<div class="stk" data-d="${esc(s.date)}"><b>${esc(s.topic)}</b><small>תוכנן ל${esc(dayName(s.date))} · ${s.produced?"הופק בקול הישן ולא תוזמן":"לא הופק"}</small>
+      <select aria-label="יום חדש">${free.map(f=>`<option value="${esc(f)}">${esc(dayName(f))}</option>`).join("")}</select>
+      <div class="sheetacts" style="margin-top:0"><button class="btn btn-gold" data-s="move">העבר ליום הזה</button><button class="btn btn-soft" data-s="drop">לא להעלות</button></div></div>`).join("")}`);
+  $("#sheetBody").onclick=async e=>{
+    const b=e.target.closest("[data-s]");if(!b)return;
+    const box=b.closest(".stk"),date=box.dataset.d,to=box.querySelector("select").value,move=b.dataset.s==="move";
+    box.querySelectorAll("button").forEach(x=>x.disabled=true);
+    try{await api("stuck",{action:b.dataset.s,date,to});closeSheet();toast(move?`✓ עבר ל${dayName(to)}. הקול החדש בהכנה`:"✓ הוסר מהרשימה");await loadStuck();load()}
+    catch(err){box.querySelectorAll("button").forEach(x=>x.disabled=false);if(err.code!==401)toast(err.message==="taken"?"היום הזה כבר נתפס, בחר יום אחר":"השמירה לא הצליחה, נסה שוב",{err:true});if(err.message==="taken"){await loadStuck();if(sheetOpen)openStuck()}}
+  };
+}
+document.addEventListener("play",e=>{if(e.target.id==="vid")stopAudio();else if(e.target===au){const v=$("#vid");v&&v.pause()}},true);
+
 $("#infoBtn").onclick=()=>openSheet(`<h3>איך זה עובד</h3>
   <p>▶ האזן לקול. המילים נדלקות בזמן ההשמעה, והקשה על מילה בזמן ההשמעה מקפיצה אליה.</p>
   <p>👆 מילה נשמעת לא טוב? הקש עליה, כתוב איך לומר אותה, וההגייה תתוקן לתמיד.</p>
@@ -602,12 +664,13 @@ $("#infoBtn").onclick=()=>openSheet(`<h3>איך זה עובד</h3>
   <p>↔ החלקה ימינה ושמאלה עוברת בין הימים.</p>
   <p>📱 בכל תוכן רואים את הקאבר לגריד, הכיתוב והתגובה הראשונה, ואפשר לערוך אותם מיד.</p>
   <p>🚀 אחרי אישור: הריל מופק ומתוזמן ב־Metricool לאינסטגרם (עם אלי כשותף), פייסבוק, טיקטוק, יוטיוב Shorts ו־Google.</p>
-  <p style="color:var(--dim)">שעות פרסום: א׳–ה׳ 19:27 · שישי 14:27 · מוצ״ש 20:27</p>
+  <p>▶ אחרי ההפקה אפשר לצפות בסרטון המוכן, ולעצור את הפרסום.</p>
+  <p style="color:var(--dim)">שעות פרסום: א׳–ה׳ 18:07 · שישי 14:27 · מוצ״ש 20:45</p>
   <div class="sheetacts"><button class="btn btn-gold" onclick="closeSheet()">הבנתי</button></div>`);
 
 /* swipe between days (RTL: swipe left = next) */
 (function swipe(){let x0=null,y0=null,t0=0;const m=document.querySelector("main");
-  m.addEventListener("touchstart",e=>{if(editing||e.target.closest("textarea,a,details"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  m.addEventListener("touchstart",e=>{if(editing||e.target.closest("textarea,a,details,video"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   m.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Date.now()-t0<600&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1)},{passive:true})})();
 document.addEventListener("keydown",e=>{if(editing||sheetOpen||e.target.matches("input,textarea"))return;

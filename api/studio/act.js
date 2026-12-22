@@ -1,4 +1,4 @@
-const { guard, readJson, writeJson, body, PLAN_DIR } = require("./_lib");
+const { guard, readJson, writeJson, body, canStop, PLAN_DIR } = require("./_lib");
 const now = () => new Date().toISOString();
 module.exports = async (req, res) => {
   if (!guard(req, res)) return;
@@ -11,9 +11,16 @@ module.exports = async (req, res) => {
     let cur;
     try { cur = await readJson(path); } catch (e) { return res.status(404).json({ error: "not found" }); }
     const d = cur.data;
-    if (["queued", "published", "producing"].includes(d.status)) return res.status(409).json({ error: "locked", doc: d });
+    const stopping = b.action === "stop" || b.action === "unstop";
+    if (!stopping && ["queued", "published", "producing", "stopped"].includes(d.status)) return res.status(409).json({ error: "locked", doc: d });
     let msg;
-    if (b.action === "approve") {
+    if (stopping) {
+      // Only records the request. The scheduled check before publishing turns the Metricool post into a draft and sets status "stopped".
+      if (d.status !== "queued") return res.status(409).json({ error: "state", doc: d });
+      if (!canStop(date)) return res.status(409).json({ error: "late", doc: d });
+      d.stop_requested_at = b.action === "stop" ? now() : "";
+      msg = `studio: ${b.action} ${date}`;
+    } else if (b.action === "approve") {
       if (!d.audio_path) return res.status(409).json({ error: "no audio" });
       Object.assign(d, { status: "approved", decided_at: now() }); msg = `studio: approve ${date}`;
     } else if (b.action === "reject") {
