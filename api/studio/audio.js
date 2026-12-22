@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
   const buf = Buffer.from(await r.arrayBuffer());
   res.setHeader("Content-Type", "audio/mpeg");
   res.setHeader("Accept-Ranges", "bytes");
-  res.setHeader("Cache-Control", "private, max-age=600");
+  res.setHeader("Cache-Control", "private, no-cache");
   const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
   if (m) {
     const start = m[1] ? parseInt(m[1], 10) : Math.max(0, buf.length - parseInt(m[2], 10));
