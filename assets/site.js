@@ -679,6 +679,14 @@
       return { now: '₪' + fmt(a), next: '₪' + fmt(b), monthly: (save < 0 ? '-₪' : '₪') + fmt(Math.abs(save)), net: (net < 0 ? '-₪' : '₪') + fmt(Math.abs(net)), back: back ? back + ' חודשים' : '—', cls: cls,
         _note: 'מחשבון כדאיות מחזור: יתרה ' + fmt(v.balance) + ' ₪, ' + v.cur + '% היום מול ' + v.next + '% אחרי, ' + v.years + ' שנים, עמלת פירעון ' + fmt(v.fee) + ' ₪, עלויות ' + fmt(v.costs) + ' ₪. חיסכון חודשי ' + fmt(save) + ' ₪, נטו לתקופה ' + fmt(net) + ' ₪' };
     },
+    sachar: function (v) {
+      var base = pmt(v.loan, v.rate, v.years), n = v.years * 12, save = base - pmt(v.loan, Math.max(0.01, v.rate - v.gap), v.years);
+      var back = Math.round(v.fee / save), lo = 0, hi = v.rate - 0.01;
+      for (var k = 0; k < 40; k++) { var mid = (lo + hi) / 2; if ((base - pmt(v.loan, v.rate - mid, v.years)) * n < v.fee) lo = mid; else hi = mid; }
+      var cls = back > n ? '<span class="pill bad">בתרחיש הזה שכר הטרחה לא חוזר לאורך התקופה</span>'
+        : (back > 60 ? '<span class="pill mid">החזרה איטית, יותר מחמש שנים. שקלו פגישה בודדת במקום ליווי מלא</span>' : '<span class="pill ok">בתרחיש הזה שכר הטרחה חוזר תוך חמש שנים</span>');
+      return { monthly: '₪' + fmt(save), total: '₪' + fmt(save * n), back: back > n ? '—' : back + ' חודשים', min: hi.toFixed(2) + '%', cls: cls };
+    },
     mivne: function (v) {
       var min = Math.max(0, v.balance - v.land), cap = min * 1.2, gapTotal = Math.max(0, v.reinst - min);
       var ratio = v.reinst > 0 ? Math.min(1, min / v.reinst) : 1, partial = v.damage * ratio, gapPart = v.damage - partial;

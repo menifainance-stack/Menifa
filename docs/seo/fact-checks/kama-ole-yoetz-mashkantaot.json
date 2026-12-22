@@ -1,0 +1,179 @@
+{
+ "article": "kama-ole-yoetz-mashkantaot.html",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "text": "ליווי מלא 6,000–9,000 ש\"ח לפני מע\"מ, תיק מורכב 10,000–20,000 ש\"ח",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/career/news/article/20039793",
+     "published": "2026-09-09",
+     "quote": "שכר הטרחה של יועץ עצמאי לליווי מלא של משכנתא עומד על 6 עד 9 אלף שקל לתיק לפני מע\"מ"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (עודכן)",
+     "url": "https://supermarker.themarker.com/Mortgage/MortgageBrokersGuideForMortgageConsultant.aspx",
+     "published": "2026-11-01",
+     "quote": "נע סביב טווח מחירים ריאלי של 7,000 ש\"ח עם סטיה של 1,000 ש\"ח למעלה או למטה"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (עודכן)",
+     "url": "https://supermarker.themarker.com/Mortgage/MortgageBrokersGuideForMortgageConsultant.aspx",
+     "published": "2026-11-01",
+     "quote": "ייעוץ מורכב ושירותים נוספים יכולים להעלות את הסכום ל- 10,000 אלף ש\"ח ואפילו עד 20,000 ש\"ח"
+    },
+    {
+     "name": "ערוץ 10",
+     "url": "https://ch10.co.il/en/?p=1021125",
+     "published": "2025-10-23",
+     "quote": "Complex transactions: The cost is between 10,000 and 20,000 NIS, depending on the complexity of the case"
+    }
+   ],
+   "still_valid": "נבדק 22.12.2026: המקור מספטמבר 2026 והמקור שעודכן בנובמבר 2026 נותנים אותו סדר גודל."
+  },
+  {
+   "text": "פגישת ייעוץ בודדת 500–1,000 ש\"ח",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן (עודכן)",
+     "url": "https://www.nadlancenter.co.il/article/5017",
+     "published": "2024-01-08",
+     "quote": "פגישה עם יועץ משכנתאות עולה בין 500 ל-1,000 שקלים."
+    },
+    {
+     "name": "ערוץ 10",
+     "url": "https://ch10.co.il/en/?p=1021125",
+     "published": "2025-10-23",
+     "quote": "usually costs between 500 and 1,000 NIS"
+    }
+   ],
+   "still_valid": "עדכון אחרון של המקור ב-2024; המקור השני, מאוקטובר 2025, נותן אותו טווח. הדף מציין את תאריך המקור."
+  },
+  {
+   "text": "בניית תמהיל בלבד 2,000–3,000 ש\"ח",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן (עודכן)",
+     "url": "https://www.nadlancenter.co.il/article/5017",
+     "published": "2024-01-08",
+     "quote": "שירות זה עולה בין 2,000 ל-3,000 שקל ודורש 3-2 פגישות."
+    },
+    {
+     "name": "ערוץ 10",
+     "url": "https://ch10.co.il/en/?p=1021125",
+     "published": "2025-10-23",
+     "quote": "The cost of the service ranges from 2,000 to 3,000 NIS."
+    }
+   ],
+   "still_valid": "עדכון אחרון של המקור ב-2024; המקור השני, מאוקטובר 2025, נותן אותו טווח. הדף מציין את תאריך המקור."
+  },
+  {
+   "text": "מע\"מ של 18%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20041450",
+     "published": "2026-09-06",
+     "quote": "שיעור המע\"מ בישראל עלה מ-17% ל-18% ב-1 בינואר 2025"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/general/news/article/20044738",
+     "published": "2026-10-14",
+     "quote": "בתחילת 2025 עלה המע\"מ מ-17% ל-18%"
+    }
+   ],
+   "note": "שני המקורות מאותו אתר. לבדוק שוב בינואר 2027."
+  },
+  {
+   "text": "לרוב התשלום מתחלק: חלק בתחילת העבודה והיתרה בחתימה",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ערוץ 10",
+     "url": "https://ch10.co.il/en/?p=1021125",
+     "published": "2025-10-23",
+     "quote": "half at the beginning of the consultation and half at the signing of the mortgage"
+    },
+    {
+     "name": "גלובס, אפרת אהרוני, באתר mako",
+     "url": "https://www.mako.co.il/finances-personal/guides/Article-62633ac0527c021006.htm",
+     "published": "2009-04-21",
+     "quote": "דרשו לפצל את התשלום על הייעוץ לתחילת התהליך ולסופו"
+    }
+   ],
+   "still_valid": "המקור מ-2025 מתאר אותו נוהג. הדף אומר שאין כלל מחייב."
+  },
+  {
+   "text": "שתי שיטות: מחיר קבוע או מחיר לפי החיסכון",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker (עודכן)",
+     "url": "https://supermarker.themarker.com/Mortgage/MortgageBrokersGuideForMortgageConsultant.aspx",
+     "published": "2026-11-01",
+     "quote": "מחיר קבוע מראש. זו שיטה הוגנת ורצויה. / מחיר הנקבע לפי הסכום שהיועץ חסך לכם."
+    }
+   ]
+  },
+  {
+   "text": "זוג שילם 17,848 ש\"ח, ובית המשפט קבע לחברת הייעוץ 9,000 ש\"ח כולל מע\"מ",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20036256",
+     "published": "2026-07-18",
+     "quote": "זכאית לסך כולל מע\"מ של 9,000 ₪ עבור הפעולות שביצעה"
+    }
+   ],
+   "note": "דיווח יחיד על פסק דין בתביעות קטנות. לא ידוע אם הוגש ערעור."
+  },
+  {
+   "text": "כל רבע אחוז על מיליון ש\"ח ל-25 שנה שווה כ-143 ש\"ח בחודש",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "שפיצר, 300 תשלומים: 5,701.17 ב-4.75% מול 5,558.32 ב-4.50%. הפרש כולל 42,855."
+  },
+  {
+   "text": "ליווי מחזור במניפה פיננסית 4,900 ש\"ח",
+   "kind": "tamir",
+   "verdict": "verified",
+   "note": "המחיר המפורסם היחיד, אישור תמיר 05.10.2026 (CLAUDE.md)"
+  }
+ ],
+ "removed": [
+  {
+   "text": "לפי המרכז הישראלי לצרכנות פיננסית, 5,000 עד 9,000 ש\"ח",
+   "verdict": "unsupported",
+   "why": "לא נמצא פרסום כזה"
+  },
+  {
+   "text": "ברוב התיקים הייעוץ מחזיר את עצמו",
+   "verdict": "unsupported",
+   "why": "הבטחה בלי נתון; הוחלפה במחשבון ובטבלה"
+  },
+  {
+   "text": "תהליך משכנתא לוקח 4 עד 8 שבועות",
+   "verdict": "unsupported",
+   "why": "בלי מקור"
+  },
+  {
+   "text": "יועץ חוסך פי 15 עד 30 (המאמר הכפול בבלוג)",
+   "verdict": "unsupported",
+   "why": "המאמר אוחד לדף הזה בהפניה 301"
+  }
+ ]
+}
