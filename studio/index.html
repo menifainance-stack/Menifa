@@ -203,6 +203,53 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .stk small{display:block;color:var(--muted);font-size:13px;margin:2px 0 10px}
 .stk select{width:100%;font:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:12px;margin-bottom:8px}
 
+/* ---------- business view ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:720px;margin:10px auto 0;background:var(--bg2);border-radius:14px;padding:4px}
+.tabs button{padding:8px;border-radius:11px;font-size:14px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink)}
+.subs{display:flex;gap:6px;max-width:720px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none}
+.subs button{flex:1 0 auto;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.subs button.on{background:var(--gold);border-color:var(--gold);color:#1B1206}
+.biz #week,.biz #dock,.biz #banner,.biz #stage{display:none}
+body:not(.biz) #biz,body:not(.biz) #subs{display:none}
+.biz main{padding-bottom:calc(40px + var(--safe-b))}
+#biz .card{margin-bottom:12px}
+#biz h2{font-size:17px;margin:0 0 8px}
+.big{font-size:32px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.big small{font-size:15px;color:var(--muted);font-weight:500}
+.meter{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:8px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tri div{background:var(--bg2);border-radius:14px;padding:10px 6px;text-align:center}
+.tri b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.tri span{font-size:12px;color:var(--muted)}
+.fun{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch}
+.fun>*{padding:9px 0;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.fun>:nth-last-child(-n+3){border:0}
+.fun b{font-size:19px;padding-inline-start:16px;font-variant-numeric:tabular-nums}
+.fun small{color:var(--muted);font-size:12px;text-align:end}
+.lrow{display:block;width:100%;text-align:start}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lhead b{font-size:16px}
+.lhead small,.sub2{display:block;color:var(--muted);font-size:13px}
+.scr{flex:none;min-width:52px;text-align:center;border-radius:12px;padding:5px 8px;background:var(--gold-bg);color:var(--gold2);font-weight:800;font-size:18px;line-height:1.2}
+.scr small{font-size:10px;font-weight:700;color:inherit}
+.scr.na{background:var(--bg2);color:var(--muted);font-size:12px;padding:8px}
+.clock{font-size:13px;font-weight:700;margin-top:6px}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}.c-dim{color:var(--muted)}
+.note2{font-size:13px;color:var(--muted);margin:8px 0 0}
+.warnbox{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 0 auto;min-height:42px;padding:8px 12px;font-size:14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.seg button.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.adb{height:7px;border-radius:5px;background:var(--line);margin:6px 0;overflow:hidden}.adb i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-of-type{border-top:0}
+.item b{display:block;font-size:15px;line-height:1.45}
+.itemf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.sheet select{width:100%;font:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:12px}
+table.w{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+table.w td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}table.w td:last-child{text-align:end;white-space:nowrap;font-weight:700;padding-inline-start:10px}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:12px;max-width:520px;margin:0 auto;z-index:50;background:var(--ok);color:#06231A;font-weight:700;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateY(-220%);visibility:hidden;transition:transform .25s,visibility .25s}
 .toast.on{transform:none;visibility:visible}
@@ -232,12 +279,15 @@ details.more[open] summary::after{transform:rotate(180deg)}
         <button class="icobtn" id="infoBtn" aria-label="מידע">ⓘ</button>
       </div>
     </div>
+    <div class="tabs" role="tablist"><button data-v="reels" class="on">רילסים</button><button data-v="biz">לידים והכנסה</button></div>
+    <div class="subs" id="subs"></div>
     <div class="week" id="week"></div>
   </div>
 
   <main>
     <div id="banner"></div>
     <div id="stage"><div class="empty">טוען את התוכנית…</div></div>
+    <div id="biz"></div>
   </main>
 
   <div class="dock" id="dock"><div class="dockin">
@@ -588,7 +638,7 @@ function openPost(){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html,onOpen){$("#sheetBody").onclick=null;$("#sheetBody").innerHTML=html;sheetOpen=true;$("#scrim").classList.add("on");$("#sheet").classList.add("on");onOpen&&setTimeout(onOpen,220)}
+function openSheet(html,onOpen){$("#sheetBody").onclick=null;$("#sheetBody").innerHTML=html;$("#sheet").scrollTop=0;sheetOpen=true;$("#scrim").classList.add("on");$("#sheet").classList.add("on");onOpen&&setTimeout(onOpen,220)}
 function closeSheet(){sheetOpen=false;$("#scrim").classList.remove("on");$("#sheet").classList.remove("on");setTimeout(flushRender,260)}
 $("#scrim").onclick=closeSheet;
 (function swipeSheet(){let y0=null;const s=$("#sheet");s.addEventListener("touchstart",e=>{if(s.scrollTop<=0)y0=e.touches[0].clientY},{passive:true});
@@ -664,17 +714,222 @@ $("#infoBtn").onclick=()=>openSheet(`<h3>איך זה עובד</h3>
   <p>↔ החלקה ימינה ושמאלה עוברת בין הימים.</p>
   <p>📱 בכל תוכן רואים את הקאבר לגריד, הכיתוב והתגובה הראשונה, ואפשר לערוך אותם מיד.</p>
   <p>🚀 אחרי אישור: הריל מופק ומתוזמן ב־Metricool לאינסטגרם (עם אלי כשותף), פייסבוק, טיקטוק, יוטיוב Shorts ו־Google.</p>
+  <p>📈 בלשונית "לידים והכנסה": היעד החודשי, הלידים, המודעות, הפתיחים שהחזיקו צופים ורעיונות לתסריט.</p>
   <p>▶ אחרי ההפקה אפשר לצפות בסרטון המוכן, ולעצור את הפרסום.</p>
   <p style="color:var(--dim)">שעות פרסום: א׳–ה׳ 18:07 · שישי 14:27 · מוצ״ש 20:45</p>
   <div class="sheetacts"><button class="btn btn-gold" onclick="closeSheet()">הבנתי</button></div>`);
 
 /* swipe between days (RTL: swipe left = next) */
 (function swipe(){let x0=null,y0=null,t0=0;const m=document.querySelector("main");
-  m.addEventListener("touchstart",e=>{if(editing||e.target.closest("textarea,a,details,video"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  m.addEventListener("touchstart",e=>{if(editing||document.body.classList.contains("biz")||e.target.closest("textarea,a,details,video"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   m.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Date.now()-t0<600&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1)},{passive:true})})();
-document.addEventListener("keydown",e=>{if(editing||sheetOpen||e.target.matches("input,textarea"))return;
+document.addEventListener("keydown",e=>{if(editing||sheetOpen||document.body.classList.contains("biz")||e.target.matches("input,textarea"))return;
   if(e.key==="ArrowLeft")step(1);if(e.key==="ArrowRight")step(-1);if(e.key===" "){e.preventDefault();$("#playBtn").click()}});
+
+/* ---------- business view: goal, leads, ads, hooks, ideas ---------- */
+const SUBS=[["goal","יעד"],["leads","לידים"],["ads","מודעות"],["hooks","פתיחים"],["ideas","רעיונות"]];
+const STG={new:"חדש",call:"התקיימה שיחה",file:"נפתח תיק",signed:"חתם",lost:"לא מתאים"};
+const SRC={meta:"מודעה",site:"אתר",google:"גוגל",referral:"המלצה",other:"אחר"};
+const GOAL={refi:"מחזור",complex:"תיק מורכב",buy:"רכישה"};
+// Lead score: points per answer. An unknown answer leaves the calculation, it is never guessed.
+const SCORE=[
+  {k:"goal",t:"מטרה",max:35,o:{complex:["תיק מורכב",35],buy:["רכישה",24],refi:["מחזור",20]}},
+  {k:"size",t:"גודל המשכנתא",max:25,o:{d:["מעל 1.5 מיליון",25],c:["800 אלף עד 1.5 מיליון",19],b:["400 עד 800 אלף",11],a:["עד 400 אלף",5]}},
+  {k:"income",t:"הכנסה נטו למשק בית",max:20,o:{d:["מעל 25 אלף",20],c:["15 עד 25 אלף",15],b:["10 עד 15 אלף",8],a:["עד 10 אלף",3]}},
+  {k:"source",t:"מקור",max:10,o:{referral:["המלצה",10],site:["אתר",8],google:["גוגל",8],meta:["מודעה",6],other:["אחר",5]}},
+  {k:"reply",t:"זמינות הליד",max:10,o:{fast:["ענה בשיחה הראשונה",10],slow:["ענה אחרי כמה ניסיונות",5],none:["לא עונה",0]}}];
+const MIN_KNOWN=60,CALL_RATE=.5,SIGN_RATE=.4,ARPC=8900;
+let biz=null,bizTab=LS.get("studio-biz-tab","goal");
+const nis=n=>Math.round(n).toLocaleString("he-IL")+" ₪";
+const ilDay=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date(iso));
+const dm=iso=>`${+iso.slice(8,10)}.${+iso.slice(5,7)}`;
+const span=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?`${m} דק׳`:m<48*60?`${Math.round(m/60)} שעות`:`${Math.round(m/1440)} ימים`};
+function score(l){
+  let got=0,known=0;for(const p of SCORE){const o=p.o[l[p.k]];if(o){got+=o[1];known+=p.max}}
+  return {known,val:known>=MIN_KNOWN?Math.round(got/known*100):null};
+}
+const missing=l=>SCORE.filter(p=>!p.o[l[p.k]]).map(p=>p.t);
+const month=()=>todayISO().slice(0,7);
+const inMonth=(iso)=>iso&&ilDay(iso).slice(0,7)===month();
+function funnel(){
+  const L=biz.leads,past=(l,s)=>["call","file","signed"].indexOf(l.stage)>=["call","file","signed"].indexOf(s)||!!l[s+"_at"];
+  const at=(l,s)=>l[s+"_at"]||l.signed_at||l.file_at||l.at;
+  const n=s=>L.filter(l=>past(l,s)&&inMonth(at(l,s))).length;
+  const signed=L.filter(l=>l.stage==="signed"&&inMonth(l.signed_at));
+  return {leads:L.filter(l=>inMonth(l.at)).length,calls:n("call"),files:n("file"),signed:signed.length,rev:signed.reduce((a,l)=>a+(l.revenue||0),0)};
+}
+async function loadBiz(){
+  if(!biz)$("#biz").innerHTML='<div class="empty">טוען נתונים…</div>';
+  try{biz=await api("biz");renderBiz()}
+  catch(e){if(e.code!==401&&!biz)$("#biz").innerHTML='<div class="empty">הנתונים לא נטענו. <button class="tbtn" data-b="reload">נסה שוב</button></div>'}
+}
+function setView(v){
+  const on=v==="biz";document.body.classList.toggle("biz",on);
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(on){stopAudio();const x=$("#vid");x&&x.pause();loadBiz()}
+  window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;if(editing)return toast("קודם שמור או בטל את העריכה",{err:true});setView(b.dataset.v)};
+$("#subs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;bizTab=b.dataset.t;LS.set("studio-biz-tab",bizTab);if(biz)renderBiz();window.scrollTo({top:0,behavior:"instant"})};
+function renderBiz(){
+  $("#subs").innerHTML=SUBS.map(([k,t])=>`<button data-t="${k}" class="${k===bizTab?"on":""}">${t}</button>`).join("");
+  const M=biz.metrics,stale=M.month!==month();
+  const upd=`<p class="note2" style="text-align:center">צפיות ומודעות עודכנו ${dm(ilDay(M.updated_at))}${stale?" · עוד אין נתונים לחודש הנוכחי":""}</p>`;
+  $("#biz").innerHTML={goal:goalHTML,leads:leadsHTML,ads:adsHTML,hooks:hooksHTML,ideas:ideasHTML}[bizTab]()+(["goal","ads","hooks"].includes(bizTab)?upd:"");
+}
+function goalHTML(){
+  const M=biz.metrics,f=funnel(),goal=M.goal||400000,left=Math.max(0,goal-f.rev);
+  const measured=f.signed>=5,arpc=measured?f.rev/f.signed:ARPC;
+  const files=Math.ceil(left/arpc),calls=Math.ceil(files/SIGN_RATE),leads=Math.ceil(calls/CALL_RATE);
+  const cur=M.month===month(),views=cur?Object.values(M.networks).reduce((a,x)=>a+x.views,0):null;
+  const pct=Math.min(100,f.rev/goal*100);
+  const steps=[["צפיות",views==null?"אין נתון":views.toLocaleString("he-IL"),cur?"בסרטונים שעלו החודש":""],["לידים",f.leads,"נכנסו החודש"],["שיחות",f.calls,"סימנת שהתקיימו"],["תיקים",f.files,"סימנת שנפתחו"],["חתימות",f.signed,f.rev?nis(f.rev):"סימנת שנחתמו"]];
+  const wait=biz.leads.filter(l=>l.stage==="new"&&!l.called_at&&!l.called_unknown).length;
+  const ask=biz.leads.filter(l=>l.stage==="signed"&&!l.referral_asked_at).length;
+  return `<div class="card"><h2>הכנסה חתומה החודש</h2>
+    <div class="big">${nis(f.rev)} <small>מתוך ${nis(goal)}</small></div>
+    <div class="meter" role="img" aria-label="${pct.toFixed(0)} אחוז מהיעד"><i style="width:${pct}%"></i></div>
+    ${f.signed?"":`<p class="note2">עדיין לא סימנת חתימות החודש. הסכום מתעדכן כשמסמנים "חתם" על ליד.</p>`}
+    <div class="tri"><div><b>${files}</b><span>תיקים חסרים</span></div><div><b>${calls}</b><span>שיחות חסרות</span></div><div><b>${leads}</b><span>לידים חסרים</span></div></div>
+    <p class="note2">${measured?`לפי ${nis(arpc)} בממוצע לתיק, מדוד החודש.`:`הערכה: ${nis(ARPC)} לתיק (40% תיקים מורכבים).`} ההנחות: 50% מהלידים מגיעים לשיחה, ו־40% מהשיחות נחתמות.</p></div>
+  ${wait?`<button class="stuckbtn" data-b="toLeads"><span>${wait===1?"ליד אחד בלי סימון שחזרת אליו":wait+" לידים בלי סימון שחזרת אליהם"}</span><span>לרשימה ←</span></button>`:""}
+  ${ask?`<button class="stuckbtn" data-b="toLeads"><span>${ask===1?"לקוח אחד שחתם, ועוד לא ביקשת ממנו המלצה":ask+" לקוחות שחתמו, ועוד לא ביקשת מהם המלצה"}</span><span>לרשימה ←</span></button>`:""}
+  <div class="card"><h2>המשפך החודש</h2><div class="fun">${steps.map(([t,n,x])=>`<span>${t}</span><b>${n}</b><small>${x}</small>`).join("")}</div></div>`;
+}
+function clockHTML(l){
+  if(l.called_at){const ms=Date.parse(l.called_at)-Date.parse(l.at);return `<div class="clock ${ms<=36e5?"c-ok":ms<=864e5?"c-warn":"c-bad"}">חזרת אחרי ${span(ms)}</div>`}
+  if(l.called_unknown||l.stage!=="new")return `<div class="clock c-dim">זמן החזרה לא סומן</div>`;
+  const ms=Date.now()-Date.parse(l.at);return `<div class="clock ${ms<=36e5?"c-ok":ms<=864e5?"c-warn":"c-bad"}">ממתין ${span(ms)}, לא סומן שחזרת</div>`;
+}
+function leadHTML(l){
+  const s=score(l);
+  return `<button class="card lrow" data-lead="${esc(l.id)}"><span class="lhead"><span><b>${esc(l.name)}</b><small>${esc([SRC[l.source],GOAL[l.goal]||l.need,"נכנס "+dm(ilDay(l.at))].filter(Boolean).join(" · "))}</small></span>
+    ${s.val!=null?`<span class="scr">${s.val}<br><small>ציון</small></span>`:`<span class="scr na">חסרים<br>פרטים</span>`}</span>
+    ${l.stage==="lost"?"":clockHTML(l)}<span class="sub2">${STG[l.stage]}${l.revenue?" · "+nis(l.revenue):""}${l.stage==="signed"?(l.referral_asked_at?" · ביקשת המלצה":" · עוד לא ביקשת המלצה"):""}</span></button>`;
+}
+function leadsHTML(){
+  // Who to call first: not called yet, then leads from the last 3 days, then by score.
+  const L=biz.leads,rank=l=>(l.stage==="new"&&!l.called_at&&!l.called_unknown?1000:0)+(Date.now()-Date.parse(l.at)<3*864e5?500:0)+(score(l).val??-1);
+  const open=L.filter(l=>["new","call","file"].includes(l.stage)).sort((a,b)=>rank(b)-rank(a)||b.at.localeCompare(a.at));
+  const signed=L.filter(l=>l.stage==="signed").sort((a,b)=>(b.signed_at||"").localeCompare(a.signed_at||"")),lost=L.filter(l=>l.stage==="lost");
+  const refs=L.filter(l=>l.source==="referral");
+  return `<div class="toolsrow" style="display:flex;gap:8px;margin-bottom:12px"><button class="btn btn-gold" style="flex:1" data-b="add">הוסף ליד</button><button class="btn btn-soft" data-b="how">איך מחושב הציון</button></div>
+    ${open.map(leadHTML).join("")||'<div class="empty">אין לידים פתוחים</div>'}
+    <div class="card"><h2>המלצות</h2><div class="tri"><div><b>${signed.length}</b><span>לקוחות שחתמו</span></div><div><b>${signed.filter(l=>l.referral_asked_at).length}</b><span>ביקשת מהם המלצה</span></div><div><b>${refs.length}</b><span>לידים מהמלצה</span></div></div>
+    <p class="note2">${refs.length?refs.map(l=>esc(l.name)+(l.referred_by?" (מ"+esc(l.referred_by)+")":"")).join(" · "):'ליד שהגיע מלקוח: "הוסף ליד", מקור "המלצה".'}</p></div>
+    ${signed.map(leadHTML).join("")}
+    ${lost.length?`<details class="more"><summary>לא מתאימים (${lost.length})</summary><div style="margin-top:10px">${lost.map(leadHTML).join("")}</div></details>`:""}`;
+}
+function adsHTML(){
+  const A=biz.metrics.ads||[];if(!A.length)return '<div class="empty">אין נתוני מודעות</div>';
+  const only=A.filter(a=>a.leads).length===1?A.find(a=>a.leads).id:null;
+  const of=id=>biz.leads.filter(l=>inMonth(l.at)&&(l.ad_id?l.ad_id===id:l.source==="meta"&&id===only));
+  const rows=A.map(a=>{const L=of(a.id);return {...a,files:L.filter(l=>["file","signed"].includes(l.stage)).length,rev:L.reduce((x,l)=>x+(l.revenue||0),0)}})
+    .sort((a,b)=>b.rev-a.rev||b.files-a.files||b.leads-a.leads||b.spend-a.spend);
+  const spend=rows.reduce((x,a)=>x+a.spend,0),leads=rows.reduce((x,a)=>x+a.leads,0),files=rows.reduce((x,a)=>x+a.files,0),max=Math.max(...rows.map(a=>a.spend),1);
+  return `<div class="card"><h2>הקמפיין החודש</h2><div class="tri"><div><b>${nis(spend)}</b><span>הוצאה</span></div><div><b>${leads?nis(spend/leads):"אין"}</b><span>עלות לליד</span></div><div><b>${files?nis(spend/files):"אין"}</b><span>עלות לתיק</span></div></div></div>
+    ${leads<20?`<div class="warnbox">מוקדם לדרג: ${leads} לידים בסך הכול. הסדר יתחיל להיות אמין מסביבות 20 לידים.</div>`:""}
+    <div class="card">${rows.map(a=>`<div class="item"><b>${esc(a.name)}</b><div class="adb"><i style="width:${a.spend/max*100}%"></i></div>
+      <span class="sub2">${nis(a.spend)} · ${a.leads===1?"ליד אחד":a.leads+" לידים"}${a.leads?" · "+nis(a.spend/a.leads)+" לליד":""} · ${a.files===1?"תיק אחד":a.files+" תיקים"}${a.rev?" · "+nis(a.rev):""}</span></div>`).join("")}</div>
+    <p class="note2">הסדר: הכנסה חתומה, אחריה תיקים, ואחריהם לידים. המייל על ליד לא אומר מאיזו מודעה הוא הגיע. השיוך אוטומטי רק כשמודעה אחת הביאה את כל הלידים, אחרת בוחרים אותה בכרטיס הליד.</p>`;
+}
+function hooksHTML(){
+  const R=(biz.metrics.reels||[]).filter(r=>r.hold3!=null),ok=R.filter(r=>r.views>=50).sort((a,b)=>b.hold3-a.hold3),few=R.filter(r=>r.views<50).sort((a,b)=>b.views-a.views);
+  const item=r=>`<div class="item"><b>${esc(r.hook)}</b><div class="itemf"><span class="sub2"><b style="display:inline;color:var(--gold2)">${Math.round(r.hold3)}% נשארו</b> · ${r.views} צפיות · ${r.kind==="podcast"?"פודקאסט":"HeyGen"} · ${dm(r.date)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">לריל</a></span><button class="tbtn" data-script-hook="${esc(r.url)}">לתסריט</button></div></div>`;
+  return `<div class="card"><h2>מי נשאר אחרי 3 שניות</h2><p class="note2" style="margin:0 0 6px">אינסטגרם, רילסים מהחודש עם 50 צפיות ומעלה. מספרים קטנים, אז זה כיוון ולא הוכחה.</p>${ok.map(item).join("")||'<p class="note2">עוד אין ריל עם 50 צפיות החודש.</p>'}</div>
+    ${few.length?`<details class="more"><summary>פחות מ־50 צפיות, מוקדם לשפוט (${few.length})</summary><div class="card" style="margin-top:10px">${few.map(item).join("")}</div></details>`:""}
+    <p class="note2">בפודקאסט מוצג הנושא, כי הפתיח המדויק לא נשמר.</p>`;
+}
+function ideasHTML(){
+  const fresh=addD(todayISO(),-10),N=biz.ideas.filter(i=>i.kind==="news"&&i.date>=fresh).sort((a,b)=>b.date.localeCompare(a.date)),Q=biz.ideas.filter(i=>i.kind==="question");
+  const item=i=>`<div class="item"><b>${esc(i.title)}</b><div class="itemf"><span class="sub2">${esc(i.source)}${i.date?" · "+dm(i.date):""}${i.url?` · <a href="${esc(i.url)}" target="_blank" rel="noopener">לכתבה</a>`:""}</span>${i.used_for?`<span class="sub2">נבחר ל־${dm(i.used_for)}</span>`:`<button class="tbtn gold" data-script="${esc(i.id)}">לתסריט</button>`}</div></div>`;
+  return `<div class="card"><h2>כותרות חמות</h2>${N.map(item).join("")||'<p class="note2">אין כותרת חדשה מ־10 הימים האחרונים.</p>'}</div>
+    <div class="card"><h2>שאלות שחוזרות בקבוצות</h2>${Q.map(item).join("")}<button class="btn btn-soft w100" style="margin-top:6px" data-b="ownq">שאלה או נושא משלך</button></div>`;
+}
+const addD=(iso,n)=>new Date(Date.parse(iso+"T12:00:00Z")+n*864e5).toISOString().slice(0,10);
+function openScript(title,payload){
+  const D=biz.days,first=D.find(d=>d.status==="pending")||D.find(d=>d.status==="free")||D[0];
+  if(!D.length)return toast("אין כרגע יום פתוח לתסריט חדש",{err:true});
+  const lab=d=>dayName(d.date)+" · "+(d.status==="free"?"פנוי":(d.status==="approved"?"אישרת: ":"ממתין לך: ")+d.topic.slice(0,34));
+  openSheet(`<h3>להפוך לתסריט</h3><p>${esc(title)}</p><label>לאיזה יום?</label><select id="scD">${D.map(d=>`<option value="${d.date}" ${d===first?"selected":""}>${esc(lab(d))}</option>`).join("")}</select>
+    <p id="scW" style="margin-top:10px"></p><div class="sheetacts"><button class="btn btn-gold" id="scGo">הכן תסריט</button><button class="btn btn-soft" id="scNo">ביטול</button></div>`);
+  const warn=()=>{const d=D.find(x=>x.date===$("#scD").value);$("#scW").textContent=(d.status==="free"?"":d.status==="approved"?"שים לב: זה יחליף ריל שכבר אישרת. ":"זה יחליף את הנושא שמתוכנן ליום הזה. ")+"התסריט והקול יוכנו בריצה הקרובה (11:43 או 14:43) ויחזרו אליך לאישור."};
+  $("#scD").onchange=warn;warn();$("#scNo").onclick=closeSheet;
+  $("#scGo").onclick=async e=>{e.target.disabled=true;const date=$("#scD").value;
+    try{await api("biz",{action:"script",date,...payload});closeSheet();toast(`✓ התסריט ל${dayName(date)} בהכנה`);loadBiz();load()}
+    catch(err){e.target.disabled=false;if(err.code!==401)toast(err.message==="taken"?"היום הזה השתנה בינתיים, בחר יום אחר":"השמירה לא הצליחה, נסה שוב",{err:true});if(err.message==="taken"){closeSheet();loadBiz()}}};
+}
+async function saveLead(id,patch,msg){
+  try{const j=await api("biz",id?{action:"lead",id,patch}:{action:"add",patch});biz.leads=j.leads;renderBiz();msg&&toast(msg);return true}
+  catch(err){if(err.code!==401)toast(err.message==="revenue"?"חסר סכום תקין":err.message==="called_at"?"השעה לפני שהליד נכנס, או בעתיד":"השמירה לא הצליחה, נסה שוב",{err:true});return false}
+}
+const seg=(k,opts,v)=>`<div class="seg" data-k="${k}">${opts.map(([o,t])=>`<button data-o="${o}" class="${v===o?"on":""}">${t}</button>`).join("")}</div>`;
+const localDT=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`};
+// The picker shows Israel time wherever the phone is: find the offset for that moment.
+const fromLocal=v=>{const t=Date.parse(v+":00Z");return new Date(t-(Date.parse(localDT(new Date(t))+":00Z")-t)).toISOString()};
+function openLead(id){
+  const l=biz.leads.find(x=>x.id===id);if(!l)return;
+  const A=biz.metrics.ads||[];
+  openSheet(`<h3>${esc(l.name)}</h3><p>${esc([SRC[l.source],l.need,l.p4?"טלפון שמסתיים ב־"+l.p4:"","נכנס "+dm(ilDay(l.at))+" "+localDT(new Date(l.at)).slice(11)].filter(Boolean).join(" · "))}</p>
+    <label>מתי חזרת אליו?</label>${l.called_at?`<p>חזרת אחרי ${span(Date.parse(l.called_at)-Date.parse(l.at))}. <button class="tbtn" data-act="uncall">שנה</button></p>`:`<div class="seg"><button data-act="now">עכשיו</button><button data-act="pick">שעה אחרת</button><button data-act="dunno" class="${l.called_unknown?"on":""}">לא זוכר</button></div><div id="pk" class="hidden" style="margin-top:8px"><input type="datetime-local" id="pkI" value="${localDT(new Date())}"><button class="btn btn-gold w100" style="margin-top:8px" data-act="picked">שמור שעה</button></div>`}
+    <label>איפה זה עומד?</label>${seg("stage",Object.entries(STG),l.stage)}
+    <div id="rv" class="${l.stage==="signed"?"":"hidden"}"><label>סכום שנחתם, בשקלים</label><input id="rvI" type="number" inputmode="numeric" min="1" value="${l.revenue||""}" placeholder="למשל 4900"><label>תאריך החתימה</label><input id="rvD" type="date" value="${l.signed_at?ilDay(l.signed_at):todayISO()}" max="${todayISO()}"><button class="btn btn-gold w100" style="margin-top:8px" data-act="sign">שמור חתימה</button>
+      ${l.stage==="signed"?`<button class="btn btn-soft w100" style="margin-top:8px" data-act="ref">${l.referral_asked_at?"✓ ביקשת המלצה":"סמן שביקשת המלצה"}</button>`:""}</div>
+    ${SCORE.filter(p=>p.k!=="source").map(p=>`<label>${p.t}</label>${seg(p.k,Object.entries(p.o).map(([k,o])=>[k,o[0]]),l[p.k])}`).join("")}
+    ${l.source==="meta"&&A.length?`<label>מאיזו מודעה?</label><select id="adS"><option value="">לא ידוע</option>${A.map(a=>`<option value="${esc(a.id)}" ${a.id===l.ad_id?"selected":""}>${esc(a.name)}</option>`).join("")}</select>`:""}
+    <div class="sheetacts"><button class="btn btn-soft" data-act="close">סגור</button></div>`);
+  const keep=async(patch,msg)=>{const y=$("#sheet").scrollTop;if(await saveLead(id,patch,msg)&&sheetOpen){openLead(id);$("#sheet").scrollTop=y}};
+  if($("#adS"))$("#adS").onchange=e=>keep({ad_id:e.target.value});
+  $("#sheetBody").onclick=e=>{
+    const o=e.target.closest("[data-o]"),b=e.target.closest("[data-act]");
+    if(o){const k=o.parentNode.dataset.k,v=o.dataset.o;
+      if(k==="stage"){if(v==="signed"){$("#rv").classList.remove("hidden");$("#rvI").focus();return}if(v!==l.stage)keep({stage:v});return}
+      return keep({[k]:l[k]===v?null:v})}
+    if(!b)return;const a=b.dataset.act;
+    if(a==="close")closeSheet();
+    if(a==="now")keep({called_at:new Date().toISOString()});
+    if(a==="pick")$("#pk").classList.remove("hidden");
+    if(a==="picked"&&$("#pkI").value)keep({called_at:fromLocal($("#pkI").value)});
+    if(a==="dunno")keep({called_unknown:true});
+    if(a==="uncall")keep({called_at:null});
+    if(a==="ref")keep({referral_asked:!l.referral_asked_at});
+    if(a==="sign"){const n=Number($("#rvI").value),d=$("#rvD").value;if(!(n>0)||!d)return toast("חסר סכום או תאריך",{err:true});
+      keep({stage:"signed",revenue:n,signed_at:d===todayISO()?new Date().toISOString():fromLocal(d+"T12:00")},"✓ החתימה נרשמה")}
+  };
+}
+function openAdd(){
+  openSheet(`<h3>ליד חדש</h3><p>לליד שהגיע בוואטסאפ, בטלפון או מהמלצה. לידים מהאתר ומהמודעות נכנסים לבד.</p>
+    <label>שם</label><input id="nN" maxlength="60"><label>מקור</label>${seg("source",Object.entries(SRC),"referral")}<div id="nRw"><label>מי המליץ?</label><input id="nR" maxlength="60"></div>
+    <label>מתי הגיע?</label><input type="datetime-local" id="nA" value="${localDT(new Date())}">
+    <div class="sheetacts"><button class="btn btn-gold" id="nGo">הוסף</button><button class="btn btn-soft" id="nNo">ביטול</button></div>`);
+  let src="referral";
+  $("#sheetBody").onclick=e=>{const o=e.target.closest("[data-o]");if(!o)return;src=o.dataset.o;o.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===o));$("#nRw").classList.toggle("hidden",src!=="referral")};
+  $("#nNo").onclick=closeSheet;
+  $("#nGo").onclick=async e=>{const name=$("#nN").value.trim();if(!name)return $("#nN").focus();e.target.disabled=true;
+    const patch={name,source:src,at:$("#nA").value?fromLocal($("#nA").value):undefined};if(src==="referral")patch.referred_by=$("#nR").value;
+    if(await saveLead(null,patch,"✓ הליד נוסף"))closeSheet();else e.target.disabled=false};
+}
+function openHow(){
+  openSheet(`<h3>איך מחושב הציון</h3><p>עד 100 נקודות. פרט שלא ידוע יוצא מהחישוב ולא מנחשים אותו. ציון מופיע רק כשידועים פרטים ששווים לפחות ${MIN_KNOWN} נקודות.</p>
+    ${SCORE.map(p=>`<label>${p.t}, עד ${p.max}</label><table class="w">${Object.values(p.o).map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td></tr>`).join("")}</table>`).join("")}
+    <p>המשקלים הם הצעה, לא תוצאה מדודה. אחרי כ־20 תיקים אפשר לכייל אותם לפי מי שחתם בפועל.</p><div class="sheetacts"><button class="btn btn-gold" onclick="closeSheet()">הבנתי</button></div>`);
+}
+$("#biz").addEventListener("click",e=>{
+  const l=e.target.closest("[data-lead]");if(l)return openLead(l.dataset.lead);
+  const s=e.target.closest("[data-script]");if(s)return openScript(biz.ideas.find(i=>i.id===s.dataset.script).title,{id:s.dataset.script});
+  const h=e.target.closest("[data-script-hook]");if(h)return openScript("תסריט חדש במבנה של: "+biz.metrics.reels.find(r=>r.url===h.dataset.scriptHook).hook,{hook_url:h.dataset.scriptHook});
+  const b=e.target.closest("[data-b]");if(!b)return;
+  if(b.dataset.b==="reload")loadBiz();
+  if(b.dataset.b==="toLeads"){bizTab="leads";LS.set("studio-biz-tab",bizTab);renderBiz();window.scrollTo({top:0,behavior:"instant"})}
+  if(b.dataset.b==="add")openAdd();
+  if(b.dataset.b==="how")openHow();
+  if(b.dataset.b==="ownq")openOwn();
+});
+function openOwn(){
+  openSheet(`<h3>שאלה או נושא משלך</h3><p>שאלה ששמעת מלקוח, או משהו שראית בקבוצה.</p><textarea id="oQ" maxlength="200"></textarea><div class="sheetacts"><button class="btn btn-gold" id="oGo">המשך לבחירת יום</button><button class="btn btn-soft" id="oNo">ביטול</button></div>`,()=>$("#oQ").focus());
+  $("#oNo").onclick=closeSheet;$("#oGo").onclick=()=>{const q=$("#oQ").value.trim();if(q.length<5)return $("#oQ").focus();openScript(q,{own:q})};
+}
 
 function boot(){$("#login").classList.add("hidden");load(true)}
 boot();
