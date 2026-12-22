@@ -1,0 +1,276 @@
+{
+ "article": "blog/ביטוח-חיים-למשכנתא-מה-הבנק-לא-מספר.html",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "text": "ביטוח חיים למשכנתא: הבנק רשאי לדרוש אותו אבל לא לחייב לקנות דרכו.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "מה קובע את המחיר, איך משווים ואיך מחליפים פוליסה באמצע ההלוואה בלי עמלה.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "הלקוח יכול לבטל את הפוליסה בכל עת ללא עמלה, אם יציג בפני התאגיד הבנקאי פוליסת ביטוח חילופית"
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "לפי הוראה 451 של בנק ישראל, הבנק רשאי לדרוש ביטוח חיים כתנאי למשכנתא ולהיות מוטב בלתי חוזר בפוליסה, אבל אתם רשאים לרכוש אותה בכל חברת ביטוח, והבנק חייב להודיע לכם על כך.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "הפרמיה נקבעת לפי גיל, מגדר, עישון והצהרת בריאות, ולפי סכום ההלוואה, הריבית, התקופה ולוח הסילוקין.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+    }
+   ]
+  },
+  {
+   "text": "לפי הוראה 451 של בנק ישראל (נהלים למתן הלוואות לדיור, סעיף 11), הבנק רשאי לדרוש ביטוח חיים בגבולות ההלוואה ולהיות מוטב בלתי חוזר בפוליסה, אבל אתם רשאים לרכוש אותה בכל חברת ביטוח, והבנק חייב להודיע לכם שאפשר לבטח שלא דרך סוכנות הביטוח שלו.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "אם הפוליסה לא עומדת בדרישות, הבנק צריך להודיע לכם תוך 14 יום.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(2)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תוך ארבעה עשר ימים"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "(מקור: סופרמרקר, TheMarker, עודכן 25.10.2026)",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+    }
+   ]
+  },
+  {
+   "text": "הפרמיה נקבעת לפי:",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+    }
+   ]
+  },
+  {
+   "text": "בשנים הראשונות הגיל משפיע יותר מירידת היתרה, ולכן הפרמיה עולה בתחילת הדרך ויורדת רק בהמשך (מקור: סופרמרקר, TheMarker, עודכן 25.10.2026).",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+    }
+   ]
+  },
+  {
+   "text": "להמחשה: הפרש של 100 ₪ בחודש בין שתי פוליסות שווה 1,200 ₪ בשנה ו-36,000 ₪ לאורך 30 שנה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
+  },
+  {
+   "text": "משווים לפחות 3 הצעות, במחשבון ההשוואה או דרך סוכן ביטוח.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "המלצה או הסבר, לא נתון."
+  },
+  {
+   "text": "לפי סופרמרקר, הודעה של רשות שוק ההון מאוקטובר 2026 קובעת תקופת הנחה מינימלית של 10 שנים החל מ-1.2.2027.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+    },
+    {
+     "name": "גלובס",
+     "url": "https://www.globes.co.il/news/article.aspx?did=1001560644",
+     "published": "2026-10-25",
+     "quote": "הנחה שניתנת למבוטח תמשיך לחול במשך 10 שנים ולא ניתן יהיה לבטל אותה באמצע."
+    }
+   ]
+  },
+  {
+   "text": "הבנק דורש גם ביטוח מבנה, כלומר כיסוי לנזקים לנכס עצמו.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20036723",
+     "published": "2026-07-23",
+     "quote": "ביטוח מבנה, לעומת זאת, מחושב לפי עלות שיקום הנכס, ולא לפי מחיר השוק שלו"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+     "published": "2026-12-07",
+     "quote": "שני ביטוחים נדרשים כתנאי לקבלת משכנתא: ביטוח חיים על הלווים וביטוח מבנה על הנכס."
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  }
+ ],
+ "removed": [
+  {
+   "text": "אישור הבנק מגיע תוך 14 יום",
+   "verdict": "contradicted",
+   "why": "הוראה 451: הבנק מודיע תוך 14 יום אם הפוליסה לא עומדת בדרישות."
+  }
+ ]
+}
