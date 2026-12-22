@@ -1,0 +1,23 @@
+name: Fact check
+
+# Fails when a PR adds a factual sentence to a blog article without a checked
+# source in docs/seo/fact-checks/. Rules: docs/seo/fact-checks/README.md
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  articles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/test_fact_check.py
+      - name: Changed articles
+        run: python3 tools/fact_check.py --base "origin/$BASE"
+        env:
+          BASE: ${{ github.base_ref }}
