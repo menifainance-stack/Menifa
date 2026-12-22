@@ -833,3 +833,7 @@ body{font-weight:400}
 .quiz .steps-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .quiz .steps-count{font-size:.85rem;color:var(--muted)}
 .todah-video video{width:100%;max-width:420px;border-radius:14px}
+
+/* Cards inside an ivory article: the dark form card needs a light heading, the author card a light background. */
+.prose #form h3{color:var(--ivory);margin-top:0}
+.prose .author-card{background:rgba(255,255,255,.5);border-color:rgb(var(--paper-line-rgb) / .3)}

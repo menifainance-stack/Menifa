@@ -1,0 +1,45 @@
+{
+ "article": "blog/7-טעויות-במשכנתא-ראשונה.html",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "text": "ליווי מלא של יועץ משכנתאות עולה בדרך כלל 6,000 עד 9,000 ש״ח לפני מע״מ, ובתיק מורכב 10,000 עד 20,000 ש״ח.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/career/news/article/20039793",
+     "published": "2026-09-09",
+     "quote": "שכר הטרחה של יועץ עצמאי לליווי מלא של משכנתא עומד על 6 עד 9 אלף שקל לתיק לפני מע\"מ"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (עודכן)",
+     "url": "https://supermarker.themarker.com/Mortgage/MortgageBrokersGuideForMortgageConsultant.aspx",
+     "published": "2026-11-01",
+     "quote": "נע סביב טווח מחירים ריאלי של 7,000 ש\"ח עם סטיה של 1,000 ש\"ח למעלה או למטה"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (עודכן)",
+     "url": "https://supermarker.themarker.com/Mortgage/MortgageBrokersGuideForMortgageConsultant.aspx",
+     "published": "2026-11-01",
+     "quote": "ייעוץ מורכב ושירותים נוספים יכולים להעלות את הסכום ל- 10,000 אלף ש\"ח ואפילו עד 20,000 ש\"ח"
+    },
+    {
+     "name": "ערוץ 10",
+     "url": "https://ch10.co.il/en/?p=1021125",
+     "published": "2025-10-23",
+     "quote": "Complex transactions: The cost is between 10,000 and 20,000 NIS, depending on the complexity of the case"
+    }
+   ],
+   "still_valid": "נבדק 22.12.2026: המקור מספטמבר 2026 והמקור שעודכן בנובמבר 2026 נותנים אותו סדר גודל."
+  }
+ ],
+ "removed": [
+  {
+   "text": "עלות יועץ בין 5,000 ל-15,000 ₪",
+   "verdict": "unsupported",
+   "why": "בלי מקור, וסתר את הדף הראשי"
+  }
+ ]
+}
