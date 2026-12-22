@@ -837,3 +837,22 @@ body{font-weight:400}
 /* Cards inside an ivory article: the dark form card needs a light heading, the author card a light background. */
 .prose #form h3{color:var(--ivory);margin-top:0}
 .prose .author-card{background:rgba(255,255,255,.5);border-color:rgb(var(--paper-line-rgb) / .3)}
+
+/* Home hero: Tamir's photo beside the headline, the service fan below. On phones the photo stays next to the headline. */
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,440px);grid-template-areas:"head photo" "body photo";grid-template-rows:1fr auto;column-gap:56px;row-gap:32px}
+.hero-head{grid-area:head;gap:32px;justify-content:flex-end}
+.hero-body{grid-area:body;gap:32px}
+.hero-portrait{grid-area:photo;margin:0;align-self:center}
+.hero-portrait .portrait-frame img{object-position:50% 0}
+.hero-fan{align-items:center;gap:52px;margin-top:72px}
+@media (max-width:1020px){
+  .hero-top{grid-template-columns:minmax(0,1fr) 240px;grid-template-areas:"head photo" "body body";grid-template-rows:auto auto;column-gap:32px}
+  .hero-head{justify-content:center}
+}
+@media (max-width:620px){
+  .hero-top{grid-template-columns:minmax(0,1fr) 32vw;column-gap:14px;row-gap:24px}
+  .hero-head{gap:18px}
+  .hero-head .h-hero{font-size:clamp(2rem,10.6vw,2.75rem)}
+  html[data-hero="b"] .hero-head .h-hero{font-size:clamp(1.6rem,8vw,2.2rem)}
+  .hero-portrait .portrait-frame::after{inset:5px}
+}
