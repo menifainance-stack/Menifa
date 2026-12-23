@@ -217,7 +217,7 @@ html.fx-refined .wa-schedule{overflow:visible}
 .rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold-hi);border:5px solid var(--em-800);cursor:pointer}
 .rng:focus-visible{box-shadow:0 0 0 3px var(--gold-pale)}
 .field-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.9rem;letter-spacing:.04em;color:var(--muted)}
-.field-row output,.field-row .v{color:var(--ivory);font-family:var(--f-num);font-size:1.6rem;font-weight:500;direction:ltr}
+.field-row output,.field-row .v{color:var(--ivory);font-family:var(--f-num);font-size:1.6rem;font-weight:500;direction:ltr;unicode-bidi:plaintext}
 .result-card{background:linear-gradient(135deg,var(--g-1) 0%,var(--gold-hi) 40%,var(--gold) 70%,var(--gold-deep) 100%);color:var(--on-gold);border-color:var(--gold-pale)}
 .result-big{font-family:var(--f-num);font-size:clamp(3rem,6.4vw,6.6rem);font-weight:500;line-height:.95;direction:ltr;text-align:right}
 .result-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--em-800);padding-top:22px}
