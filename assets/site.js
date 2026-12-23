@@ -705,6 +705,21 @@
       return { pay: '₪' + fmt(pay), price: '₪' + fmt(price), loan: '₪' + fmt(loan), byeq: '₪' + fmt(byEquity), byinc: '₪' + fmt(byIncome), cls: cls,
         _note: 'מחשבון כמה דירה: הכנסה נטו ' + fmt(v.income) + ' ₪, התחייבויות ' + fmt(v.oblig) + ' ₪, הון ' + fmt(v.equity) + ' ₪, מימון עד ' + v.ltv + '%, יחס החזר ' + v.pti + '%, ' + v.rate + '% ל-' + v.years + ' שנים. מחיר מקסימלי ' + fmt(price) + ' ₪, משכנתא ' + fmt(loan) + ' ₪' };
     },
+    atzmai: function (v) {
+      // disposable income (BOI directive 329) = net income minus loans with more than 18 months left; payment = 40% of it
+      var i = v.rate / 100 / 12, n = v.years * 12, round = function (x) { return Math.round(x / 10000) * 10000; };
+      var free = function (own, loans) { return Math.max(0, own + v.spouse - loans); };
+      var loanFor = function (f) { return f * 0.4 * (1 - Math.pow(1 + i, -n)) / i; };
+      var isNew = v.prev === 0, own = isNew ? v.last : (v.last + v.prev) / 2, weakOwn = isNew ? v.last : Math.min(v.last, v.prev);
+      var f = free(own, v.loans), loan = round(loanFor(f)), weak = round(loanFor(free(weakOwn, v.loans))), cut = round(loanFor(free(own, 0))) - loan;
+      var cls = f === 0 ? '<span class="pill bad">ההלוואות גבוהות מההכנסה. מתחילים בסידור ההלוואות, ורק אחר כך מגישים</span>'
+        : isNew ? '<span class="pill mid">עסק חדש: הבנק ירצה לראות רציפות, למשל עבודה קודמת כשכירים באותו תחום</span>'
+        : v.last < v.prev ? '<span class="pill mid">ההכנסה ירדה בשנה האחרונה. תכננו לפי הסכום של השנה החלשה, והכינו הסבר מתועד</span>'
+        : cut > 0 ? '<span class="pill mid">הלוואה שנשארו לה 18 חודשים או פחות לא נספרת. בדקו את יתרת התקופה של כל הלוואה</span>'
+        : '<span class="pill ok">אין הלוואות שמקטינות את הסכום. השלב הבא הוא להכין את הדוחות והאישורים</span>';
+      return { loan: '₪' + fmt(loan), pay: '₪' + fmt(f * 0.4), free: '₪' + fmt(f), weak: isNew ? '—' : '₪' + fmt(weak), cut: '₪' + fmt(cut), cls: cls,
+        _note: 'מחשבון עצמאים: נטו ' + fmt(v.last) + ' ₪ בשנה האחרונה, ' + (isNew ? 'עסק חדש' : fmt(v.prev) + ' ₪ בשנה שלפניה') + ', בן/בת זוג ' + fmt(v.spouse) + ' ₪, הלוואות ' + fmt(v.loans) + ' ₪/חודש, ' + v.rate + '% ל-' + v.years + ' שנים. משכנתא משוערת ' + fmt(loan) + ' ₪, החזר ' + fmt(f * 0.4) + ' ₪/חודש' };
+    },
     tsumot: function (v) {
       var linked = v.amount * v.share / 100, growth = Math.pow(1 + v.idx / 100, v.months / 12) - 1, cost = linked * growth;
       return { linked: '₪' + fmt(linked), cost: '₪' + fmt(cost), monthly: '₪' + fmt(v.months ? cost / v.months : 0),
