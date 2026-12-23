@@ -1,0 +1,834 @@
+{
+ "article": "blog/משכנתא-הפוכה-2026.html",
+ "checked": "2026-12-23",
+ "claims": [
+  {
+   "text": "משכנתא הפוכה לבני 60 ומעלה: טבלת אחוזי מימון לפי גיל, הריבית המקובלת, כמה החוב גדל אחרי 10 ו-20 שנה, מה קורה ליורשים ואילו חלופות בודקים קודם.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    },
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "שמיועדת לבני 55 או 60 ומעלה, לפי הגוף המממן."
+    }
+   ]
+  },
+  {
+   "text": "ברוב הגופים מגיל 60, ואצל חלק מהמלווים כבר מגיל 55.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    },
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "שמיועדת לבני 55 או 60 ומעלה, לפי הגוף המממן."
+    }
+   ]
+  },
+  {
+   "text": "אחוז משווי הדירה שעולה עם הגיל: סביב 15% עד 20% בתחילת שנות ה-60, ועד 50% ואף 60% בגיל 90.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "על דירה של 2 מיליון ₪, לווים בני 71 עד 75 יכולים לקבל לפי הטווחים האלה כ-510 עד 600 אלף ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "2,000,000 × 25.5% = 510,000; 2,000,000 × 30% = 600,000."
+  },
+  {
+   "text": "ליורשים יש בדרך כלל עד 12 חודשים, והם יכולים למכור את הדירה או לפרוע ממקור אחר ולהשאיר אותה אצלם.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "יש ליורשים 12 חודשים כדי להחזיר את ההלוואה"
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "בדפי כלל והפניקס שנבדקו מופיעה תקופה של עד 12 חודשים, במקרים המתוארים בהם."
+    }
+   ]
+  },
+  {
+   "text": "להמחשה, 500,000 ₪ בריבית של 5% הופכים לכ-1,039,000 ₪ אחרי 15 שנה בלי תשלומים, עוד לפני הצמדה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "בקצרה: משכנתא הפוכה היא הלוואה לבני 60 ומעלה כנגד הדירה, לרוב בלי החזר חודשי.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    },
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "שמיועדת לבני 55 או 60 ומעלה, לפי הגוף המממן."
+    }
+   ]
+  },
+  {
+   "text": "הסכום עולה עם הגיל, בערך מ-15% משווי הדירה בגיל 60 ועד 50% בגיל 90.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "להסבר הבסיסי על השירות ראו משכנתא הפוכה להורים 60+.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  },
+  {
+   "text": "גיל: 60 לפחות, ואצל חלק מהמלווים 55.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    },
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "שמיועדת לבני 55 או 60 ומעלה, לפי הגוף המממן."
+    }
+   ]
+  },
+  {
+   "text": "אצל זוג קובע הגיל של בן הזוג הצעיר.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "מתייחסים לגיל הלווה הצעיר יותר, גם בבדיקת הזכאות למשכנתא וגם בקביעת גובה ההלוואה."
+    },
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "כשהדירה רשומה על שני בני זוג, ברוב הגופים הגיל שקובע הוא של הצעיר מביניהם."
+    }
+   ]
+  },
+  {
+   "text": "שווי הדירה: חלק מהמלווים דורשים שווי של כ-1,000,000 ₪ לפחות.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "כל המלווים דורשים שערך הנכס יהיה מעל סכום מסויים, בדרך כלל כ-1,000,000 ש\"ח לפחות."
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "מגיל 60, נכס בשווי מיליון שקל ומעלה"
+    }
+   ]
+  },
+  {
+   "text": "ביטוח חיים לרוב לא נדרש, אבל יש יוצאים מן הכלל.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "עלות ביטוח מבנה לדירה הממושכנת (אין צורך בביטוח חיים)."
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "לא בכל הלוואה מוותרים עליו"
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "הוצאות על שמאות, עורך דין, נוטריון, רישום וביטוח מבנה."
+    }
+   ]
+  },
+  {
+   "text": "מקור: סופרמרקר, TheMarker, עודכן 1.11.2026, מדלן, 7.12.2026.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  },
+  {
+   "text": "זו הטבלה המקובלת, עם חישוב לדירה בשווי 2 מיליון ₪:",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  },
+  {
+   "text": "על דירה של 2 מיליון ₪",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  },
+  {
+   "text": "60 עד 65",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "15% עד 20%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "300 עד 400 אלף ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "66 עד 70",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "21% עד 25%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "420 עד 500 אלף ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "71 עד 75",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "25.5% עד 30%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "510 עד 600 אלף ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "76 עד 80",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "30.5% עד 36%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "610 עד 720 אלף ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "81 עד 85",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "36% עד 43%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "720 עד 860 אלף ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "86 עד 90",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "43.5% עד 50%",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "870 אלף עד מיליון ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "אחוז המימון × 2,000,000 ₪, מעוגל ל-10,000."
+  },
+  {
+   "text": "האחוזים: מרכז הנדל\"ן, 10.5.2026 (ממוצעים שנאספו באפריל 2021), והם תואמים את הטבלה העדכנית של אחד המבטחים ב-סופרמרקר, TheMarker, עודכן 1.11.2026.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "יש גוף שמגיע ל-60%, רק מגיל 90.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    }
+   ],
+   "note": "טבלת הגילים: מרכז הנדל\"ן (ממוצע אפריל 2021). נבדק שוב 23.12.2026 בסופרמרקר (עודכן 1.11.2026): אצל מבטח אחד גיל 60 15%, גיל 70 25%, גיל 75 30%, גיל 90 50%; מבטח אחר מגיע ל-60% רק מגיל 90."
+  },
+  {
+   "text": "הריבית הקבועה נעה סביב 4% עד 6%, ורוב הגופים מציעים אותה צמודה למדד.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "הריבית הקבועה נעה בסביבות 4%-6%, תלוי בחברה המלווה ובשיקוליה לגבי הלווה המסויים."
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "ריבית מבוססת פריים תהיה בדרך כלל 2% עד 6% מעל לריבית הפריים."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/general/news/article/20015366",
+     "published": "2025-04-02",
+     "quote": "בסביבות ה-4.8% בריבית קבועה צמודה או פריים פלוס 3%-2.5%"
+    }
+   ]
+  },
+  {
+   "text": "במסלול פריים מוסיפים בדרך כלל 2% עד 6% מעל הפריים.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "הריבית הקבועה נעה בסביבות 4%-6%, תלוי בחברה המלווה ובשיקוליה לגבי הלווה המסויים."
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "ריבית מבוססת פריים תהיה בדרך כלל 2% עד 6% מעל לריבית הפריים."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/general/news/article/20015366",
+     "published": "2025-04-02",
+     "quote": "בסביבות ה-4.8% בריבית קבועה צמודה או פריים פלוס 3%-2.5%"
+    }
+   ]
+  },
+  {
+   "text": "עם פריים של 4.75% זה 6.75% עד 10.75%.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "4.75% + 2% = 6.75%, 4.75% + 6% = 10.75%. הפריים לפי ריבית בנק ישראל 3.25% (23.11.2026) + 1.5%."
+  },
+  {
+   "text": "להמחשה: הלוואה של 500,000 ₪, בלי שום תשלום בדרך ולפני הצמדה למדד.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אחרי 5 שנים",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אחרי 10 שנים",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אחרי 15 שנה",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אחרי 20 שנה",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "4%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "608,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "740,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "900,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "1,096,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "5%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "638,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "814,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "1,039,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "1,327,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "6%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "669,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "895,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "1,198,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "1,604,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "כלומר, בריבית של 5% החוב מוכפל אחרי כ-14 שנה, ובריבית של 6% אחרי כ-12 שנה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "ln2 ÷ ln(1+ריבית): 14.2 שנה ב-5%, 11.9 שנה ב-6%."
+  },
+  {
+   "text": "להמחשה: דירה ששווה 2 מיליון ₪ והלוואה של 500,000 ₪ בריבית של 5%.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אחרי 15 שנה החוב הוא כ-1,039,000 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב ב-Python, 23.12.2026: 500,000 × (1 + ריבית)^שנים, מעוגל לאלף, בלי תשלומים ובלי הצמדה."
+  },
+  {
+   "text": "אם מחיר הדירה לא השתנה, נשארים למשפחה כ-961,000 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "2,000,000 − 1,039,000 = 961,000."
+  },
+  {
+   "text": "אחרי פטירת הלווה האחרון יש ליורשים בדרך כלל עד 12 חודשים להחזיר את ההלוואה: במכירת הדירה, במשכנתא חדשה או מכסף אחר.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "יש ליורשים 12 חודשים כדי להחזיר את ההלוואה"
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "בדפי כלל והפניקס שנבדקו מופיעה תקופה של עד 12 חודשים, במקרים המתוארים בהם."
+    }
+   ]
+  },
+  {
+   "text": "יש מלווים שמאפשרים לעבור לדיור מוגן ולהשכיר את הדירה בתנאים, ויש חוזים שבהם מעבר כזה מחייב לפרוע את ההלוואה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-07",
+     "quote": "בחלק מהחוזים מעבר כזה מחייב פירעון של ההלוואה."
+    },
+    {
+     "name": "Moneyplan",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-10-21",
+     "quote": "בפרסומי הפניקס והראל שנבדקו קיימת אפשרות לעבור לדיור מוגן ולהשכיר בתנאים."
+    }
+   ]
+  },
+  {
+   "text": "להמחשה: מכירת דירה ב-3.5 מיליון ₪ וקנייה ב-2 מיליון ₪ משחררות 1.5 מיליון ₪, לפני מסים, תיווך והובלה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "3.5 − 2 = 1.5 מיליון ₪, לפני הוצאות."
+  },
+  {
+   "text": "5 שאלות לפני שחותמים",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  },
+  {
+   "text": "המידע כללי, והתנאים נקבעים אצל כל מלווה.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "ניסוח מבני: כותרת, הפניה או תיאור של מה שיש בדף. העובדות עצמן רשומות בנפרד."
+  }
+ ],
+ "removed": [
+  {
+   "text": "גיל 60-65: בין 15% ל-25%, גיל 75+: בין 35% ל-50%",
+   "verdict": "unsupported",
+   "why": "הוחלף בטבלה לפי מרכז הנדל\"ן וסופרמרקר."
+  },
+  {
+   "text": "ריבית 5-7% שנתי; הלוואה רגילה 4-5% במקום 6-7%",
+   "verdict": "unsupported",
+   "why": "הוחלף בטווח של סופרמרקר."
+  },
+  {
+   "text": "חוב מיליון ₪ יהיה 2.3 מיליון אחרי 15 שנה, והדירה כנראה תשווה 4-5 מיליון",
+   "verdict": "unsupported",
+   "why": "תחזית מחירים בלי מקור."
+  },
+  {
+   "text": "הנכס חייב לשמש למגורי הלווה, ומעבר לדיור מוגן פורע את החוב תמיד",
+   "verdict": "contradicted",
+   "why": "תלוי בחוזה: מדלן, Moneyplan."
+  }
+ ]
+}

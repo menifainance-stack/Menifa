@@ -1,0 +1,157 @@
+{
+ "article": "blog/כמה-עולה-דירה-2026-8-הוצאות-נסתרות.html",
+ "checked": "2026-12-23",
+ "claims": [
+  {
+   "text": "מעבר למחיר הדירה: מס רכישה, שכ\"ט עורך דין, שמאות לבנק (350 עד 950 ₪), פתיחת תיק משכנתא (עד 360 ₪), ביטוח חיים ומבנה לכל התקופה, עמלת תיווך (כ-2% בתוספת מע\"מ) ועלויות שיפוץ ואיכלוס.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "הלוואה מכספי בנק בלבד לדיור (לא כולל הלוואה צמודה למט\"ח) 0.25% מסכום ההלוואה מינ' – 355 מקס' –360"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "שמאות לבנק עולה בדרך כלל 350 עד 950 ₪.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "דמי פתיחת תיק: 0.25% מסכום ההלוואה, עד תקרה של 360 ₪ בהלוואה לדיור",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "הלוואה מכספי בנק בלבד לדיור (לא כולל הלוואה צמודה למט\"ח) 0.25% מסכום ההלוואה מינ' – 355 מקס' –360"
+    }
+   ]
+  },
+  {
+   "text": "ביטוח חיים ומבנה: הבנק רשאי לדרוש אותם, אבל לא לחייב אתכם לקנות אותם דרכו",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+    }
+   ],
+   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
+  },
+  {
+   "text": "הערכה אחת היא 150 עד 300 ₪ בחודש לזוג.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-150 עד 300 שקל בחודש לזוג"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש בתחילת הדרך"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+    }
+   ],
+   "note": "הערכה של ביזפורטל. המאמר מציין שיש גם הצעות נמוכות יותר."
+  },
+  {
+   "text": "לסכום ביטוח של מיליון ₪ נמצאו פוליסות ב-1,281 עד 2,277 ₪ בשנה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "דמי פתיחת תיק 1,500-3,000 ₪",
+   "verdict": "contradicted",
+   "why": "בהלוואה לדיור התקרה 360 ₪."
+  },
+  {
+   "text": "ביטוח חיים ומבנה 5,000-18,000 ₪ לשנה",
+   "verdict": "unsupported",
+   "why": "לא נמצא מקור."
+  },
+  {
+   "text": "שמאות 700-2,500 ₪",
+   "verdict": "unsupported",
+   "why": "הוחלף ב-350 עד 950 ₪ לפי ביזפורטל."
+  }
+ ]
+}
