@@ -1,0 +1,136 @@
+{
+ "article": "blog/תמהיל-משכנתא-לירידות-ריבית-5-כללים.html",
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "text": "בסביבת אינפלציה של 1.4% (12 החודשים עד נובמבר 2026) ההבדל קטן, אבל בסביבת אינפלציה גבוהה הצמודה יכולה לייקר משמעותית.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "דבר",
+     "url": "https://www.davar1.co.il/712854/",
+     "published": "2026-12-15",
+     "quote": "בשנים עשר החודשים האחרונים (נובמבר 2026 לעומת נובמבר 2025) עלה מדד המחירים לצרכן ב-1.4%."
+    },
+    {
+     "name": "Funder",
+     "url": "https://www.funder.co.il/article/218037",
+     "published": "2026-12-15",
+     "quote": "מדד המחירים לצרכן ומדד המחירים לצרכן ללא ירקות ופירות עלו ב-1.4%, כל אחד"
+    }
+   ]
+  },
+  {
+   "text": "ריבית בנק ישראל הגיעה לשיאה של 4.75% במאי 2023, אחרי 10 העלאות רצופות שנועדו לבלום אינפלציה.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מעריב",
+     "url": "https://www.maariv.co.il/economy/israel/article-1008743",
+     "published": "2023-05-22",
+     "quote": "הוועדה המוניטרית העלתה בפעם העשירית ברציפות את הריבית ב־0.25% ל־4.75% לשנה."
+    },
+    {
+     "name": "Times of Israel",
+     "url": "https://www.timesofisrael.com/liveblog_entry/bank-of-israel-raises-interest-rate-for-10th-straight-time-to-4-75/",
+     "published": "2023-05-22",
+     "quote": "Bank of Israel raises interest rate for 10th straight time, to 4.75%"
+    }
+   ],
+   "still_valid": "אירוע היסטורי. מאז מאי 2023 הריבית לא עלתה מעל 4.75%, ובהחלטה מ-23.11.2026 היא 3.25%."
+  },
+  {
+   "text": "מאז האינפלציה התמתנה ל-1.4% שנתי, ובנק ישראל הוריד את הריבית בהדרגה.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "דבר",
+     "url": "https://www.davar1.co.il/712854/",
+     "published": "2026-12-15",
+     "quote": "בשנים עשר החודשים האחרונים (נובמבר 2026 לעומת נובמבר 2025) עלה מדד המחירים לצרכן ב-1.4%."
+    },
+    {
+     "name": "Funder",
+     "url": "https://www.funder.co.il/article/218037",
+     "published": "2026-12-15",
+     "quote": "מדד המחירים לצרכן ומדד המחירים לצרכן ללא ירקות ופירות עלו ב-1.4%, כל אחד"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "ב-2026, עם אינפלציה של 1.4% בלבד, ההפרש קטן.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "דבר",
+     "url": "https://www.davar1.co.il/712854/",
+     "published": "2026-12-15",
+     "quote": "בשנים עשר החודשים האחרונים (נובמבר 2026 לעומת נובמבר 2025) עלה מדד המחירים לצרכן ב-1.4%."
+    },
+    {
+     "name": "Funder",
+     "url": "https://www.funder.co.il/article/218037",
+     "published": "2026-12-15",
+     "quote": "מדד המחירים לצרכן ומדד המחירים לצרכן ללא ירקות ופירות עלו ב-1.4%, כל אחד"
+    }
+   ]
+  },
+  {
+   "text": "אבל מי שנכנס לצמוד מדד ב-2021 ראה את קרן המשכנתא גדלה יחד עם המדד, וזה עלול לעלות לו ביוקר לאורך כל שנות המשכנתא.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "Times of Israel",
+     "url": "https://www.timesofisrael.com/israels-inflation-at-5-3-in-2022-its-highest-level-since-2008/",
+     "published": "2023-01-15",
+     "quote": "Consumer prices in Israel rose an annual 5.3 percent in 2022, up from the 2.8% increase recorded a year earlier."
+    },
+    {
+     "name": "דבר",
+     "url": "https://www.davar1.co.il/712854/",
+     "published": "2026-12-15",
+     "quote": "בשנים עשר החודשים האחרונים (נובמבר 2026 לעומת נובמבר 2025) עלה מדד המחירים לצרכן ב-1.4%."
+    },
+    {
+     "name": "Funder",
+     "url": "https://www.funder.co.il/article/218037",
+     "published": "2026-12-15",
+     "quote": "מדד המחירים לצרכן ומדד המחירים לצרכן ללא ירקות ופירות עלו ב-1.4%, כל אחד"
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "ב-2021 (אינפלציה 5%-8%)",
+   "verdict": "contradicted",
+   "why": "המדד עלה 2.8% ב-2021 ו-5.3% ב-2022."
+  },
+  {
+   "text": "4.75% בסוף 2023",
+   "verdict": "contradicted",
+   "why": "הריבית הגיעה ל-4.75% ב-22.5.2023."
+  },
+  {
+   "text": "הכלכלה התייצבה",
+   "verdict": "unsupported",
+   "why": "אין מקור."
+  },
+  {
+   "text": "אינפלציה של 1.5%",
+   "verdict": "stale",
+   "why": "נתון ישן שהוצג כעדכני. הלמ\"ס פרסם ב-15.12.2026: 1.4% ב-12 החודשים עד נובמבר 2026."
+  }
+ ]
+}
