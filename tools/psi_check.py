@@ -3,10 +3,11 @@
 
 רץ מ-GitHub Actions (מסביבת Claude הקריאה ל-API נחסמת). כותב
 docs/seo/psi/latest.json ושורה לכל דף ב-docs/seo/psi/history.csv.
-מפתח API לא חובה; אם קיים הסוד PSI_API_KEY הוא נשלח (מכסה גבוהה יותר).
+עם הסוד PSI_API_KEY המדידה היא דרך ה-API של גוגל. בלעדיו גוגל מחזירה 429,
+ולכן מריצים Lighthouse מקומית (אותו מנוע מדידה, בלי נתוני גולשים אמיתיים).
 כשל של דף בודד לא עוצר את הריצה.
 """
-import csv, json, os, sys, time, urllib.parse, urllib.request
+import csv, json, os, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -26,13 +27,26 @@ METRICS = {"lcp": "largest-contentful-paint", "fcp": "first-contentful-paint",
            "tbt": "total-blocking-time", "cls": "cumulative-layout-shift", "si": "speed-index"}
 
 
-def run(url):
-    q = {"url": url, "strategy": "mobile", "category": "performance"}
-    if os.environ.get("PSI_API_KEY"):
-        q["key"] = os.environ["PSI_API_KEY"]
+def fetch_api(url):
+    q = {"url": url, "strategy": "mobile", "category": "performance", "key": os.environ["PSI_API_KEY"]}
     api = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?" + urllib.parse.urlencode(q)
     with urllib.request.urlopen(api, timeout=180) as r:
-        d = json.load(r)
+        return json.load(r)
+
+
+def fetch_local(url):
+    out = subprocess.run(
+        ["npx", "--yes", "lighthouse@13.9.1", url, "--only-categories=performance", "--form-factor=mobile",
+         "--output=json", "--quiet", "--chrome-flags=--headless --no-sandbox"],
+        capture_output=True, text=True, timeout=180, check=True).stdout
+    lh = json.loads(out)
+    if lh.get("runtimeError"):
+        raise RuntimeError(lh["runtimeError"].get("message"))
+    return {"lighthouseResult": lh}
+
+
+def run(url):
+    d = (fetch_api if os.environ.get("PSI_API_KEY") else fetch_local)(url)
     lh = d["lighthouseResult"]
     a = lh["audits"]
     row = {"page": urllib.parse.unquote(url), "score": round(lh["categories"]["performance"]["score"] * 100)}
@@ -56,7 +70,6 @@ def main():
                 print("OK", rows[-1])
                 break
             except Exception as e:  # noqa
-                # בלי PSI_API_KEY גוגל מחזירה 429 לכתובות IP משותפות של GitHub. ממתינים ומנסים שוב.
                 print("FAIL", u, attempt + 1, e, file=sys.stderr)
                 if "429" not in str(e):
                     break
@@ -65,7 +78,9 @@ def main():
     if not rows:
         return
     today = date.today().isoformat()
-    (OUT / "latest.json").write_text(json.dumps({"date": today, "strategy": "mobile", "pages": rows},
+    (OUT / "latest.json").write_text(json.dumps({"date": today, "strategy": "mobile",
+                                                "source": "psi" if os.environ.get("PSI_API_KEY") else "lighthouse",
+                                                "pages": rows},
                                                 ensure_ascii=False, indent=1), encoding="utf-8")
     hist = OUT / "history.csv"
     new = not hist.exists()
