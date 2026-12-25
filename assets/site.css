@@ -741,8 +741,13 @@ html.fx-refined .fan{transform:none!important}
 .svc:hover .arr{transform:none}
 .ticker{overflow-x:auto;scrollbar-width:none}
 .ticker::-webkit-scrollbar{display:none}
-.ticker-in{animation:none!important;padding-inline:clamp(16px,4vw,56px);gap:32px}
-.ticker-in>[aria-hidden="true"][style*="contents"]{display:none!important}
+/* the rates strip is the one exception: it scrolls so all the figures get seen.
+   gap and start padding must stay equal, or the loop jumps at the seam */
+.ticker-in{padding-inline:32px 0;gap:32px}
+.ticker:focus-within .ticker-in{animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference){html:not(.a11y-nomotion) .ticker{overflow-x:hidden}}
+@media (prefers-reduced-motion:reduce){.ticker-in{animation:none!important}.ticker-in>[aria-hidden="true"][style*="contents"]{display:none!important}}
+html.a11y-nomotion .ticker-in>[aria-hidden="true"][style*="contents"]{display:none!important}
 .wheel-ring,.ring-in,.wheel .bank-logo,.ring-in .bank-logo{animation:none!important}
 .btn,.chip,.card,.post-card,.blade,.yr-bar,.pt-chip>span{transition-property:color,background-color,border-color,opacity}
 .btn,.chip{transition-duration:.18s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
