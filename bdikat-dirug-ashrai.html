@@ -144,7 +144,5 @@ f.addEventListener('change',function(){
 document.getElementById('da-tip1').textContent=A[v('q1')]||'';
 document.getElementById('da-tip2').textContent=v('q0')==='הבנק סירב לנו'?'בקשו מהבנק גם את דוח האשראי שהוא הוציא עליכם.':v('q2')==='עוד לא'?'עוד אין לכם דוח? מזמינים אותו בלי עלות, וההסבר נמצא בהמשך הדף.':'';
 });
-/* after "back", clear the visible answer so choosing it again moves forward */
-f.querySelector('[data-step-back]').addEventListener('click',function(){var c=f.querySelector('fieldset:not([hidden]) input[type=radio]:checked');if(c)c.checked=false;});
 })();
 </script></body></html>
