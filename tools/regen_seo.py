@@ -41,6 +41,7 @@ PAGES = [
     ("/madrich-mashkanta.html", "0.98", "weekly"),
     ("/faq.html",               "0.95", "weekly"),
     ("/calculators.html",       "0.95", "weekly"),
+    ("/teshuvot-mashkanta-lefi-matzav.html", "0.90", "weekly"),
     ("/machshevon-iskat-balon.html", "0.90", "monthly"),
     ("/machshevon-ihud-halvaot.html", "0.90", "monthly"),
     ("/machshevon-limkor-o-lehachzik.html", "0.90", "monthly"),
