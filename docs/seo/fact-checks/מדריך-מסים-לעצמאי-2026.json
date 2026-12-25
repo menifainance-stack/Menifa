@@ -1,0 +1,88 @@
+{
+ "article": "blog/מדריך-מסים-לעצמאי-2026.html",
+ "checked": "2026-12-23",
+ "claims": [
+  {
+   "text": "₪120,721-228,000: 20%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "אלכס שפירא ושות׳, ריווח מדרגות מס הכנסה (מצטט את תיקון סעיף 121 מ-31.3.2026)",
+     "url": "https://www.capitax.co.il/Attachments/15042026.pdf",
+     "published": "2026-04-15",
+     "quote": "ביום 31.3.2026 תוקן סעיף 121 לפקודת מס הכנסה ונקבע כי החל ביום 1 בינואר 2026 ישתנו"
+    },
+    {
+     "name": "PwC Tax Summaries, Israel: Taxes on personal income",
+     "url": "https://taxsummaries.pwc.com/Israel/individual/taxes-on-personal-income",
+     "published": null,
+     "quote": "120,720 - 228,000: 20%; 228,000 - 301,200: 31%; 301,200 - 560,280: 35%"
+    }
+   ]
+  },
+  {
+   "text": "₪228,001-301,200: 31%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "אלכס שפירא ושות׳, ריווח מדרגות מס הכנסה (מצטט את תיקון סעיף 121 מ-31.3.2026)",
+     "url": "https://www.capitax.co.il/Attachments/15042026.pdf",
+     "published": "2026-04-15",
+     "quote": "ביום 31.3.2026 תוקן סעיף 121 לפקודת מס הכנסה ונקבע כי החל ביום 1 בינואר 2026 ישתנו"
+    },
+    {
+     "name": "PwC Tax Summaries, Israel: Taxes on personal income",
+     "url": "https://taxsummaries.pwc.com/Israel/individual/taxes-on-personal-income",
+     "published": null,
+     "quote": "120,720 - 228,000: 20%; 228,000 - 301,200: 31%; 301,200 - 560,280: 35%"
+    }
+   ]
+  },
+  {
+   "text": "₪301,201-560,280: 35%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "אלכס שפירא ושות׳, ריווח מדרגות מס הכנסה (מצטט את תיקון סעיף 121 מ-31.3.2026)",
+     "url": "https://www.capitax.co.il/Attachments/15042026.pdf",
+     "published": "2026-04-15",
+     "quote": "ביום 31.3.2026 תוקן סעיף 121 לפקודת מס הכנסה ונקבע כי החל ביום 1 בינואר 2026 ישתנו"
+    },
+    {
+     "name": "PwC Tax Summaries, Israel: Taxes on personal income",
+     "url": "https://taxsummaries.pwc.com/Israel/individual/taxes-on-personal-income",
+     "published": null,
+     "quote": "120,720 - 228,000: 20%; 228,000 - 301,200: 31%; 301,200 - 560,280: 35%"
+    }
+   ]
+  },
+  {
+   "text": "ב-2026 עצמאי משלם על ביטוח לאומי ומס בריאות יחד 7.7% על ההכנסה עד ₪7,703 בחודש, ו-18% על מה שמעל ועד ₪51,910 בחודש.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביטוח לאומי, חוזר 1502: מקדמות ודמי ביטוח לעצמאים 2026",
+     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/_%d7%9e%d7%a7%d7%93%d7%9e%d7%95%d7%aa_%d7%95%d7%93%d7%9e%d7%99_%d7%91%d7%99%d7%98%d7%95%d7%97_%d7%9c%d7%a2%d7%a6%d7%9e%d7%90%d7%99%d7%9d_2026__.pdf",
+     "published": "2026-01-07",
+     "quote": "סף מופחת 7,703 ₪, הכנסה מרבית 51,910 ₪ לחודש; ביטוח לאומי 4.47% / 12.83%, בריאות 3.23% / 5.17%"
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "₪120,721-193,800: 20%, ₪193,801-269,280: 31%, ₪269,281-560,280: 35%",
+   "verdict": "stale",
+   "why": "המדרגות לפני תיקון סעיף 121 מ-31.3.2026"
+  },
+  {
+   "text": "עצמאי משלם ~11.79% על הכנסה חייבת (עד תקרה של ₪534K)",
+   "verdict": "contradicted",
+   "why": "חוזר ביטוח לאומי 1502: שני שיעורים, 7.7% ו-18%, ותקרה 622,920 ₪ בשנה"
+  }
+ ]
+}

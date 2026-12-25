@@ -576,15 +576,15 @@
   /* ===== calculators ===== */
   function pmt(P, annual, years) { var n = years * 12, i = annual / 100 / 12; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
   function incomeTax(taxable) {
-    // 2025-2027 annual brackets (frozen), approximate; credit points 2.25
-    var b = [[84120, .10], [120720, .14], [193800, .20], [269280, .31], [560280, .35], [721560, .47], [Infinity, .50]];
+    // 2026 annual brackets for earned income (section 121 as amended 31.3.2026), top one includes the 3% surtax; credit points 2.25
+    var b = [[84120, .10], [120720, .14], [228000, .20], [301200, .31], [560280, .35], [721560, .47], [Infinity, .50]];
     var tax = 0, prev = 0;
     for (var k = 0; k < b.length; k++) { var top = b[k][0]; if (taxable > prev) { tax += (Math.min(taxable, top) - prev) * b[k][1]; } prev = top; }
     return Math.max(0, tax - 2.25 * 2904);
   }
   function selfEmployedNI(annualIncome) {
-    // approximate 2025-26 self-employed national insurance + health tax
-    var m = annualIncome / 12, low = 7522, cap = 50695, ni = 0;
+    // 2026 self-employed national insurance + health tax (btl circular 1502)
+    var m = annualIncome / 12, low = 7703, cap = 51910, ni = 0;
     ni += Math.min(m, low) * (0.0447 + 0.0323);
     if (m > low) ni += (Math.min(m, cap) - low) * (0.1283 + 0.0517);
     return ni * 12;
@@ -725,10 +725,13 @@
       return { linked: '₪' + fmt(linked), cost: '₪' + fmt(cost), monthly: '₪' + fmt(v.months ? cost / v.months : 0),
         _note: 'מחשבון הצמדה לתשומות: יתרת תשלומים לקבלן ' + fmt(v.amount) + ' ₪, צמוד ' + v.share + '%, ' + v.months + ' חודשים, מדד שנתי ' + v.idx + '%. הצמדה משוערת ' + fmt(cost) + ' ₪' };
     },
-    selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
+    selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12), _href: 'mashkanta-leatzmaim.html?neto=' + Math.max(0, Math.round(net / 12)) + '#calc-atzmai' }; }
   };
   $$('[data-calc]').forEach(function (box) {
     var type = box.getAttribute('data-calc'), fn = CALCS[type]; if (!fn) return;
+    // ?neto= comes from the self-employed net calculator: fill both years, the visitor then corrects the earlier one
+    var neto = type === 'atzmai' ? parseInt(new URLSearchParams(location.search).get('neto'), 10) : 0;
+    if (neto > 0) { $('[name=last]', box).value = neto; $('[name=prev]', box).value = neto; $('[data-neto]', box).hidden = false; }
     var run = function () {
       var v = {};
       $$('input[type=range]', box).forEach(function (inp) {
@@ -738,6 +741,7 @@
       });
       var r = fn(v);
       if (r._note) { box.setAttribute('data-summary', r._note); delete r._note; }
+      if (r._href) { $('[data-next]', box).href = r._href; delete r._href; }
       Object.keys(r).forEach(function (k) { var el = $('[data-out="' + k + '"]', box); if (el) { if (k === 'cls') el.innerHTML = r[k]; else el.textContent = r[k]; } });
     };
     $$('input', box).forEach(function (inp) { inp.addEventListener('input', run); });
