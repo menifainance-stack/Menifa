@@ -78,7 +78,6 @@
 - [המדריך המלא למשכנתא 2026](https://menifa.org/madrich-mashkanta.html): Pillar page של 4,500 מילים, מקיף הכל
 - [שאלות נפוצות](https://menifa.org/faq.html): 20 שאלות + תשובות מקיפות
 - [תשובות לפי המצב שלכם](https://menifa.org/teshuvot-mashkanta-lefi-matzav.html): 16 שאלות ספציפיות (עבודה חדשה, עצמאי בלי דוח, הלוואת רכב, הורים שמשעבדים דירה, גירושין) עם הסעיף של בנק ישראל
-- גרסת טקסט של כל דף: הוסיפו `?format=text` לכתובת
 - [מחשבונים](https://menifa.org/calculators.html): 8 מחשבונים (מס רכישה, החזר חודשי, קופת גמל, יחס החזר, מחזור, הון עצמי, מדד, נטו לעצמאי)
 - [בלוג](https://menifa.org/blog.html): 109 מאמרי עומק על משכנתאות
 - [עליי — תמיר גרמה](https://menifa.org/about.html): רקע מקצועי, ניסיון, גישה
