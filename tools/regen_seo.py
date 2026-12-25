@@ -59,6 +59,7 @@ PAGES = [
     ("/mashkanta-hafucha.html", "0.85", "monthly"),
     ("/milon-mashkanta.html", "0.85", "monthly"),
     ("/bdikat-tik.html", "0.85", "monthly"),
+    ("/bdikat-dirug-ashrai.html", "0.85", "monthly"),
     ("/blog.html",              "0.93", "daily"),
     ("/about.html",             "0.90", "monthly"),
     ("/contact.html",           "0.90", "monthly"),

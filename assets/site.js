@@ -763,7 +763,8 @@
         if (cur === steps.length - 1) window.menifaTrack('quiz_complete', { quiz: quiz });
       });
     });
-    if (back) back.addEventListener('click', function () { show(cur - 1); });
+    // clear the answer we return to: re-clicking a checked radio fires no change event, so the form would get stuck
+    if (back) back.addEventListener('click', function () { show(cur - 1); var c = $('input[type=radio]:checked', steps[cur]); if (c) c.checked = false; });
     show(0);
   });
 
