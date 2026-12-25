@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-25",
+ "strategy": "mobile",
+ "source": "lighthouse",
+ "pages": [
+  {
+   "page": "https://menifa.org/",
+   "score": 76,
+   "lcp": 3642.0,
+   "fcp": 1199.0,
+   "tbt": 557.0,
+   "cls": 0,
+   "si": 1839.0,
+   "top_opportunities": [],
+   "field": ""
+  },
+  {
+   "page": "https://menifa.org/kama-ole-yoetz-mashkantaot.html",
+   "score": 100,
+   "lcp": 1229.0,
+   "fcp": 1229.0,
+   "tbt": 59,
+   "cls": 0.038,
+   "si": 1229.0,
+   "top_opportunities": [
+    "server-response-time"
+   ],
+   "field": ""
+  },
+  {
+   "page": "https://menifa.org/calculators.html",
+   "score": 100,
+   "lcp": 1137.0,
+   "fcp": 1137.0,
+   "tbt": 25,
+   "cls": 0.031,
+   "si": 1137.0,
+   "top_opportunities": [],
+   "field": ""
+  },
+  {
+   "page": "https://menifa.org/blog/הלוואת-גישור-לקניית-דירה.html",
+   "score": 100,
+   "lcp": 1296.0,
+   "fcp": 1296.0,
+   "tbt": 69,
+   "cls": 0.011,
+   "si": 1296.0,
+   "top_opportunities": [],
+   "field": ""
+  },
+  {
+   "page": "https://menifa.org/blog/ריבית-משכנתא-היום.html",
+   "score": 99,
+   "lcp": 1438.0,
+   "fcp": 1438.0,
+   "tbt": 70,
+   "cls": 0.031,
+   "si": 1438.0,
+   "top_opportunities": [],
+   "field": ""
+  },
+  {
+   "page": "https://menifa.org/yoetz-mashkantaot-tel-aviv.html",
+   "score": 100,
+   "lcp": 1177.0,
+   "fcp": 1177.0,
+   "tbt": 54,
+   "cls": 0.0,
+   "si": 1201.0,
+   "top_opportunities": [],
+   "field": ""
+  }
+ ]
+}
