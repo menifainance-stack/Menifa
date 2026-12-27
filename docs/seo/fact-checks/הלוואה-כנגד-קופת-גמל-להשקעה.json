@@ -1,0 +1,503 @@
+{
+ "article": "blog/הלוואה-כנגד-קופת-גמל-להשקעה.html",
+ "checked": "2026-12-27",
+ "claims": [
+  {
+   "text": "הלוואה כנגד קופת גמל להשקעה: עד 80% מהצבירה ועד 7 שנים.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    },
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "ההלוואה ניתנת לתקופה שאינה עולה על שבע שנים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "עד 80% מהסכום שבקופה, כי הכסף בה נזיל.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    },
+    {
+     "name": "סופרמרקר, קופת גמל להשקעה",
+     "url": "https://www.supermarker.themarker.com/Gemel/GemelForInvestment.aspx",
+     "published": "2026-07-22",
+     "quote": "עד 80% מהיתרה שצברתם"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "במסלול מנייתי יש גופים שנותנים עד 60%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "כלל, הלוואה מקופת גמל להשקעה",
+     "url": "https://www.clalbit.co.il/investmentprovidentfund/clalgemellatidfaq/investmentprovidentfundloan/",
+     "published": null,
+     "quote": "ניתן להעמיד הלוואה עד 60% מיתרת הצבירה."
+    },
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    }
+   ],
+   "still_valid": "הדף של הגוף המנהל נקרא 27.12.2026, והתקרה הכללית בחוזר היא 80%."
+  },
+  {
+   "text": "עד 7 שנים לפי הוראות רשות שוק ההון.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "ההלוואה ניתנת לתקופה שאינה עולה על שבע שנים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "לרוב היא צמודה לפריים, והיא נקבעת לכל לקוח בנפרד.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, הלוואה כנגד חיסכון",
+     "url": "https://www.supermarker.themarker.com/Loans/LoanAgainstSavings.aspx",
+     "published": "2026-11-07",
+     "quote": "הריבית ברוב המסלולים צמודה לפריים, ויש חברות עם ריבית קבועה צמודה או לא צמודה."
+    },
+    {
+     "name": "המרכז לכלכלה מעשית",
+     "url": "https://icf.co.il/savings-loans/",
+     "published": "2026-08-11",
+     "quote": "פריים מינוס 0.75% עד 5 שנים"
+    }
+   ],
+   "still_valid": "שתי השוואות מ-2026, מוצגות עם תאריך."
+  },
+  {
+   "text": "בהשוואות שפורסמו ב-2026 ההצעות הנמוכות היו פריים מינוס 0.6% עד מינוס 0.75%, ויש גופים שגובים יותר מהפריים.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, הלוואה כנגד חיסכון",
+     "url": "https://www.supermarker.themarker.com/Loans/LoanAgainstSavings.aspx",
+     "published": "2026-11-07",
+     "quote": "פריים מינוס 0.6% עד פלוס 0.4%"
+    },
+    {
+     "name": "המרכז לכלכלה מעשית",
+     "url": "https://icf.co.il/savings-loans/",
+     "published": "2026-08-11",
+     "quote": "פריים מינוס 0.75% עד 5 שנים"
+    }
+   ],
+   "still_valid": "שתי השוואות מ-2026, מוצגות עם תאריך."
+  },
+  {
+   "text": "במשיכה משלמים מס של 25% על הרווח הריאלי, והכסף יוצא מהחיסכון.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, קופת גמל להשקעה",
+     "url": "https://www.supermarker.themarker.com/Gemel/GemelForInvestment.aspx",
+     "published": "2026-07-22",
+     "quote": "מס רווח הון ריאלי בסך 25% על כל משיכה"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/longtermsavings/news/article/20053199",
+     "published": "2026-12-16",
+     "quote": "התקרה השנתית עולה בינואר ל-84,771 שקל לאדם"
+    }
+   ]
+  },
+  {
+   "text": "מצהירים עליה בבקשה, והיא חלק מההתחייבויות שלכם.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329, נספח א",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היא הוצאה שמקורה בהתחייבות של הלווה שיתרת תקופתה עולה על 18 חודשים."
+    }
+   ]
+  },
+  {
+   "text": "אם נשארו לה יותר מ-18 חודשים, ההחזר החודשי שלה יורד מההכנסה הפנויה, והמשכנתא שאפשר לקבל קטנה.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329, נספח א",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היא הוצאה שמקורה בהתחייבות של הלווה שיתרת תקופתה עולה על 18 חודשים."
+    }
+   ]
+  },
+  {
+   "text": "בקצרה: כנגד קופת גמל להשקעה אפשר לקבל הלוואה של עד 80% מהסכום שנצבר, לתקופה של עד 7 שנים, והכסף בקופה נשאר מושקע.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    },
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "ההלוואה ניתנת לתקופה שאינה עולה על שבע שנים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "את התקרות קובעת רשות שוק ההון, לפי השאלה אם הכסף נזיל.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    },
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה לעמית אינו עולה על 50 אחוזים מהסכום העומד לזכותו בקרן ההשתלמות"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "80% מהסכום שבקופה",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    },
+    {
+     "name": "סופרמרקר, קופת גמל להשקעה",
+     "url": "https://www.supermarker.themarker.com/Gemel/GemelForInvestment.aspx",
+     "published": "2026-07-22",
+     "quote": "עד 80% מהיתרה שצברתם"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "50%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה לעמית אינו עולה על 50 אחוזים מהסכום העומד לזכותו בקרן ההשתלמות"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "30%",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 30 אחוזים מערך הפדיון"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "מקור: החוזר המאוחד של רשות שוק ההון, ניהול נכסי השקעה, עדכון מ-13.3.2024.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "התקופה המרבית שם היא 7 שנים.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "ההלוואה ניתנת לתקופה שאינה עולה על שבע שנים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים."
+  },
+  {
+   "text": "אלה תקרות, ולא זכות: הגוף המנהל בודק הכנסה, התחייבויות ונתוני אשראי, ויכול לתת פחות.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    }
+   ],
+   "still_valid": "דף של גוף מנהל ודף סופרמרקר מ-2026 (נבדקו 26 ו-27.12.2026) מציגים את אותן תקרות: 80% ועד 7 שנים. בסעיף (ב) החוזר מחייב את הגוף לבדוק את יכולת ההחזר."
+  },
+  {
+   "text": "במסלול מנייתי, למשל, יש גוף שמגביל ל-60%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "כלל, הלוואה מקופת גמל להשקעה",
+     "url": "https://www.clalbit.co.il/investmentprovidentfund/clalgemellatidfaq/investmentprovidentfundloan/",
+     "published": null,
+     "quote": "ניתן להעמיד הלוואה עד 60% מיתרת הצבירה."
+    },
+    {
+     "name": "רשות שוק ההון, החוזר המאוחד, ניהול נכסי השקעה, סעיף (יג)",
+     "url": "https://www.gov.il/BlobFolder/guide/information-entities-codex/he/of_Chapter_4_Management_of_investment_assets.pdf",
+     "published": "2024-03-13",
+     "quote": "סכום ההלוואה למבוטח או לעמית אינו עולה על 80 אחוזים"
+    }
+   ],
+   "still_valid": "הדף של הגוף המנהל נקרא 27.12.2026, והתקרה הכללית בחוזר היא 80%."
+  },
+  {
+   "text": "ברוב המסלולים הריבית צמודה לפריים, שעומד היום על 4.75%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    },
+    {
+     "name": "סופרמרקר, הלוואה כנגד חיסכון",
+     "url": "https://www.supermarker.themarker.com/Loans/LoanAgainstSavings.aspx",
+     "published": "2026-11-07",
+     "quote": "הריבית ברוב המסלולים צמודה לפריים, ויש חברות עם ריבית קבועה צמודה או לא צמודה."
+    }
+   ]
+  },
+  {
+   "text": "בשתי השוואות שפורסמו ב-2026 ההצעות הנמוכות ביותר להלוואה כנגד חיסכון היו פריים מינוס 0.6% עד מינוס 0.75%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, הלוואה כנגד חיסכון",
+     "url": "https://www.supermarker.themarker.com/Loans/LoanAgainstSavings.aspx",
+     "published": "2026-11-07",
+     "quote": "פריים מינוס 0.6% עד פלוס 0.4%"
+    },
+    {
+     "name": "המרכז לכלכלה מעשית",
+     "url": "https://icf.co.il/savings-loans/",
+     "published": "2026-08-11",
+     "quote": "פריים מינוס 0.75% עד 5 שנים"
+    }
+   ],
+   "still_valid": "שתי השוואות מ-2026, מוצגות עם תאריך."
+  },
+  {
+   "text": "משיכה מקופת גמל להשקעה חייבת במס של 25% על הרווח הריאלי.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, קופת גמל להשקעה",
+     "url": "https://www.supermarker.themarker.com/Gemel/GemelForInvestment.aspx",
+     "published": "2026-07-22",
+     "quote": "מס רווח הון ריאלי בסך 25% על כל משיכה"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/longtermsavings/news/article/20053199",
+     "published": "2026-12-16",
+     "quote": "התקרה השנתית עולה בינואר ל-84,771 שקל לאדם"
+    }
+   ]
+  },
+  {
+   "text": "הלוואה לא חייבת במס, אבל עולה ריבית.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "קבלת הלוואה אינה משיכה, והמס בסופרמרקר מוגדר על משיכה בלבד."
+  },
+  {
+   "text": "להמחשה: צריך 80,000 ₪, ומתוך הסכום שמושכים 16,000 ₪ הם רווח ריאלי.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "הנחת הדוגמה. 16,000 × 25% = 4,000."
+  },
+  {
+   "text": "הריבית בדוגמה היא 4.25% ל-7 שנים.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "לוח שפיצר, חושב ב-Python: 80,000 ₪, 84 תשלומים, 4.25% (פריים 4.75% פחות 0.5%)."
+  },
+  {
+   "text": "0 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "במשיכה אין החזר חודשי."
+  },
+  {
+   "text": "מס של 4,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "16,000 × 25% = 4,000."
+  },
+  {
+   "text": "כ-1,103 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "לוח שפיצר, חושב ב-Python: 80,000 ₪, 84 תשלומים, 4.25% (פריים 4.75% פחות 0.5%)."
+  },
+  {
+   "text": "ריבית של כ-12,630 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "לוח שפיצר, חושב ב-Python: 80,000 ₪, 84 תשלומים, 4.25% (פריים 4.75% פחות 0.5%)."
+  },
+  {
+   "text": "כ-283 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "80,000 × 4.25% ÷ 12 = 283."
+  },
+  {
+   "text": "ריבית של כ-23,800 ₪, ו-80,000 ₪ בתשלום אחד בסוף",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "80,000 × 4.25% × 7 = 23,800."
+  },
+  {
+   "text": "מי שמושך וחושב להחזיר אחר כך, צריך לזכור שיש תקרת הפקדה שנתית: 83,641 ₪ לאדם ב-2026, והיא מתעדכנת בכל ינואר.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, קופת גמל להשקעה",
+     "url": "https://www.supermarker.themarker.com/Gemel/GemelForInvestment.aspx",
+     "published": "2026-07-22",
+     "quote": "החיסכון בקופת גמל להשקעה ניתן למשיכה במלואו או חלקו בכל עת"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/longtermsavings/news/article/20053199",
+     "published": "2026-12-16",
+     "quote": "התקרה השנתית עולה בינואר ל-84,771 שקל לאדם, לעומת 83,641 שקל השנה."
+    }
+   ]
+  },
+  {
+   "text": "בנק ישראל מגדיר כהוצאה קבועה כל התחייבות שנשארו לה יותר מ-18 חודשים, והבנק מוריד אותה מההכנסה לפני שהוא מחשב כמה משכנתא לתת.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329, נספח א",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היא הוצאה שמקורה בהתחייבות של הלווה שיתרת תקופתה עולה על 18 חודשים."
+    }
+   ]
+  },
+  {
+   "text": "להמחשה: ההלוואה מהטבלה, 1,103 ₪ בחודש.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "לוח שפיצר, חושב ב-Python: 80,000 ₪, 84 תשלומים, 4.25% (פריים 4.75% פחות 0.5%)."
+  },
+  {
+   "text": "כשהבנק מאשר החזר של עד 40% מההכנסה הפנויה, ההחזר האפשרי על המשכנתא קטן בכ-441 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "1,103 × 40% = 441. החזר של 5,019 ₪ למיליון ל-360 חודשים ב-4.42%. 441 ÷ 5,019 × מיליון = כ-87,900."
+  },
+  {
+   "text": "במשכנתא ל-30 שנה בריבית ממוצעת של 4.42% (נובמבר 2026) אלה כ-88,000 ₪ פחות.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "4.42% היא הריבית הנומינלית המשוקללת לנובמבר 2026 (כל רגע ו-ynet, 13.12.2026). 1,103 × 40% = 441. החזר של 5,019 ₪ למיליון ל-360 חודשים ב-4.42%. 441 ÷ 5,019 × מיליון = כ-87,900."
+  },
+  {
+   "text": "כלומר, הלוואה של 80,000 ₪ יכולה להקטין את המשכנתא בסכום דומה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "1,103 × 40% = 441. החזר של 5,019 ₪ למיליון ל-360 חודשים ב-4.42%. 441 ÷ 5,019 × מיליון = כ-87,900."
+  },
+  {
+   "text": "לבנק אסור לתת לכם הלוואה נוספת שתשמש הון עצמי לרכישת דירה.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הבהרות להוראה 329, שאלה 2.6",
+     "url": "https://www.boi.org.il/media/emunmobp/202601.pdf",
+     "published": "2026-02-08",
+     "quote": "תאגיד בנקאי אינו רשאי להעמיד הלוואה נוספת ללווה המיועדת לשמש \"הון עצמי\" לצורך רכישת דירה."
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "תרחישי תשואה של 9% ומינוס 5%",
+   "verdict": "removed",
+   "why": "אסור לפרסם מספרי תשואה, ואין להם מקור"
+  }
+ ]
+}
