@@ -614,11 +614,13 @@
         _note: 'מחשבון איחוד הלוואות: חוב ' + fmt(v.debt) + ' ₪. היום ' + v.cur + '% ל-' + v.curyears + ' שנים = ' + fmt(a) + ' ₪/חודש. אחרי ' + v.next + '% ל-' + v.nextyears + ' שנים = ' + fmt(b) + ' ₪/חודש' };
     },
     hon: function (v) {
-      var base = Math.max(0, v.value * 0.5 - v.balance), max = Math.max(0, v.value * v.ltv / 100 - v.balance), extra = max - base;
+      var base = Math.max(0, v.value * 0.5 - v.balance), cap = v.value * 0.5 + 200000, want = v.value * v.ltv / 100;
+      // הוראה 329 סעיף 10א: עד 70%, והחלק שמעל 50% עד 200,000 ₪ במצטבר על הנכס
+      var max = Math.max(0, Math.min(want, cap) - v.balance), extra = max - base, capped = want > cap && extra > 0;
       var a = pmt(extra, v.bank, v.years), b = pmt(extra, v.nonbank, v.years), d = (b - a) * v.years * 12;
-      var cls = extra > 0 ? '<span class="pill ok">מימון בנקאי חוסך כ-' + fmt(d) + ' ₪ על ההון הנוסף</span>' : '<span class="pill mid">בתרחיש הזה אין הון נוסף מעל 50%</span>';
+      var cls = extra > 0 ? '<span class="pill ok">מימון בנקאי חוסך כ-' + fmt(d) + ' ₪ על ההון הנוסף</span>' + (capped ? '<p style="font-size:.86rem;margin-top:8px">בתרחיש שבחרתם נכנסת המגבלה של בנק ישראל: עד 200,000 ₪ מעל 50% משווי הנכס.</p>' : '') : '<span class="pill mid">בתרחיש הזה אין הון נוסף מעל 50%</span>';
       return { base: '₪' + fmt(base), max: '₪' + fmt(max), extra: '₪' + fmt(extra), cmp: extra > 0 ? '₪' + fmt(a) + ' מול ₪' + fmt(b) : '—', cls: cls,
-        _note: 'מחשבון חילוץ הון: נכס ' + fmt(v.value) + ' ₪, יתרת משכנתא ' + fmt(v.balance) + ' ₪, תרחיש מימון ' + v.ltv + '%. הון ב-50% = ' + fmt(base) + ' ₪, בתרחיש = ' + fmt(max) + ' ₪. על ההון הנוסף: בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש, ל-' + v.years + ' שנים' };
+        _note: 'מחשבון חילוץ הון: נכס ' + fmt(v.value) + ' ₪, יתרת משכנתא ' + fmt(v.balance) + ' ₪, תרחיש מימון ' + v.ltv + '%' + (capped ? ' (הוגבל ל-200,000 ₪ מעל 50%)' : '') + '. הון ב-50% = ' + fmt(base) + ' ₪, בתרחיש = ' + fmt(max) + ' ₪. על ההון הנוסף: בנק ' + v.bank + '% = ' + fmt(a) + ' ₪/חודש, חוץ־בנקאי ' + v.nonbank + '% = ' + fmt(b) + ' ₪/חודש, ל-' + v.years + ' שנים' };
     },
     gishur: function (v) {
       var net = Math.max(0, v.oldvalue - v.oldbal), gap = Math.max(0, v.newprice - v.cash);
