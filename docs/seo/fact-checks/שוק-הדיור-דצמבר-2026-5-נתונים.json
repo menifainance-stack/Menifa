@@ -1,0 +1,32 @@
+{
+ "article": "blog/שוק-הדיור-דצמבר-2026-5-נתונים.html",
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "text": "ריבית בנק ישראל היא 3.25%, והריבית הממוצעת המשוקללת על משכנתאות חדשות הייתה 4.42% בנובמבר 2026.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    },
+    {
+     "name": "כל רגע",
+     "url": "https://www.kore.co.il/viewArticle/227600",
+     "published": "2026-12-13",
+     "quote": "הריבית הנומינלית המשוקללת נותרה יציבה ברמה של 4.42%"
+    },
+    {
+     "name": "ynet",
+     "url": "https://www.ynet.co.il/economy/article/s1ruz1hgme",
+     "published": "2026-12-13",
+     "quote": "הריבית הנומינלית המשוקללת על המשכנתאות נותרה ללא שינוי ברמה של 4.42%."
+    }
+   ]
+  }
+ ],
+ "removed": []
+}
