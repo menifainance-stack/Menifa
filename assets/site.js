@@ -437,6 +437,30 @@
     return zone.tagName.toLowerCase();
   }
   function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  /* Readable origin of a lead, shown to Tamir in the existing `referrer` field.
+     Order: Google ad click, referring site, the app whose built-in browser opened the page, fbclid, unnamed in-app browser.
+     fbclid is also added to organic links, so on its own it never means "ad". */
+  function leadOrigin(att) {
+    var host = att.referrer && att.referrer !== 'direct' ? String(att.referrer).toLowerCase() : '';
+    var ua = navigator.userAgent || '';
+    if (att.gclid || att.gbraid || att.wbraid) return 'גוגל, מודעה';
+    var known = [
+      [/(^|\.)instagram\.com$/, 'אינסטגרם'], [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, 'פייסבוק'], [/(^|\.)tiktok\.com$/, 'טיקטוק'],
+      [/(^|\.)(youtube\.com|youtu\.be)$/, 'יוטיוב'], [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'לינקדאין'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'וואטסאפ'],
+      [/^mail\.google\.com$/, 'מייל'], [/^gemini\.google\.com$/, 'Gemini'],
+      [/^((www|m)\.)?google(\.[a-z]{2,3}){1,2}$|^com\.google\.android\.googlequicksearchbox$/, 'גוגל, חיפוש'],
+      [/(^|\.)bing\.com$/, 'בינג, חיפוש'], [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, 'ChatGPT'], [/(^|\.)perplexity\.ai$/, 'Perplexity'], [/(^|\.)claude\.ai$/, 'Claude']
+    ];
+    for (var i = 0; host && i < known.length; i++) if (known[i][0].test(host)) return known[i][1];
+    if (host && !/(^|\.)menifa\.org$/.test(host)) return 'אתר אחר: ' + host;
+    var apps = [[/Instagram/i, 'אינסטגרם'], [/FBAN|FBAV|FB_IAB/, 'פייסבוק'], [/musical_ly|BytedanceWebview|TikTok/i, 'טיקטוק'], [/LinkedInApp/i, 'לינקדאין'], [/WhatsApp/i, 'וואטסאפ'], [/Telegram/i, 'טלגרם']];
+    for (var j = 0; j < apps.length; j++) if (apps[j][0].test(ua)) return apps[j][1] + ' (מתוך האפליקציה)';
+    if (att.fbclid) return 'פייסבוק או אינסטגרם';
+    // Some apps fake the user agent, but the browser brand list still says WebView.
+    var brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    if (/; wv\)/.test(ua) || brands.some(function (b) { return /WebView/i.test(b.brand); }) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua))) return 'אפליקציה לא מזוהה';
+    return 'לא ידוע (כניסה ישירה)';
+  }
   // remember campaign attribution for the whole visit (first landing page)
   try { var qp = new URLSearchParams(location.search), att0 = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'), got = false;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (k) { if (qp.get(k)) { att0[k] = qp.get(k); got = true; } });
@@ -801,6 +825,7 @@
       data.event_id = ids.event_id || '';
       var att = {}; try { att = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'); } catch (er) {}
       Object.keys(att).forEach(function (k) { data[k] = att[k]; });
+      data.referrer = leadOrigin(att);
       data.fbp = ids.fbp || '';
       data.fbc = ids.fbc || '';
       data.ua = navigator.userAgent;
