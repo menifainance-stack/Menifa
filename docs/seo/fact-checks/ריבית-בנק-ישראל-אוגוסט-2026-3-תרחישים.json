@@ -1,0 +1,241 @@
+{
+ "article": "blog/ריבית-בנק-ישראל-אוגוסט-2026-3-תרחישים.html",
+ "checked": "2026-12-24",
+ "claims": [
+  {
+   "text": "ריבית בנק ישראל אוגוסט 2026: מה הוחלט ומה קרה מאז",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "ההחלטה שחיכו לה באוגוסט 2026 פורסמה ב-1 בספטמבר: הריבית ירדה ל-3.25% והפריים ל-4.75%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "ההחלטה שחיכו לה בסוף אוגוסט 2026 פורסמה ב-1 בספטמבר: ריבית בנק ישראל ירדה מ-3.5% ל-3.25%, והפריים ירד ל-4.75%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "בהחלטה מ-23.11.2026 הריבית נותרה ללא שינוי, וההחלטה הבאה תפורסם ב-4.1.2027.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "החלטת המדיניות המוניטרית הבאה תתפרסם ביום שני, ה-04.01.2027."
+    }
+   ]
+  },
+  {
+   "text": "להמחשה, על כל מיליון ₪ בפריים ל-25 שנה ההורדה הקטינה את ההחזר בכ-145 ₪ בחודש.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "שפיצר, הורץ ב-Python ב-24.12.2026. פריים 5.0% ל-4.75%."
+  },
+  {
+   "text": "3.5%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "3.25%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "5.0%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ],
+   "note": "3.5% ועוד 1.5%"
+  },
+  {
+   "text": "4.75%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ],
+   "note": "3.25% ועוד 1.5%"
+  },
+  {
+   "text": "אוגוסט 2026",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://www.boi.org.il/publications/pressreleases/01-09-26/",
+     "published": "2026-09-01",
+     "quote": "הוועדה המוניטרית החליטה ב-01/09/2026 להוריד את הריבית ב-0.25% לרמה של 3.25%"
+    },
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "דצמבר 2026",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "הפריים הוא 4.75%: ריבית בנק ישראל, 3.25%, ועוד 1.5%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "איך להיערך להחלטת הריבית של 4.1.2027",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "החלטת המדיניות המוניטרית הבאה תתפרסם ביום שני, ה-04.01.2027."
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "הפרשי ריבית של 0.3%–0.6% בין בנקים, ומבצע שקט של בנק עם ריבית נמוכה ב-0.4%",
+   "verdict": "unsupported",
+   "why": "אין מקור."
+  },
+  {
+   "text": "הורדה של 0.25% שווה 83 ₪ למיליון בפריים",
+   "verdict": "contradicted",
+   "why": "החישוב הנכון ל-25 שנה הוא כ-145 ₪."
+  },
+  {
+   "text": "הסתברות נמוכה מ-5% להעלאה, ומחיר הדירה תמיד עלה יותר מהחיסכון",
+   "verdict": "unsupported",
+   "why": "אין מקור."
+  }
+ ]
+}
