@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<script>if(!/vercel\.app$/.test(location.hostname)&&location.hostname!=="localhost")location.replace("https://menifa.vercel.app/studio/leads"+location.hash)</script>
+<meta name="theme-color" content="#f3f8f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="לידים">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<title>לידים · מניפה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f5;--card:#fff;--ink:#12312a;--soft:#5a6f68;--line:#d9e5df;--main:#0a7a5a;--deep:#0f3a2d;--tint:#e2f2ea;--gold:#fbeccb;--goldink:#6a4a0c;--bad:#b3263e;--badbg:#fce8eb}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.in{max-width:560px;margin:auto;padding-inline:20px}
+header{padding-block:calc(env(safe-area-inset-top,0px) + 18px) 8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar b{font-weight:600;color:var(--main)}
+h1{font-size:30px;line-height:1.2;font-weight:700;margin:18px 0 4px}
+h2{font-size:19px;font-weight:600;margin:30px 0 12px}
+p{margin:4px 0}.soft{color:var(--soft);font-size:15px}.err{color:var(--bad)}
+button,.btn{font:600 17px Rubik,Arial,sans-serif;min-height:54px;padding:10px 20px;border-radius:18px;border:0;background:var(--tint);color:var(--deep);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #e0b655;outline-offset:2px}
+.go{background:var(--main);color:#fff}
+.small{min-height:44px;padding:6px 16px;font-size:15px;font-weight:500;border-radius:14px}
+.plain{background:none;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.two>*{flex:1}
+article{background:var(--card);border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 6px 24px rgb(15 58 45/.07);scroll-margin-top:12px}
+article.hit{outline:3px solid #e0b655}
+.name{font-size:23px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.time{font-weight:500;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.tags b{font-weight:500;font-size:14px;padding:3px 12px;border-radius:99px;background:var(--tint)}
+.tags .new,.tags .quote{background:var(--gold);color:var(--goldink)}
+.tags .miss,.tags .docs{background:var(--badbg);color:var(--bad)}
+.tags .signed{background:var(--deep);color:#fff}
+.fact{overflow-wrap:anywhere}.fact b{font-weight:500;color:var(--soft)}
+#filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px}
+#filters::-webkit-scrollbar{display:none}
+#filters button{flex:none;background:var(--card)}
+#filters button[aria-pressed=true]{background:var(--deep);color:#fff}
+input,textarea,select{display:block;width:100%;font:18px Rubik,Arial,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);min-height:56px;margin-top:8px;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--main);outline:0}
+label,.lab{display:block;font-weight:500;margin-top:20px}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--soft);font-size:15px}
+pre{white-space:pre-wrap;font:15px/1.6 Rubik,Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{padding-bottom:130px}
+/* One question on a screen, big answers, the button at the thumb. */
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.sheet .in{min-height:100%;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 0}
+.track{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 0}
+.track i{display:block;height:100%;background:var(--main);border-radius:9px;transition:width .25s}
+.picks{display:grid;gap:10px;margin-top:20px}
+.picks button{justify-content:space-between;background:#fff;border:2px solid var(--line);min-height:62px;text-align:right;font-weight:500}
+.picks.half{grid-template-columns:1fr 1fr}
+.picks button[aria-pressed=true]{border-color:var(--main);background:var(--tint);font-weight:600}
+.foot{position:sticky;bottom:0;margin-top:auto;padding:18px 0 max(18px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 22%)}
+.foot button{width:100%}
+#msg{position:fixed;z-index:20;inset-inline:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));max-width:530px;margin:auto;background:var(--deep);color:#fff;border-radius:20px;padding:12px 18px;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="in"><div class="bar"><b>מניפה פיננסית</b><span class="row" style="margin:0"><button id="reload" class="small" type="button">רענון</button><button id="add" class="small go" type="button">ליד חדש</button></span></div>
+<h1 id="hello">לידים</h1><p id="state" class="soft" role="status">טוען את הלידים מהיומן…</p></header>
+<main class="in">
+<input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש ליד">
+<div id="filters" class="row"></div>
+<div id="list"></div>
+</main>
+<div id="sheet" class="sheet" hidden></div>
+<div id="msg" role="status" hidden><span id="msgt"></span><button id="undo" class="small" type="button">ביטול</button></div>
+<script>
+{
+const PRE='📞 לחזור לליד',PAGE='https://menifa.vercel.app/studio/leads';
+const $=i=>document.getElementById(i);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const btn=(t,f,p={})=>el('button',{type:'button',textContent:t,onclick:f,...p});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// One line, and never a character that separates entries in the calendar text.
+const line=s=>(s||'').trim().replace(/\s*\n\s*/g,' / ').replace(/\|/g,'/');
+const STAGES={new:'חדש',call:'התקיימה שיחה',quote:'הצעת מחיר נשלחה',docs:'ממתין למסמכים',file:'נפתח תיק',signed:'חתם',lost:'לא מתאים'};
+const DOCS=['צילומי ת״ז וספח','תלושי שכר','תדפיס עו״ש','דוח נתוני אשראי','יתרות לסילוק','נסח טאבו'];
+const SOURCES=['המלצה','האתר','פייסבוק','אינסטגרם','טיקטוק','גוגל','אחר'];
+let ready=false,evs=[],cal=[],busy=false,undo=null,bar=0,filter='all',form=null,fresh=null,gate=false;
+
+// All times are Israel wall-clock time, held as a Date read through UTC getters.
+const p2=n=>String(n).padStart(2,'0');
+const wall=s=>new Date(s.slice(0,19)+'Z');
+const iso=d=>d.toISOString().slice(0,19);
+const hm=d=>p2(d.getUTCHours())+':'+p2(d.getUTCMinutes());
+const dm=d=>d.getUTCDate()+'.'+(d.getUTCMonth()+1);
+const il=s=>{const o={};for(const y of new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(s)))o[y.type]=y.value;return new Date(`${o.year}-${o.month}-${o.day}T${o.hour}:${o.minute}:00Z`)};
+const now=()=>il(Date.now());
+const addD=(d,n)=>new Date(+d+n*864e5);
+const at=(d,h,m=0)=>{const x=new Date(d);x.setUTCHours(h,m,0,0);return x};
+const heb=new Intl.DateTimeFormat('en-u-ca-hebrew',{timeZone:'UTC',month:'long',day:'numeric'});
+const YOM=['Tishri 1','Tishri 2','Tishri 10','Tishri 15','Tishri 22','Nisan 15','Nisan 21','Sivan 6'];
+const rest=d=>{if(d.getUTCDay()===6)return true;const o={};for(const x of heb.formatToParts(d))o[x.type]=x.value;return YOM.includes(o.month+' '+o.day)};
+// Call hours 11:00-21:00, until 13:00 on the eve of Shabbat or a holiday, never on the day itself. A call takes half an hour.
+function fit(d){
+  const m=()=>d.getUTCHours()*60+d.getUTCMinutes();
+  if(m()<660)d=at(d,11);
+  else if(m()>1230)d=at(addD(d,1),11);
+  while(rest(d)||(rest(addD(d,1))&&m()>750))d=at(addD(d,1),11);
+  return d;
+}
+const clash=(d,id)=>cal.find(e=>e.id!==id&&+e.start<+d+18e5&&+e.end>+d);
+function free(d,id){d=fit(new Date(Math.ceil(+d/9e5)*9e5));let g=0;while(g++<200&&clash(d,id))d=fit(new Date(+d+9e5));return d}
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const dated=d=>`ביום ${DAYS[d.getUTCDay()]}, ${dm(d)}`;
+function day(d){const n=Math.round((+at(d,0)-+at(now(),0))/864e5);return n===0?'היום':n===1?'מחר':dated(d)}
+
+const plain=h=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li)>/gi,'\n'),'text/html').body.textContent;
+function split(desc){
+  const m=desc.match(/<b>\s*טלפון:|(?:^|\n|<br\s*\/?>)\s*טלפון:/);
+  const i=m?m.index:-1,head=i>0?desc.slice(0,i):'',body=i>=0?desc.slice(i).replace(/^(\s|<br\s*\/?>)+/,''):desc;
+  const f={};for(const l of plain(head).split('\n')){const k=l.match(/^\s*(סטטוס|שלב|הצעת מחיר|סכום שנחתם|מסמכים חסרים|פולואפ|היסטוריה):\s*(.*)$/);if(k)f[k[1]]=k[2].trim()}
+  return{body,f};
+}
+function read(e){
+  const t=e.summary||'',m=t.match(/ · (לא ענה ×(\d+)|ענה ✅|ענה, פולואפ|חתם ✅|לא מתאים)$/);
+  const tag=m?m[1]:'',kind=!m?'new':m[2]?'miss':{'ענה ✅':'done','ענה, פולואפ':'follow','חתם ✅':'signed','לא מתאים':'lost'}[tag];
+  const desc=e.description||'',{body,f}=split(desc),log=f['היסטוריה']||'';
+  let stage=Object.keys(STAGES).find(k=>STAGES[k]===f['שלב']);
+  if(!stage)stage=kind==='signed'||kind==='lost'?kind:kind==='done'||kind==='follow'||/(^|\| )[\d.: ]*ענה/.test(log)?'call':'new';
+  return{id:e.id,start:il(e.start),end:il(e.end),summary:t,desc,body,kind,n:m&&m[2]?+m[2]:0,stage,log,
+    name:(m?t.slice(0,m.index):t).slice(PRE.length).replace(/^[:\s]+/,''),
+    quote:f['הצעת מחיר']||'',sum:f['סכום שנחתם']||'',docs:(f['מסמכים חסרים']||'').split(',').map(s=>s.trim()).filter(Boolean),
+    note:(f['פולואפ']||'').replace(/(^| · )מועד: .*$/,'')};
+}
+const nis=n=>Number(n).toLocaleString('en-US')+' ש״ח';
+const amount=s=>(s.match(/\d[\d,]*/)||[''])[0].replace(/,/g,'');
+// The part of the event above the phone line. Everything from the phone line down stays as it was.
+function build(ev,s,entry,text){
+  let log=[ev.log,entry].filter(Boolean).join(' | ');
+  while(log.length>1800&&log.includes(' | '))log=log.slice(log.indexOf(' | ')+3);
+  let body=ev.body;
+  if(text)body=body.replace(/href="(https:\/\/wa\.me\/\d+)\?text=([^"]*)"/,(a,u,q)=>{
+    let hi='היי, כאן תמיר גרמה ממניפה פיננסית';
+    try{const g=decodeURIComponent(q.replace(/&amp;/g,'&')).match(/^היי[^.]*/);if(g)hi=g[0]}catch{}
+    return`href="${u}?text=${encodeURIComponent(hi+'. '+text).replace(/'/g,'%27')}"`});
+  const L=(k,v)=>`<b>${k}:</b> ${esc(v)}<br>`,O=(k,v)=>v?L(k,v):'';
+  return L('סטטוס',s.status)+L('שלב',STAGES[s.stage])+O('הצעת מחיר',s.quote)+O('סכום שנחתם',s.sum)+O('מסמכים חסרים',s.docs.join(', '))+
+    L('פולואפ',[s.note,s.when?`מועד: ${s.when}`:''].filter(Boolean).join(' · '))+L('היסטוריה',log)+
+    `<b>לסימון:</b> <a href="${PAGE}${ev.id?'#lead-'+ev.id:''}">עדכון הליד</a><br><br>`+body;
+}
+const errText=e=>({key:'המפתח בסקריפט של Google לא תואם. צריך להדביק אותו מחדש.',missing:'הליד כבר לא נמצא ביומן.',setup:'חסרה הגדרה ב־Vercel.'}[e&&e.error]||'היומן לא ענה, והשינוי לא נשמר. אפשר לנסות שוב.');
+async function post(path,data){
+  const r=await fetch('/api/studio/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok)return j;
+  if(r.status===401)login();else if(j.error==='connect')connect();
+  throw{status:r.status,error:j.error};
+}
+const call=(op,input)=>post('leads',{op,input});
+async function load(quiet){
+  if(!quiet)$('state').textContent='טוען את הלידים מהיומן…';
+  try{
+    const n=now();
+    const[a,b]=await Promise.all([call('list',{start:iso(addD(n,-90)),end:iso(addD(n,90)),leads:true}),call('list',{start:iso(at(n,0)),end:iso(addD(n,21))})]);
+    evs=a.events.map(read).sort((x,y)=>x.start-y.start);
+    cal=b.events.filter(e=>!e.free&&!e.summary.startsWith('📞 פולואפ ·')).map(e=>({id:e.id,name:e.summary||'אירוע',start:il(e.start),end:il(e.end)}));
+    $('state').className='soft';ready=true;draw();
+  }catch(e){if(e.status!==401&&e.error!=='connect'){$('state').className='err';$('state').textContent=errText(e)}}
+}
+function say(t,u){undo=u||null;$('msgt').textContent=t;$('undo').hidden=!u;$('msg').hidden=false;clearTimeout(bar);bar=setTimeout(()=>$('msg').hidden=true,15000)}
+const put=(id,summary,description,start,end)=>call('update',{id,summary,description,start:iso(start),end:iso(end)});
+async function save(ev,make){
+  if(busy)return;busy=true;draw();
+  try{
+    const f=read((await call('get',{id:ev.id})).event),c=make(f);
+    await put(ev.id,c.summary,c.description,c.start,new Date(+c.start+(+f.end-+f.start)));
+    shut();say(c.say,f);await load(true);
+  }catch(e){say(errText(e))}
+  busy=false;draw();
+}
+const miss=ev=>save(ev,f=>{
+  const n=now(),s=free(new Date(+n+72e5),f.id),k=f.n+1;
+  return{start:s,summary:`${PRE}: ${f.name} · לא ענה ×${k}`,
+    description:build(f,{...f,status:`לא ענה ×${k}`,when:`${dm(s)} ${hm(s)}`},`${dm(n)} ${hm(n)} לא ענה`,`ניסיתי להתקשר ולא הצלחתי להשיג אותך. אנסה שוב ${dated(s)} ב-${hm(s)}. אפשר גם לכתוב לי כאן מתי נוח לך לדבר.`),
+    say:`${f.name}: יקפוץ שוב ${day(s)} ב־${hm(s)}`};
+});
+const quoteText=v=>+v.price>0?`${nis(v.price)} ${v.vat==='in'?'כולל מע״מ':'+ מע״מ'}`:'';
+function submit(ev){
+  const v=form,name=line(v.name)||ev.name,closed=v.stage==='signed'||v.stage==='lost';
+  save(ev,f=>{
+    const n=now(),s=!closed&&v.when?wall(v.when+':00'):null;
+    const quote=quoteText(v),sum=v.stage==='signed'?nis(v.sum):'',note=line(v.note);
+    const docs=[...new Set([...v.docs,...line(v.other).split(',')].map(x=>x.trim()).filter(Boolean))];
+    const ch=[];
+    if(v.stage!==f.stage)ch.push(STAGES[v.stage]);
+    if(quote!==f.quote)ch.push(quote?'הצעת מחיר '+quote:'הצעת המחיר הוסרה');
+    if(sum&&sum!==f.sum)ch.push('נחתם '+sum);
+    if(docs.join()!==f.docs.join())ch.push(docs.length?'חסר: '+docs.join(', '):'כל המסמכים התקבלו');
+    if(note!==f.note&&note)ch.push(note);
+    const tag=v.stage==='signed'?'חתם ✅':v.stage==='lost'?'לא מתאים':s?'ענה, פולואפ':'ענה ✅';
+    const when=s?`${dm(s)} ${hm(s)}`:'',meet=s?` אתקשר אליך ${dated(s)} ב-${hm(s)}.`:'';
+    const text=closed?'':docs.length?`כדי שנוכל להתקדם, אשמח לקבל: ${docs.join(', ')}.${meet} תודה!`:v.stage==='quote'?`רציתי לשמוע אם עברת על הצעת המחיר ואם יש שאלות.${meet}`:s?`תודה על השיחה. נדבר שוב ${dated(s)} ב-${hm(s)}. לשינוי השעה: 052-4502821`:'';
+    return{start:s||f.start,summary:`${PRE}: ${name} · ${tag}`,
+      description:build(f,{status:tag.replace(' ✅',''),stage:v.stage,quote,sum,docs,note,when},`${dm(n)} ${hm(n)} ענה${ch.length?': '+ch.join(', '):''}`,text),
+      say:s?`${name}: נשמר. חזרה ${day(s)} ב־${hm(s)}`:`${name}: נשמר ביומן`};
+  });
+}
+$('undo').onclick=async()=>{
+  const u=undo;if(!u||busy)return;busy=true;draw();
+  try{await put(u.id,u.summary,u.desc,u.start,u.end);say('השינוי בוטל');await load(true)}
+  catch(e){say(errText(e),u)}
+  busy=false;draw();
+};
+
+/* ---------- one question on a screen ---------- */
+function sheet(...k){const S=$('sheet');S.replaceChildren(el('div',{className:'in'},...k));S.hidden=false;S.scrollTop=0;document.body.classList.add('lock')}
+function shut(){form=fresh=null;$('sheet').hidden=true;document.body.classList.remove('lock')}
+// Back from the login screen: an answer that was being filled in is still there.
+async function back(){gate=false;if(form)drawForm();else if(fresh)drawNew();else shut();await load(true);jump()}
+const foot=(...k)=>el('div',{className:'foot'},...k);
+function whenField(v,none){
+  const n=now(),row=el('div',{className:'picks'}),warn=el('p',{className:'soft',role:'status'});
+  const inp=el('input',{id:'when',type:'datetime-local',value:v.when});
+  const slot=d=>iso(free(d,v.id)).slice(0,16);
+  const opts=[['השעה הפנויה הקרובה',slot(new Date(+n+18e5))],['מחר',slot(at(addD(n,1),11))],['בעוד יומיים',slot(at(addD(n,2),11))],['בעוד שבוע',slot(at(addD(n,7),11))],...(none?[['בלי מועד','']]:[])];
+  const mark=()=>{
+    [...row.children].forEach((b,i)=>b.setAttribute('aria-pressed',opts[i][1]===v.when));
+    const d=v.when&&wall(v.when+':00'),c=d&&clash(d,v.id);
+    warn.textContent=!d?'':(day(d)+' ב־'+hm(d))+(d<n?'. השעה כבר עברה':c?`. באותה שעה ביומן: ${c.name}`:rest(d)?'. זה יום שבת או חג':'. פנוי ביומן');
+    warn.className=d&&(d<n||c||rest(d))?'err':'soft';
+  };
+  opts.forEach(([t,x])=>{const b=btn(t,()=>{v.when=x;inp.value=x;mark()});if(x){const d=wall(x+':00');b.append(el('span',{className:'time soft',textContent:(/היום|מחר/.test(day(d))?day(d):dm(d))+' '+hm(d)}))}row.append(b)});
+  inp.oninput=()=>{v.when=inp.value;mark()};mark();
+  return[row,el('label',{},'או מועד אחר',inp),warn];
+}
+const field=(t,v,k,p={})=>el('label',{},t,el(p.rows?'textarea':'input',{id:k,value:v[k],...p,oninput:e=>v[k]=e.target.value}));
+function priceField(v){
+  const vat=el('select',{id:'vat',onchange:e=>v.vat=e.target.value},el('option',{value:'ex',textContent:'+ מע״מ'}),el('option',{value:'in',textContent:'כולל מע״מ'}));vat.value=v.vat;
+  return[field('סכום בשקלים',v,'price',{type:'number',inputMode:'numeric',min:0}),el('label',{},'מע״מ',vat)];
+}
+function docsField(v){
+  const box=el('div',{className:'picks half'});
+  for(const d of DOCS){const b=btn(d,()=>{v.docs=v.docs.includes(d)?v.docs.filter(x=>x!==d):[...v.docs,d];b.setAttribute('aria-pressed',v.docs.includes(d))});b.setAttribute('aria-pressed',v.docs.includes(d));box.append(b)}
+  return[box,field('מסמך אחר (פסיק בין מסמכים)',v,'other')];
+}
+const stepsOf=v=>['stage',...(v.stage==='quote'?['price']:v.stage==='docs'?['docs']:v.stage==='signed'?['sum']:[]),...(v.stage==='signed'||v.stage==='lost'?[]:['when']),'note'];
+function openForm(ev){
+  const n=now();
+  form={id:ev.id,step:0,name:ev.name,stage:ev.stage==='new'?'':ev.stage,price:amount(ev.quote),vat:ev.quote.includes('כולל')?'in':'ex',sum:amount(ev.sum),docs:ev.docs.filter(d=>DOCS.includes(d)),other:ev.docs.filter(d=>!DOCS.includes(d)).join(', '),note:ev.note,when:ev.start>n?iso(ev.start).slice(0,16):''};
+  $('msg').hidden=true;drawForm();
+}
+function drawForm(){
+  const v=form,ev=evs.find(e=>e.id===v.id),steps=stepsOf(v),k=steps[v.step],last=v.step===steps.length-1;
+  const go=d=>{v.step+=d;if(v.step<0)shut();else drawForm()};
+  const next=()=>{
+    if(k==='sum'&&!(+v.sum>0)){say('חסר הסכום שנחתם');$('sum').focus();return}
+    if(last)submit(ev);else go(1);
+  };
+  const T={stage:`איך הלך עם ${ev.name}?`,price:'מה הצעת המחיר?',docs:'אילו מסמכים חסרים?',sum:'על איזה סכום חתמתם?',when:'מתי לחזור?',note:'מה סוכם?'};
+  let body;
+  if(k==='stage'){
+    body=[el('div',{className:'picks'},...Object.keys(STAGES).filter(s=>s!=='new').map(s=>{const b=btn(STAGES[s],()=>{v.stage=s;if(s==='signed'&&!v.sum)v.sum=v.price;go(1)});b.setAttribute('aria-pressed',v.stage===s);return b}))];
+  }else if(k==='price')body=priceField(v);
+  else if(k==='docs')body=docsField(v);
+  else if(k==='sum')body=[field('סכום בשקלים',v,'sum',{type:'number',inputMode:'numeric',min:1})];
+  else if(k==='when')body=whenField(v,true);
+  else body=[field('הערות והצעד הבא',v,'note',{rows:4}),el('details',{},el('summary',{textContent:'עוד פרטים'}),field('שם הליד',v,'name'),
+    ...(steps.includes('price')?[]:[el('div',{className:'lab',textContent:'הצעת מחיר'}),...priceField(v)]),...(steps.includes('docs')?[]:[el('div',{className:'lab',textContent:'מסמכים שחסרים'}),...docsField(v)]))];
+  sheet(el('div',{className:'bar'},btn(v.step?'חזרה':'סגירה',()=>go(-1),{className:'small',disabled:busy}),el('span',{className:'soft',textContent:`${v.step+1} מתוך ${steps.length}`})),
+    el('div',{className:'track'},el('i',{style:`width:${(v.step+1)/steps.length*100}%`})),el('h1',{textContent:T[k]}),...body,
+    ...(k==='stage'&&!v.stage?[]:[foot(btn(last?busy?'שומר…':'שמירה ביומן':'המשך',next,{className:'go',disabled:busy}))]));
+}
+function drawNew(){
+  const v=fresh,src=el('select',{onchange:e=>v.src=e.target.value},...SOURCES.map(s=>el('option',{value:s,textContent:s})));src.value=v.src;
+  sheet(el('div',{className:'bar'},btn('סגירה',shut,{className:'small',disabled:busy})),el('h1',{textContent:'ליד חדש'}),
+    field('שם',v,'name'),field('טלפון',v,'phone',{type:'tel',dir:'ltr'}),el('label',{},'מאיפה הגיע',src),field('הערות',v,'note',{rows:2}),
+    el('div',{className:'lab',textContent:'מתי לחזור'}),...whenField(v,false),foot(btn(busy?'שומר…':'הוספה ליומן',create,{className:'go',disabled:busy})));
+}
+async function create(){
+  if(busy)return;
+  const v=fresh,name=line(v.name).replace(/ · /g,' '),ph=v.phone.replace(/\D/g,'').replace(/^972/,'0');
+  if(!name){say('חסר שם');$('name').focus();return}
+  if(!/^0\d{8,9}$/.test(ph)){say('מספר הטלפון לא תקין');$('phone').focus();return}
+  if(!v.when){say('צריך לבחור מתי לחזור');return}
+  const same=evs.find(e=>plain(e.body).replace(/\D/g,'').includes(ph));
+  if(same){say(`המספר כבר קיים אצל ${same.name}`);return}
+  busy=true;drawNew();
+  try{
+    const n=now(),s=wall(v.when+':00'),intl='972'+ph.slice(1),show=ph.length===10?ph.slice(0,3)+'-'+ph.slice(3):ph.slice(0,2)+'-'+ph.slice(2);
+    const text=`היי ${name.split(' ')[0]}, כאן תמיר גרמה ממניפה פיננסית. אתקשר אליך ${dated(s)} ב-${hm(s)}. לשינוי השעה: 052-4502821`;
+    const body=`<b>טלפון:</b> <a href="tel:+${intl}">${show}</a><br><b>מקור:</b> ${esc(v.src)}<br><b>נכנס:</b> ${dm(n)}.${n.getUTCFullYear()} בשעה ${hm(n)}, נוסף ידנית<br><br><a href="https://wa.me/${intl}?text=${encodeURIComponent(text).replace(/'/g,'%27')}">שליחת הודעת וואטסאפ מוכנה</a><br><br>מזהה ליד: manual-${Date.now()}`;
+    await call('create',{summary:`${PRE}: ${name}`,start:iso(s),end:iso(new Date(+s+18e5)),
+      description:build({log:'',body},{status:'טרם סומן',stage:'new',quote:'',sum:'',docs:[],note:line(v.note),when:`${dm(s)} ${hm(s)}`},`${dm(n)} ${hm(n)} נוסף ידנית`)});
+    busy=false;shut();say(`${name}: נוסף ליומן, ${day(s)} ב־${hm(s)}`);await load(true);
+  }catch(e){say(errText(e));busy=false;if(fresh&&!gate)drawNew()}
+}
+function login(){
+  if(gate)return;gate=true;
+  const pw=el('input',{id:'pw',type:'password',autocomplete:'current-password'}),er=el('p',{className:'err',role:'alert'});
+  const f=el('form',{onsubmit:async e=>{e.preventDefault();er.textContent='';try{await post('login',{password:pw.value});await back()}catch(x){er.textContent=x.status===403?'סיסמה שגויה':'לא ניתן להתחבר כרגע'}}},
+    el('label',{},'סיסמה',pw),er,el('div',{className:'row two'},el('button',{type:'submit',className:'go',textContent:'כניסה'})));
+  sheet(el('h1',{textContent:'הלידים שלך'}),el('p',{className:'soft',textContent:'אותה סיסמה של הסטודיו.'}),f);
+}
+function connect(){
+  if(gate)return;gate=true;
+  const u=el('input',{id:'gurl',type:'url',dir:'ltr',placeholder:'https://script.google.com/macros/s/…/exec'}),er=el('p',{className:'err',role:'alert'});
+  const f=el('form',{onsubmit:async e=>{e.preventDefault();er.textContent='בודק את החיבור…';try{await post('leads',{op:'connect',url:u.value});await back()}catch(x){er.textContent=x.error==='url'?'הקישור צריך להתחיל ב־script.google.com ולהסתיים ב־exec':x.error==='key'?'המפתח בסקריפט לא תואם. צריך להדביק את הסקריפט שוב, במלואו.':'Google לא ענתה. לבדוק שבפריסה נבחר "כל אחד" ושהגישה ליומן אושרה.'}}},
+    el('label',{},'הקישור מ־Google',u),er,el('div',{className:'row two'},el('button',{type:'submit',className:'go',textContent:'חיבור היומן'})));
+  sheet(el('h1',{textContent:'נשאר לחבר את היומן'}),el('p',{className:'soft',textContent:'פעם אחת בלבד. מדביקים כאן את הקישור שקיבלת אחרי הפריסה ב־Google.'}),f);
+}
+
+/* ---------- list ---------- */
+const openLead=e=>e.kind!=='signed'&&e.kind!=='lost';
+const isToday=e=>openLead(e)&&e.kind!=='done'&&+e.start<+at(addD(now(),1),0);
+const FILTERS=[['all','כל הפתוחים',openLead],['today','לחזור היום',isToday],['miss','לא ענו',e=>e.kind==='miss'],['quote','הצעת מחיר',e=>openLead(e)&&!!e.quote&&e.stage!=='file'],['docs','חסרים מסמכים',e=>openLead(e)&&e.docs.length>0]];
+function card(ev){
+  const txt=plain(ev.body),wa=(ev.desc.match(/href="(https:\/\/wa\.me\/[^"]+)"/)||[])[1],tel=(txt.match(/טלפון:\s*([\d+-]{9,})/)||[])[1];
+  const a=el('article',{id:'lead-'+ev.id}),closed=!openLead(ev),over=!closed&&ev.kind!=='done'&&ev.start<now();
+  if(location.hash==='#lead-'+ev.id)a.className='hit';
+  a.append(el('div',{className:'name',textContent:ev.name}));
+  if(!closed)a.append(el('div',{className:'time '+(over?'err':'soft'),textContent:ev.kind==='done'?'בלי מועד חזרה':day(ev.start)+' ב־'+hm(ev.start)}));
+  a.append(el('div',{className:'tags'},el('b',{className:ev.stage,textContent:STAGES[ev.stage]}),...(ev.kind==='miss'?[el('b',{className:'miss',textContent:ev.n===1?'לא ענה פעם אחת':`לא ענה ${ev.n} פעמים`})]:[])));
+  const fact=(k,t)=>t&&a.append(el('p',{className:'fact'},el('b',{textContent:k+': '}),t));
+  fact('סרטון',(txt.match(/סרטון:\s*(.+)/)||[])[1]);fact('הצעת מחיר',ev.quote);fact('נחתם',ev.sum);fact('חסר',ev.docs.join(', '));fact('הצעד הבא',ev.note);
+  const r=el('div',{className:'row two'});
+  if(tel)r.append(el('a',{className:'btn',href:'tel:'+tel.replace(/-/g,''),ariaLabel:'חיוג '+tel,textContent:'חיוג'}));
+  if(wa)r.append(el('a',{className:'btn',href:wa.replace(/&amp;/g,'&'),target:'_blank',rel:'noopener',textContent:'וואטסאפ'}));
+  if(r.children.length)a.append(r);
+  a.append(el('div',{className:'row two'},btn(ev.kind==='new'?'ענה':'עדכון',()=>openForm(ev),{className:'go',disabled:busy}),...(closed?[]:[btn('לא ענה',()=>miss(ev),{disabled:busy})])));
+  const info=[...txt.split('\n').map(s=>s.trim()).filter(s=>/^(מקור|נכנס|סרטון|תשובות בטופס|•)/.test(s)),...(ev.log?['','היסטוריה:',...ev.log.split(' | ').reverse()]:[])].join('\n').trim();
+  if(info)a.append(el('details',{},el('summary',{textContent:'מקור, תשובות והיסטוריה'}),el('pre',{textContent:info})));
+  return a;
+}
+function draw(){
+  if(form&&!gate)drawForm();
+  if(!ready)return;
+  const F=$('filters'),n=now(),t=+at(addD(n,1),0),td=evs.filter(isToday).length;
+  $('hello').textContent=!td?'אין שיחות להיום':td===1?'שיחה אחת להיום':td+' שיחות להיום';
+  F.replaceChildren(...FILTERS.map(([k,x,f])=>{const b=btn(`${x} ${evs.filter(f).length}`,()=>{filter=k;draw()},{className:'small'});b.setAttribute('aria-pressed',filter===k);return b}));
+  const q=$('q').value.trim(),dig=q.replace(/\D/g,''),L=$('list');
+  const hit=e=>!q||(e.name+' '+plain(e.desc)).includes(q)||(dig.length>3&&plain(e.desc).replace(/-/g,'').includes(dig));
+  const keep=FILTERS.find(f=>f[0]===filter)[2],o=evs.filter(e=>hit(e)&&keep(e)),w=o.filter(e=>e.kind!=='done');
+  L.replaceChildren();
+  for(const[h,a]of[['לחזור עכשיו',w.filter(e=>+e.start<=+n)],['בהמשך היום',w.filter(e=>+e.start>+n&&+e.start<t)],['בימים הבאים',w.filter(e=>+e.start>=t)],['פתוחים בלי מועד חזרה',o.filter(e=>e.kind==='done')]])
+    if(a.length)L.append(el('section',{},el('h2',{textContent:`${h} (${a.length})`}),...a.map(card)));
+  if(!o.length&&evs.length)L.append(el('p',{className:'soft',textContent:'אין כאן לידים.',style:'margin-top:20px'}));
+  const d=evs.filter(e=>!openLead(e)&&hit(e)).reverse();
+  if(d.length)L.append(el('details',{open:!!q},el('summary',{textContent:`חתמו או לא מתאימים (${d.length})`}),...d.map(card)));
+  $('state').textContent=evs.length?'"לא ענה" מקפיץ בעוד שעתיים, לשעה פנויה ביומן.':'אין לידים ביומן.';
+}
+$('add').onclick=()=>{if(!ready)return;fresh={name:'',phone:'',src:SOURCES[0],note:'',when:''};drawNew()};
+$('q').oninput=draw;
+$('reload').onclick=()=>load();
+const jump=()=>{const h=location.hash.slice(1);if(/^lead-/.test(h)&&ready){draw();$(h)?.scrollIntoView({block:'start'})}};
+addEventListener('hashchange',jump);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&!busy&&!form&&!fresh)load(true)});
+load().then(jump);
+}
+</script>
+</body>
+</html>
