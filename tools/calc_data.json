@@ -1,0 +1,311 @@
+{
+ "_": "רישום הנתונים שבתוך המחשבונים: ערך, מקור, מתי הוא מתיישן (next) ואיפה הוא מופיע. בודקים ומעדכנים עם tools/calc_data.py. בכל place יש ביטוי רגולרי עם קבוצה אחת, והיא הערך.",
+ "values": {
+  "prime": {
+   "label": "פריים (ריבית בנק ישראל + 1.5)",
+   "value": "4.75",
+   "published": "2026-11-23",
+   "next": "2027-01-04",
+   "source": "https://www.boi.org.il/PublicApi/GetInterest",
+   "places": [
+    [
+     "ribit-prime-hayom.html",
+     "id=\"calc-mortgage-rate\"[^>]* value=\"([\\d.]+)\""
+    ]
+   ]
+  },
+  "avg_weighted": {
+   "label": "ריבית ממוצעת משוקללת, כל המשכנתאות החדשות",
+   "value": "4.42",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/information/interestrates/mortgage/",
+   "places": [
+    [
+     "index.html",
+     "id=\"hc-rate\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "calculators.html",
+     "id=\"calc-mortgage-rate\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "machshevon-kama-dira.html",
+     "id=\"calc-kamadira-rate\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "machshevon-kama-dira.html",
+     "ערך ההתחלה של הריבית: [^%<]*, ([\\d.]+)%"
+    ],
+    [
+     "mashkanta-leatzmaim.html",
+     "id=\"calc-atzmai-rate\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "mashkanta-begerushin.html",
+     "id=\"calc-gerushin-rate\"[^>]* value=\"([\\d.]+)\""
+    ]
+   ]
+  },
+  "avg_fixed": {
+   "label": "ריבית ממוצעת, קבועה לא צמודה",
+   "value": "4.78",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/boi_files/Pikuah/dy261130.xlsx",
+   "places": [
+    [
+     "machshevon-amlat-piraon-mukdam.html",
+     "id=\"calc-piraon-avg\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "machshevon-amlat-piraon-mukdam.html",
+     "הערך ההתחלתי של הריבית הממוצעת: [^%<]*, ([\\d.]+)%"
+    ]
+   ]
+  },
+  "avg_unlinked": {
+   "label": "ריבית ממוצעת, כל הלא צמודות",
+   "value": "4.53",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/boi_files/Pikuah/dy261130.xlsx",
+   "places": [
+    [
+     "calculators.html",
+     "לא צמודות ([\\d.]+)%, צמודות למדד"
+    ]
+   ]
+  },
+  "avg_linked": {
+   "label": "ריבית ממוצעת, כל הצמודות למדד",
+   "value": "3.32",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/boi_files/Pikuah/dy261130.xlsx",
+   "places": [
+    [
+     "calculators.html",
+     "לא צמודות [\\d.]+%, צמודות למדד ([\\d.]+)%"
+    ]
+   ]
+  },
+  "avg_month": {
+   "label": "החודש של הריביות הממוצעות",
+   "value": "נובמבר 2026",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/information/interestrates/mortgage/",
+   "places": [
+    [
+     "index.html",
+     "<span>ריבית ממוצעת, ([^<]+)</span>"
+    ],
+    [
+     "calculators.html",
+     "\\(ההתחלה: ממוצע ([^)]+)\\)"
+    ],
+    [
+     "calculators.html",
+     "ממוצע משכנתאות חדשות, ([^,<]+), פורסם"
+    ],
+    [
+     "mashkanta-begerushin.html",
+     "\\(ההתחלה: ממוצע ([^)]+)\\)"
+    ],
+    [
+     "machshevon-kama-dira.html",
+     "ערך ההתחלה של הריבית: ממוצע משכנתאות חדשות, ([^,<]+), "
+    ],
+    [
+     "machshevon-amlat-piraon-mukdam.html",
+     "הערך ההתחלתי של הריבית הממוצעת: [^,<]*, ([^,<]+), "
+    ]
+   ]
+  },
+  "avg_published": {
+   "label": "תאריך הפרסום של הריביות הממוצעות",
+   "value": "13.12.2026",
+   "published": "2026-12-13",
+   "next": "2027-01-14",
+   "source": "https://www.boi.org.il/information/interestrates/mortgage/",
+   "places": [
+    [
+     "calculators.html",
+     "ממוצע משכנתאות חדשות, [^,<]+, פורסם ([\\d.]+\\d)"
+    ],
+    [
+     "machshevon-kama-dira.html",
+     "ערך ההתחלה של הריבית: [^<]*?פורסם ([\\d.]+\\d)\\)"
+    ],
+    [
+     "machshevon-amlat-piraon-mukdam.html",
+     "הערך ההתחלתי של הריבית הממוצעת: [^<]*?פורסם ([\\d.]+\\d)\\)"
+    ]
+   ]
+  },
+  "inputs_index_yoy": {
+   "label": "מדד תשומות הבנייה, שינוי ב-12 חודשים",
+   "value": "3.7",
+   "published": "2026-12-15",
+   "next": "2027-01-15",
+   "source": "https://api.cbs.gov.il/index/data/price?id=200010",
+   "places": [
+    [
+     "madad-tsumot-habniya.html",
+     "id=\"calc-tsumot-idx\"[^>]* value=\"([\\d.]+)\""
+    ]
+   ]
+  },
+  "cpi_years": {
+   "label": "מדד המחירים לצרכן, 3 השנים המלאות האחרונות (דצמבר מול דצמבר)",
+   "value": "2025 +2.6%, 2024 +3.2%, 2023 +3.0%",
+   "published": "2026-01-15",
+   "next": "2027-01-15",
+   "source": "https://api.cbs.gov.il/index/data/price?id=120010",
+   "places": [
+    [
+     "calculators.html",
+     "דצמבר מול דצמבר\\): ([^<]+?), ממוצע 3 שנים"
+    ]
+   ]
+  },
+  "cpi_avg3": {
+   "label": "ממוצע המדד ב-3 השנים המלאות האחרונות",
+   "value": "2.9",
+   "published": "2026-01-15",
+   "next": "2027-01-15",
+   "source": "https://api.cbs.gov.il/index/data/price?id=120010",
+   "places": [
+    [
+     "calculators.html",
+     "id=\"calc-cpi-cpi\"[^>]* value=\"([\\d.]+)\""
+    ],
+    [
+     "calculators.html",
+     "ממוצע 3 שנים \\+([\\d.]+)%"
+    ]
+   ]
+  },
+  "income_tax": {
+   "label": "מדרגות מס הכנסה מיגיעה אישית (2026)",
+   "value": "[[84120, .10], [120720, .14], [228000, .20], [301200, .31], [560280, .35], [721560, .47], [Infinity, .50]]",
+   "published": "2026-03-31",
+   "next": "2027-01-01",
+   "source": "רשות המסים; אימות ב-docs/seo/fact-checks/מדריך-מסים-לעצמאי-2026.json",
+   "places": [
+    [
+     "assets/site.js",
+     "var b = (\\[\\[\\d+.*?\\]\\]);"
+    ]
+   ]
+  },
+  "credit_point": {
+   "label": "נקודת זיכוי, שווי שנתי בש\"ח",
+   "value": "2904",
+   "published": "2026-01-01",
+   "next": "2027-01-01",
+   "source": "רשות המסים",
+   "places": [
+    [
+     "assets/site.js",
+     "tax - 2\\.25 \\* (\\d+)\\)"
+    ]
+   ]
+  },
+  "ni_self_low": {
+   "label": "ביטוח לאומי לעצמאי: סף השיעור המופחת, לחודש",
+   "value": "7703",
+   "published": "2026-01-07",
+   "next": "2027-01-01",
+   "source": "ביטוח לאומי, חוזר מקדמות ודמי ביטוח לעצמאים",
+   "places": [
+    [
+     "assets/site.js",
+     "low = (\\d+), cap"
+    ]
+   ]
+  },
+  "ni_self_cap": {
+   "label": "ביטוח לאומי לעצמאי: הכנסה מרבית, לחודש",
+   "value": "51910",
+   "published": "2026-01-07",
+   "next": "2027-01-01",
+   "source": "ביטוח לאומי, חוזר מקדמות ודמי ביטוח לעצמאים",
+   "places": [
+    [
+     "assets/site.js",
+     "low = \\d+, cap = (\\d+)"
+    ]
+   ]
+  },
+  "ni_self_rate_low": {
+   "label": "עצמאי, שיעור מופחת: ביטוח לאומי + בריאות (הוראת שעה עד 31.12.2026)",
+   "value": "0.0447 + 0.0323",
+   "published": "2026-01-07",
+   "next": "2027-01-01",
+   "source": "ביטוח לאומי, חוזר מקדמות ודמי ביטוח לעצמאים",
+   "places": [
+    [
+     "assets/site.js",
+     "Math\\.min\\(m, low\\) \\* \\(([^)]+)\\)"
+    ]
+   ]
+  },
+  "ni_self_rate_high": {
+   "label": "עצמאי, שיעור מלא: ביטוח לאומי + בריאות",
+   "value": "0.1283 + 0.0517",
+   "published": "2026-01-07",
+   "next": "2027-01-01",
+   "source": "ביטוח לאומי, חוזר מקדמות ודמי ביטוח לעצמאים",
+   "places": [
+    [
+     "assets/site.js",
+     "\\(Math\\.min\\(m, cap\\) - low\\) \\* \\(([^)]+)\\)"
+    ]
+   ]
+  },
+  "ptax_single": {
+   "label": "מדרגות מס רכישה, דירה יחידה",
+   "value": "[[1978745, 0], [2347040, 3.5], [6055070, 5], [20183565, 8], ",
+   "published": "2026-01-16",
+   "next": "2028-01-15",
+   "source": "רשות המסים (המדרגות מוקפאות עד 15.1.2028)",
+   "places": [
+    [
+     "assets/site.js",
+     "var single = (\\[\\[.*?, )\\[Infinity"
+    ],
+    [
+     "calculators.html",
+     "&quot;single&quot;: (\\[\\[.*?, )\\[null"
+    ],
+    [
+     "machshevon-mas-rechisha.html",
+     "&quot;single&quot;: (\\[\\[.*?, )\\[null"
+    ]
+   ]
+  },
+  "ptax_additional": {
+   "label": "מדרגות מס רכישה, דירה נוספת",
+   "value": "[[6055070, 8], ",
+   "published": "2026-01-16",
+   "next": "2028-01-15",
+   "source": "רשות המסים",
+   "places": [
+    [
+     "assets/site.js",
+     "additional = (\\[\\[.*?, )\\[Infinity"
+    ],
+    [
+     "calculators.html",
+     "&quot;additional&quot;: (\\[\\[.*?, )\\[null"
+    ],
+    [
+     "machshevon-mas-rechisha.html",
+     "&quot;additional&quot;: (\\[\\[.*?, )\\[null"
+    ]
+   ]
+  }
+ }
+}
