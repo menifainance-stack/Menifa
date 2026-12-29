@@ -1,6 +1,6 @@
 {
  "article": "blog/ביטוח-מבנה-למשכנתא-כמה-לבטח.html",
- "checked": "2026-12-23",
+ "checked": "2026-12-29",
  "claims": [
   {
    "text": "לפי מחשבון רשות שוק ההון כפי שפורסם ב-TheMarker סופרמרקר (נבדק 4.12.2026), לביטוח מבנה בלבד של מיליון ₪ בדירת ביניים בבניין בן 20 שנה נמצאו 14 פוליסות בין 1,281 ל-2,277 ₪ לשנה, עם חציון של 1,511 ₪.",
@@ -8,7 +8,7 @@
    "verdict": "verified",
    "sources": [
     {
-     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון",
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
      "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
      "published": "2026-12-04",
      "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
@@ -22,12 +22,37 @@
    ]
   },
   {
-   "text": "נקודת ייחוס אחת עם מקור: לפי מחשבון ביטוח הדירה של רשות שוק ההון, כפי שפורסם ב־TheMarker סופרמרקר (נבדק 4.12.2026), עבור ביטוח מבנה בלבד בסכום 1,000,000 ₪, לדירה בקומת ביניים בבניין בן 20 שנה, נמצאו 14 פוליסות במחירים של 1,281 עד 2,277 ₪ לשנה, עם חציון של 1,511 ₪.",
+   "text": "ביטוח מבנה למשכנתא של מיליון ₪ עולה 1,281 עד 2,277 ₪ בשנה. על איזה סכום הבנק רשאי לדרוש, מה הסכום שמגן עליכם, ומחשבון שמראה את הפער.",
    "kind": "practice",
    "verdict": "verified",
    "sources": [
     {
-     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון",
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    }
+   ]
+  },
+  {
+   "text": "ביטוח מבנה של מיליון ₪ לדירה בבניין בן 20 שנה עולה 1,281 עד 2,277 ₪ בשנה, לפי מחשבון רשות שוק ההון.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
      "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
      "published": "2026-12-04",
      "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
@@ -39,24 +64,157 @@
      "quote": "עולה כ-50 עד 100 שקל בחודש."
     }
    ]
+  },
+  {
+   "text": "הבנק רשאי לדרוש ביטוח עד יתרת ההלוואה בניכוי ערך הקרקע, ועוד עד 20%.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026. הסכום בסעיף 11(ד)."
+  },
+  {
+   "text": "המחירים כאן הם לביטוח מבנה בלבד בסכום של מיליון ₪, לדירה בקומת ביניים בבניין בן 20 שנה. המקור הוא מחשבון ביטוח הדירה של רשות שוק ההון, כפי שפורסם ב־TheMarker סופרמרקר (המחירים נבדקו ב-4.12.2026).",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "14 פוליסות לאותה דירה, מחיר לשנה",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "1,281 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "1,511 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "2,277 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "107 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "המחיר השנתי חלקי 12: 1,281, 1,511, 2,277."
+  },
+  {
+   "text": "126 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "המחיר השנתי חלקי 12: 1,281, 1,511, 2,277."
+  },
+  {
+   "text": "190 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "המחיר השנתי חלקי 12: 1,281, 1,511, 2,277."
   },
   {
    "text": "ההפרש בין הזולה ליקרה באותו פרופיל הוא 996 ₪ בשנה.",
    "kind": "calculation",
    "verdict": "verified",
-   "note": "2,277 − 1,281 = 996 ₪ בשנה; 996 × 20 = 19,920 ₪."
+   "note": "2,277 − 1,281 = 996."
   },
   {
-   "text": "אם ההפרש היה נשאר קבוע לאורך 20 שנה, זה 19,920 ₪ בערכים נומינליים (להמחשה, בפועל המחירים משתנים).",
-   "kind": "calculation",
+   "text": "TheMarker סופרמרקר, השוואת ביטוח משכנתא: ביטוח מבנה (על בסיס מחשבון רשות שוק ההון), המחירים נבדקו ב-4.12.2026",
+   "kind": "advice",
    "verdict": "verified",
-   "note": "2,277 − 1,281 = 996 ₪ בשנה; 996 × 20 = 19,920 ₪."
+   "note": "שורת מקור."
   },
   {
-   "text": "עודכן לאחרונה: 23 בדצמבר 2026.",
+   "text": "עודכן לאחרונה: 29 בדצמבר 2026.",
    "kind": "advice",
    "verdict": "verified",
    "note": "תאריך העדכון של המאמר."
+  },
+  {
+   "text": "מחשבון ביטוח מבנה מראה כמה הבנק רשאי לדרוש וכמה פער נשאר עליכם.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "תיאור המחשבון באתר."
   }
  ],
  "removed": [
@@ -64,6 +222,16 @@
    "text": "1,432 עד 2,277 ₪ עם חציון 1,582 ₪",
    "verdict": "contradicted",
    "why": "בדף המקור: 1,281 עד 2,277 ₪, חציון 1,511 ₪ (14 פוליסות)."
+  },
+  {
+   "text": "רוב הלווים לא שואלים אותה",
+   "verdict": "unsupported",
+   "why": "אין נתון."
+  },
+  {
+   "text": "ההפרש לאורך 20 שנה, 19,920 ₪",
+   "verdict": "unsupported",
+   "why": "מניח מחיר קבוע ל-20 שנה, הוסר לטובת טבלת מחירים."
   }
  ]
 }
