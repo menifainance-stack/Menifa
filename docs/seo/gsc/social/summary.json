@@ -1,16 +1,16 @@
 {
-  "end": "2026-12-25",
-  "start": "2026-11-28",
+  "end": "2026-12-26",
+  "start": "2026-11-29",
   "profiles": {
     "sc-creator-profile:instagram.com/tamirgarame": {
-      "posts": 24,
+      "posts": 25,
       "clicks": 1,
-      "impressions": 104
+      "impressions": 109
     },
     "sc-creator-profile:tiktok.com/user/menifinance": {
       "posts": 1,
       "clicks": 0,
-      "impressions": 1
+      "impressions": 3
     }
   }
 }
