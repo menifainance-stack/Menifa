@@ -862,3 +862,10 @@ body{font-weight:400}
   html[data-hero="b"] .hero-head .h-hero{font-size:clamp(1.6rem,8vw,2.2rem)}
   .hero-portrait .portrait-frame::after{inset:5px}
 }
+
+/* ריאיון ערוץ 14 (29.12.2026) */
+.tv-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.tv-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#000;line-height:0}
+.tv-frame video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.prose .tv-frame{margin-block:24px}
+@media (max-width:860px){.tv-grid{grid-template-columns:minmax(0,1fr)}}
