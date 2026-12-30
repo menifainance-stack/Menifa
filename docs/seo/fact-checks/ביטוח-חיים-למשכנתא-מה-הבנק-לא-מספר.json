@@ -1,310 +1,973 @@
 {
- "article": "blog/ביטוח-חיים-למשכנתא-מה-הבנק-לא-מספר.html",
- "checked": "2026-12-24",
- "claims": [
-  {
-   "text": "ביטוח חיים למשכנתא: הבנק רשאי לדרוש אותו אבל לא לחייב לקנות דרכו.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
+  "article": "blog/ביטוח-חיים-למשכנתא-מה-הבנק-לא-מספר.html",
+  "checked": "2026-12-29",
+  "claims": [
     {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+      "text": "ביטוח חיים למשכנתא: כמה עולה ומה משתנה ב-1.2.2027",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "בביטוח חיים למקרה פטירה (ריסק), שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+        }
+      ]
     },
     {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+      "text": "כמה עולה ביטוח חיים למשכנתא? השוואה בשקלים של שלוש פוליסות לאותו זוג, מה משתנה בהנחות ב-1.2.2027, ואיך מחליפים פוליסה בלי להישאר בלי כיסוי.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "בביטוח חיים למקרה פטירה (ריסק), שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+        }
+      ]
+    },
+    {
+      "text": "זוג בני 35 שלא מעשנים, עם משכנתא של מיליון ₪ ל-25 שנה, משלם על ביטוח חיים כ-50 עד 70 ₪ בחודש בהתחלה, והפרמיה עולה עם השנים.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "החל מ-50 ₪ בחודש הראשון, כ-102 ₪ בממוצע לאורך המשכנתא, אחרי הנחות"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+          "published": "2026-12-07",
+          "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל, והעלייה חדה במיוחד מגיל 50 ואילך."
+        }
+      ]
+    },
+    {
+      "text": "הבנק רשאי לדרוש את הביטוח, אבל אתם בוחרים באיזו חברה לקנות אותו.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+        },
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "מ-1.2.2027 ההנחה בפוליסה לא תוכל לקטון במשך עשר שנים לפחות.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "בביטוח חיים למקרה פטירה (ריסק), שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+        }
+      ]
+    },
+    {
+      "text": "הנה שלוש פוליסות לאותו זוג בדיוק: בני 35, לא מעשנים, משכנתא של מיליון ₪ ל-25 שנה בריבית 4.5%. אלה מחירי מחירון, לפני הנחות ולפני הצהרת בריאות.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "מחיר לחודש וסך הכול ל-25 שנה, ב-₪",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "שנה 1",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "שנה 10",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "שנה 16",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "100",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "152",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "209",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "45,110",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "102",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "131",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "159",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "38,310",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "142",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "182",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "214",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "52,010",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        }
+      ],
+      "note": "הטבלה כולה מאותו מקור (סופרמרקר, 25.10.2026), והשורה הזולה הוצלבה עם מחשבון ההשוואה שם (38,310 ₪). הסדר בהתחלה אחרי הנחות הוצלב מול ביזפורטל."
+    },
+    {
+      "text": "פוליסה א׳ זולה יותר בחודש הראשון, ב-2 ₪. לאורך כל המשכנתא היא יקרה יותר ב-6,800 ₪.",
+      "kind": "calculation",
+      "verdict": "verified",
+      "note": "102−100 = 2; 45,110−38,310 = 6,800."
+    },
+    {
+      "text": "לאותו זוג, ההערכה היא כ-50 עד 70 ₪ בחודש בהתחלה.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "החל מ-50 ₪ בחודש הראשון, כ-102 ₪ בממוצע לאורך המשכנתא, אחרי הנחות"
+        }
+      ]
+    },
+    {
+      "text": "זוג בני 45 עם אותה משכנתא מתחיל מ-188 ₪ בחודש במחירון. הפוליסה הזולה ביותר לכל התקופה עולה לו 103,489 ₪, פי 2.7 מזוג בני 35.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "זוג בני 45 מ-188 ₪"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+          "published": "2026-12-07",
+          "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל, והעלייה חדה במיוחד מגיל 50 ואילך."
+        }
+      ],
+      "note": "103,489 ÷ 38,310 = 2.70."
+    },
+    {
+      "text": "מעשן בן 45 עשוי לשלם פי שניים עד פי שלושה מלווה צעיר ובריא.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "מעשן בן 45 עשוי לשלם פי שניים עד פי שלושה מלווה צעיר ובריא"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "מעשנים משלמים פרמיה גבוהה יותר."
+        }
+      ]
+    },
+    {
+      "text": "הפרמיה מחושבת מחדש בכל שנה לפי הגיל ולפי יתרת ההלוואה.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+          "published": "2026-12-07",
+          "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל, והעלייה חדה במיוחד מגיל 50 ואילך."
+        }
+      ]
+    },
+    {
+      "text": "בדוגמה שלמעלה היא מגיעה לשיא סביב השנה ה-16 עד ה-18, ורק אז מתחילה לרדת.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+          "published": "2026-12-07",
+          "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל, והעלייה חדה במיוחד מגיל 50 ואילך."
+        }
+      ],
+      "note": "לפי סופרמרקר הפרמיה מגיעה לשיא בשנים 16 עד 18 ואז יורדת."
+    },
+    {
+      "text": "רשות שוק ההון הודיעה ב-25.10.2026 שמ-1.2.2027 שיעור ההנחה בביטוח חיים למקרה מוות לא יקטן במשך עשר שנים לפחות.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "בביטוח חיים למקרה פטירה (ריסק), שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+        }
+      ]
+    },
+    {
+      "text": "ההודעה לא מפרטת מה קורה להנחות בפוליסות שנמכרו לפני המועד.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "ההודעה אינה מפרטת מה יקרה להנחות בפוליסות שנמכרו לפני כן"
+        },
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        }
+      ]
+    },
+    {
+      "text": "לפי הוראה 451 של בנק ישראל, סעיף 11, הבנק רשאי לדרוש ביטוח חיים בגבולות ההלוואה ולהיות מוטב בלתי חוזר בפוליסה.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "הוא חייב להודיע לכם שאפשר לבטח גם שלא דרך סוכנות הביטוח שלו.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "אם המצב הרפואי השתנה, ייתכן שהפוליסה הישנה עדיפה.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "מי שגילו עלה או שמצבו הרפואי השתנה ימצא לעיתים שהפוליסה הישנה דווקא משתלמת יותר"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "מעשנים משלמים פרמיה גבוהה יותר."
+        }
+      ],
+      "note": "במחשבון ההשוואה המחירים הם לפני הצהרת בריאות."
+    },
+    {
+      "text": "אם היא לא עומדת בדרישות, הבנק צריך להודיע תוך 14 יום.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(2)",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "תוך ארבעה עשר ימים"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "הזמן הטבעי לבדיקה הוא מחזור משכנתא, פירעון חלקי או הפסקת עישון, כי בכל אחד מהם הנתונים שקובעים את המחיר משתנים.",
+      "kind": "advice",
+      "verdict": "verified",
+      "note": "המלצה: סכום, תקופה ועישון הם הגורמים שהמחיר תלוי בהם."
+    },
+    {
+      "text": "סעיף 45א לפקודת מס הכנסה נותן זיכוי של 25% מהפרמיה, עד תקרה.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/MortgageInsuranceAndTaxBenefits.aspx",
+          "published": "2026-10-25",
+          "quote": "מגיע זיכוי ממס של 25% לפי סעיף 45א לפקודת מס הכנסה"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038726",
+          "published": "2026-08-13",
+          "quote": "25% מהפרמיה - זה שיעור הזיכוי שמעניק סעיף 45א לפקודת מס הכנסה על תשלומים לביטוח חיים"
+        }
+      ]
+    },
+    {
+      "text": "מי שלא חייב בדוח שנתי מגיש טופס 135 ומצרף את אישור המס השנתי מחברת הביטוח.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/MortgageInsuranceAndTaxBenefits.aspx",
+          "published": "2026-10-25",
+          "quote": "מגיע זיכוי ממס של 25% לפי סעיף 45א לפקודת מס הכנסה"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038726",
+          "published": "2026-08-13",
+          "quote": "25% מהפרמיה - זה שיעור הזיכוי שמעניק סעיף 45א לפקודת מס הכנסה על תשלומים לביטוח חיים"
+        }
+      ],
+      "note": "לפי דף הטבות המס של סופרמרקר: בקשה בטופס 135 עם אישור המס מחברת הביטוח."
+    },
+    {
+      "text": "המחירים הם מחירון של פרופיל אחד, והמחיר שלכם נקבע לפי הנתונים שלכם.",
+      "kind": "advice",
+      "verdict": "verified",
+      "note": "הסתייגות."
+    },
+    {
+      "text": "השיחה ללא עלות: 052-4502821 או השארת פרטים.",
+      "kind": "advice",
+      "verdict": "verified",
+      "note": "פרטי קשר קבועים."
+    },
+    {
+      "text": "לא. לפי הוראה 451 של בנק ישראל, הבנק רשאי לדרוש ביטוח חיים כתנאי למשכנתא ולהיות מוטב בלתי חוזר בפוליסה, אבל אתם רשאים לרכוש אותה בכל חברת ביטוח, והבנק חייב להודיע לכם על כך.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+        },
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "לזוג בני 35 שלא מעשנים, משכנתא של מיליון ₪ ל-25 שנה: כ-50 עד 70 ₪ בחודש בהתחלה אחרי הנחות, והפרמיה עולה בהמשך. במחירון, לפני הנחות, הסכום לכל התקופה נע בין 38,310 ל-52,010 ₪ (אוקטובר 2026).",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+          "published": "2026-08-09",
+          "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "העלות הזולה ביותר היא 38,310 ₪ לזוג בני 35 ו-103,489 ₪ לזוג בני 45"
+        },
+        {
+          "name": "סופרמרקר, מחשבון השוואה",
+          "url": "https://supermarker.themarker.com/MortgageLifeInsurance/CompareMortgageLifeInsurance.aspx",
+          "published": "2026-10-26",
+          "quote": "החל מ-50 ₪ בחודש הראשון, כ-102 ₪ בממוצע לאורך המשכנתא, אחרי הנחות"
+        }
+      ]
+    },
+    {
+      "text": "מ-1.2.2027 שיעור ההנחה בביטוח חיים למקרה מוות לא יוכל לקטון במשך עשר שנים לפחות. ההודעה של רשות שוק ההון לא מפרטת מה קורה להנחות בפוליסות שנמכרו לפני כן, ולכן מבקשים מהחברה בכתב את שיעור ההנחה בכל שנה.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "פאנדר",
+          "url": "https://www.funder.co.il/article/212745",
+          "published": "2026-10-25",
+          "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "בביטוח חיים למקרה פטירה (ריסק), שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "ההודעה אינה מפרטת מה יקרה להנחות בפוליסות שנמכרו לפני כן"
+        }
+      ]
+    },
+    {
+      "text": "כן, בכל שלב ובלי עמלה, כשמציגים לבנק פוליסה חלופית שבה הוא מוטב בלתי חוזר. בפוליסה חדשה ממלאים הצהרת בריאות מחדש. מבטלים את הישנה רק אחרי שהבנק אישר את החדשה.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "הלקוח יכול לבטל את הפוליסה בכל עת ללא עמלה, אם יציג בפני התאגיד הבנקאי פוליסת ביטוח חילופית"
+        },
+        {
+          "name": "בנק ישראל, הוראה 451, סעיף 11",
+          "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+          "published": "2023-07-19",
+          "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
+        }
+      ],
+      "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+    },
+    {
+      "text": "לא בהתחלה. הפרמיה מחושבת מחדש כל שנה לפי הגיל ולפי יתרת ההלוואה. בשנים הראשונות העלייה בגיל משפיעה יותר, ולכן הפרמיה עולה, ורק בשנים האחרונות היא יורדת.",
+      "kind": "practice",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+          "published": "2026-10-25",
+          "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038735",
+          "published": "2026-12-07",
+          "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל, והעלייה חדה במיוחד מגיל 50 ואילך."
+        }
+      ]
+    },
+    {
+      "text": "כן, זיכוי ממס של 25% מהפרמיה, עד תקרה, לפי סעיף 45א לפקודת מס הכנסה. ביטוח המבנה לא מזכה. מי שלא מגיש דוח שנתי מבקש את ההחזר בטופס 135 עם אישור המס מחברת הביטוח.",
+      "kind": "regulation",
+      "verdict": "verified",
+      "sources": [
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/MortgageInsuranceAndTaxBenefits.aspx",
+          "published": "2026-10-25",
+          "quote": "מגיע זיכוי ממס של 25% לפי סעיף 45א לפקודת מס הכנסה"
+        },
+        {
+          "name": "סופרמרקר, TheMarker",
+          "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/MortgageInsuranceAndTaxBenefits.aspx",
+          "published": "2026-10-25",
+          "quote": "ביטוח המבנה שנלווה למשכנתא הוא ביטוח רכוש ואינו ביטוח חיים"
+        },
+        {
+          "name": "ביזפורטל",
+          "url": "https://www.bizportal.co.il/guides/news/article/20038726",
+          "published": "2026-08-13",
+          "quote": "25% מהפרמיה - זה שיעור הזיכוי שמעניק סעיף 45א לפקודת מס הכנסה על תשלומים לביטוח חיים"
+        }
+      ]
     }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "מה קובע את המחיר, איך משווים ואיך מחליפים פוליסה באמצע ההלוואה בלי עמלה.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
+  ],
+  "removed": [
     {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "הלקוח יכול לבטל את הפוליסה בכל עת ללא עמלה, אם יציג בפני התאגיד הבנקאי פוליסת ביטוח חילופית"
+      "text": "מתוך כל הלקוחות שמגיעים אליי, כמעט אף אחד לא שואל כמה הוא משלם",
+      "verdict": "unsupported",
+      "why": "אין תיעוד."
     },
     {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
+      "text": "ציטוט בגרשיים בשם תמיר על פרמיה שממשיכה להיגבות",
+      "verdict": "unsupported",
+      "why": "אין תיעוד שהדברים נאמרו."
     },
     {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
+      "text": "הפרש של 100 ₪ בחודש שווה 36,000 ₪ לאורך 30 שנה",
+      "verdict": "unsupported",
+      "why": "הוחלף במחירים אמיתיים של אותו פרופיל."
     }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "לפי הוראה 451 של בנק ישראל, הבנק רשאי לדרוש ביטוח חיים כתנאי למשכנתא ולהיות מוטב בלתי חוזר בפוליסה, אבל אתם רשאים לרכוש אותה בכל חברת ביטוח, והבנק חייב להודיע לכם על כך.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
-    },
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
-    }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "הפרמיה נקבעת לפי גיל, מגדר, עישון והצהרת בריאות, ולפי סכום ההלוואה, הריבית, התקופה ולוח הסילוקין.",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
-    },
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
-    }
-   ]
-  },
-  {
-   "text": "לפי הוראה 451 של בנק ישראל (נהלים למתן הלוואות לדיור, סעיף 11), הבנק רשאי לדרוש ביטוח חיים בגבולות ההלוואה ולהיות מוטב בלתי חוזר בפוליסה, אבל אתם רשאים לרכוש אותה בכל חברת ביטוח, והבנק חייב להודיע לכם שאפשר לבטח שלא דרך סוכנות הביטוח שלו.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
-    },
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
-    }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "אם הפוליסה לא עומדת בדרישות, הבנק צריך להודיע לכם תוך 14 יום.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(2)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תוך ארבעה עשר ימים"
-    }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "(מקור: סופרמרקר, TheMarker, עודכן 25.10.2026)",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
-    },
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
-    }
-   ]
-  },
-  {
-   "text": "הפרמיה נקבעת לפי:",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
-    },
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
-    }
-   ]
-  },
-  {
-   "text": "בשנים הראשונות הגיל משפיע יותר מירידת היתרה, ולכן הפרמיה עולה בתחילת הדרך ויורדת רק בהמשך (מקור: סופרמרקר, TheMarker, עודכן 25.10.2026).",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "הפרמיה מחושבת מחדש כל שנה לפי הגיל באותה שנה ולפי יתרת ההלוואה."
-    },
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "בשנים הראשונות היתרה יורדת לאט, והעלייה בגיל משפיעה יותר."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "הפרמיה על אותו סכום כיסוי עולה עם כל שנת גיל"
-    }
-   ]
-  },
-  {
-   "text": "להמחשה: הפרש של 100 ₪ בחודש בין שתי פוליסות שווה 1,200 ₪ בשנה ו-36,000 ₪ לאורך 30 שנה.",
-   "kind": "calculation",
-   "verdict": "verified",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
-   "text": "משווים לפחות 3 הצעות, במחשבון ההשוואה או דרך סוכן ביטוח.",
-   "kind": "advice",
-   "verdict": "verified",
-   "note": "המלצה או הסבר, לא נתון."
-  },
-  {
-   "text": "לפי סופרמרקר, הודעה של רשות שוק ההון מאוקטובר 2026 קובעת תקופת הנחה מינימלית של 10 שנים החל מ-1.2.2027.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
-     "published": "2026-10-25",
-     "quote": "שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
-    },
-    {
-     "name": "גלובס",
-     "url": "https://www.globes.co.il/news/article.aspx?did=1001560644",
-     "published": "2026-10-25",
-     "quote": "הנחה שניתנת למבוטח תמשיך לחול במשך 10 שנים ולא ניתן יהיה לבטל אותה באמצע."
-    }
-   ]
-  },
-  {
-   "text": "הבנק דורש גם ביטוח מבנה, כלומר כיסוי לנזקים לנכס עצמו.",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/Insurance/news/article/20036723",
-     "published": "2026-07-23",
-     "quote": "ביטוח מבנה, לעומת זאת, מחושב לפי עלות שיקום הנכס, ולא לפי מחיר השוק שלו"
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "שני ביטוחים נדרשים כתנאי לקבלת משכנתא: ביטוח חיים על הלווים וביטוח מבנה על הנכס."
-    },
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
-    }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
-  {
-   "text": "הבנק רשאי לדרוש ביטוח חיים כתנאי למשכנתא, אבל אתם בוחרים באיזו חברה לקנות אותו.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
-    },
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
-    }
-   ],
-   "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
-  },
-  {
-   "text": "אפשר להחליף פוליסה קיימת בלי עמלה, כשהבנק רשום בפוליסה החדשה כמוטב בלתי חוזר.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "הלקוח יכול לבטל את הפוליסה בכל עת ללא עמלה, אם יציג בפני התאגיד הבנקאי פוליסת ביטוח חילופית"
-    }
-   ],
-   "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
-  }
- ],
- "removed": [
-  {
-   "text": "אישור הבנק מגיע תוך 14 יום",
-   "verdict": "contradicted",
-   "why": "הוראה 451: הבנק מודיע תוך 14 יום אם הפוליסה לא עומדת בדרישות."
-  }
- ]
+  ]
 }

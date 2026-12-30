@@ -437,6 +437,30 @@
     return zone.tagName.toLowerCase();
   }
   function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  /* Readable origin of a lead, shown to Tamir in the existing `referrer` field.
+     Order: Google ad click, referring site, the app whose built-in browser opened the page, fbclid, unnamed in-app browser.
+     fbclid is also added to organic links, so on its own it never means "ad". */
+  function leadOrigin(att) {
+    var host = att.referrer && att.referrer !== 'direct' ? String(att.referrer).toLowerCase() : '';
+    var ua = navigator.userAgent || '';
+    if (att.gclid || att.gbraid || att.wbraid) return 'גוגל, מודעה';
+    var known = [
+      [/(^|\.)instagram\.com$/, 'אינסטגרם'], [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, 'פייסבוק'], [/(^|\.)tiktok\.com$/, 'טיקטוק'],
+      [/(^|\.)(youtube\.com|youtu\.be)$/, 'יוטיוב'], [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'לינקדאין'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'וואטסאפ'],
+      [/^mail\.google\.com$/, 'מייל'], [/^gemini\.google\.com$/, 'Gemini'],
+      [/^((www|m)\.)?google(\.[a-z]{2,3}){1,2}$|^com\.google\.android\.googlequicksearchbox$/, 'גוגל, חיפוש'],
+      [/(^|\.)bing\.com$/, 'בינג, חיפוש'], [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, 'ChatGPT'], [/(^|\.)perplexity\.ai$/, 'Perplexity'], [/(^|\.)claude\.ai$/, 'Claude']
+    ];
+    for (var i = 0; host && i < known.length; i++) if (known[i][0].test(host)) return known[i][1];
+    if (host && !/(^|\.)menifa\.org$/.test(host)) return 'אתר אחר: ' + host;
+    var apps = [[/Instagram/i, 'אינסטגרם'], [/FBAN|FBAV|FB_IAB/, 'פייסבוק'], [/musical_ly|BytedanceWebview|TikTok/i, 'טיקטוק'], [/LinkedInApp/i, 'לינקדאין'], [/WhatsApp/i, 'וואטסאפ'], [/Telegram/i, 'טלגרם']];
+    for (var j = 0; j < apps.length; j++) if (apps[j][0].test(ua)) return apps[j][1] + ' (מתוך האפליקציה)';
+    if (att.fbclid) return 'פייסבוק או אינסטגרם';
+    // Some apps fake the user agent, but the browser brand list still says WebView.
+    var brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    if (/; wv\)/.test(ua) || brands.some(function (b) { return /WebView/i.test(b.brand); }) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua))) return 'אפליקציה לא מזוהה';
+    return 'לא ידוע (כניסה ישירה)';
+  }
   // remember campaign attribution for the whole visit (first landing page)
   try { var qp = new URLSearchParams(location.search), att0 = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'), got = false;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (k) { if (qp.get(k)) { att0[k] = qp.get(k); got = true; } });
@@ -576,15 +600,15 @@
   /* ===== calculators ===== */
   function pmt(P, annual, years) { var n = years * 12, i = annual / 100 / 12; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
   function incomeTax(taxable) {
-    // 2025-2027 annual brackets (frozen), approximate; credit points 2.25
-    var b = [[84120, .10], [120720, .14], [193800, .20], [269280, .31], [560280, .35], [721560, .47], [Infinity, .50]];
+    // 2026 annual brackets for earned income (section 121 as amended 31.3.2026), top one includes the 3% surtax; credit points 2.25
+    var b = [[84120, .10], [120720, .14], [228000, .20], [301200, .31], [560280, .35], [721560, .47], [Infinity, .50]];
     var tax = 0, prev = 0;
     for (var k = 0; k < b.length; k++) { var top = b[k][0]; if (taxable > prev) { tax += (Math.min(taxable, top) - prev) * b[k][1]; } prev = top; }
     return Math.max(0, tax - 2.25 * 2904);
   }
   function selfEmployedNI(annualIncome) {
-    // approximate 2025-26 self-employed national insurance + health tax
-    var m = annualIncome / 12, low = 7522, cap = 50695, ni = 0;
+    // 2026 self-employed national insurance + health tax (btl circular 1502)
+    var m = annualIncome / 12, low = 7703, cap = 51910, ni = 0;
     ni += Math.min(m, low) * (0.0447 + 0.0323);
     if (m > low) ni += (Math.min(m, cap) - low) * (0.1283 + 0.0517);
     return ni * 12;
@@ -727,10 +751,13 @@
       return { linked: '₪' + fmt(linked), cost: '₪' + fmt(cost), monthly: '₪' + fmt(v.months ? cost / v.months : 0),
         _note: 'מחשבון הצמדה לתשומות: יתרת תשלומים לקבלן ' + fmt(v.amount) + ' ₪, צמוד ' + v.share + '%, ' + v.months + ' חודשים, מדד שנתי ' + v.idx + '%. הצמדה משוערת ' + fmt(cost) + ' ₪' };
     },
-    selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12) }; }
+    selfemployed: function (v) { var profit = Math.max(0, v.gross - v.exp); var ni = selfEmployedNI(profit); var taxable = Math.max(0, profit - v.pension - ni * 0.52); var tax = incomeTax(taxable); var net = profit - ni - tax - v.pension; return { annual: '₪' + fmt(net), monthly: '₪' + fmt(net / 12), _href: 'mashkanta-leatzmaim.html?neto=' + Math.max(0, Math.round(net / 12)) + '#calc-atzmai' }; }
   };
   $$('[data-calc]').forEach(function (box) {
     var type = box.getAttribute('data-calc'), fn = CALCS[type]; if (!fn) return;
+    // ?neto= comes from the self-employed net calculator: fill both years, the visitor then corrects the earlier one
+    var neto = type === 'atzmai' ? parseInt(new URLSearchParams(location.search).get('neto'), 10) : 0;
+    if (neto > 0) { $('[name=last]', box).value = neto; $('[name=prev]', box).value = neto; $('[data-neto]', box).hidden = false; }
     var run = function () {
       var v = {};
       $$('input[type=range]', box).forEach(function (inp) {
@@ -740,6 +767,7 @@
       });
       var r = fn(v);
       if (r._note) { box.setAttribute('data-summary', r._note); delete r._note; }
+      if (r._href) { $('[data-next]', box).href = r._href; delete r._href; }
       Object.keys(r).forEach(function (k) { var el = $('[data-out="' + k + '"]', box); if (el) { if (k === 'cls') el.innerHTML = r[k]; else el.textContent = r[k]; } });
     };
     $$('input', box).forEach(function (inp) { inp.addEventListener('input', run); });
@@ -803,6 +831,7 @@
       data.event_id = ids.event_id || '';
       var att = {}; try { att = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'); } catch (er) {}
       Object.keys(att).forEach(function (k) { data[k] = att[k]; });
+      data.referrer = leadOrigin(att);
       data.fbp = ids.fbp || '';
       data.fbc = ids.fbc || '';
       data.ua = navigator.userAgent;
