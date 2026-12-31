@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <title>לידים · מניפה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f3f8f5;--card:#fff;--ink:#12312a;--soft:#5a6f68;--line:#d9e5df;--main:#0a7a5a;--deep:#0f3a2d;--tint:#e2f2ea;--gold:#fbeccb;--goldink:#6a4a0c;--bad:#b3263e;--badbg:#fce8eb}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -92,7 +92,7 @@ const line=s=>(s||'').trim().replace(/\s*\n\s*/g,' / ').replace(/\|/g,'/');
 const STAGES={new:'חדש',call:'התקיימה שיחה',quote:'הצעת מחיר נשלחה',docs:'ממתין למסמכים',file:'נפתח תיק',signed:'חתם',lost:'לא מתאים'};
 const DOCS=['צילומי ת״ז וספח','תלושי שכר','תדפיס עו״ש','דוח נתוני אשראי','יתרות לסילוק','נסח טאבו'];
 const SOURCES=['המלצה','האתר','פייסבוק','אינסטגרם','טיקטוק','גוגל','אחר'];
-let ready=false,evs=[],cal=[],busy=false,undo=null,bar=0,filter='all',form=null,fresh=null,gate=false,voice=null;
+let ready=false,evs=[],cal=[],busy=false,undo=null,bar=0,filter='all',form=null,fresh=null,gate=false,voice=null,raw=null,turn=0;
 
 // All times are Israel wall-clock time, held as a Date read through UTC getters.
 const p2=n=>String(n).padStart(2,'0');
@@ -134,7 +134,8 @@ function read(e){
   const desc=e.description||'',{body,f}=split(desc),log=f['היסטוריה']||'';
   let stage=Object.keys(STAGES).find(k=>STAGES[k]===f['שלב']);
   if(!stage)stage=kind==='signed'||kind==='lost'?kind:kind==='done'||kind==='follow'||/(^|\| )[\d.: ]*ענה/.test(log)?'call':'new';
-  return{id:e.id,start:il(e.start),end:il(e.end),summary:t,desc,body,kind,n:m&&m[2]?+m[2]:0,stage,log,rec:f['תיעוד לתיק']||'',
+  const c=desc.match(/נכנס:(?:<\/b>)?\s*(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s*בשעה\s*(\d{1,2}):(\d{2}))?/);
+  return{came:c?new Date(Date.UTC(+c[3],c[2]-1,+c[1],+(c[4]||0),+(c[5]||0))):null,id:e.id,start:il(e.start),end:il(e.end),summary:t,desc,body,kind,n:m&&m[2]?+m[2]:0,stage,log,rec:f['תיעוד לתיק']||'',
     name:(m?t.slice(0,m.index):t).slice(PRE.length).replace(/^[:\s]+/,''),
     quote:f['הצעת מחיר']||'',sum:f['סכום שנחתם']||'',docs:(f['מסמכים חסרים']||'').split(',').map(s=>s.trim()).filter(Boolean),
     note:(f['פולואפ']||'').replace(/(^| · )מועד: .*$/,'')};
@@ -172,24 +173,41 @@ async function post(path,data){
   throw{status:r.status,error:j.error};
 }
 const call=(op,input)=>post('leads',{op,input});
+// The last list is kept on this device, so the page opens at once and refreshes behind it. It is erased when the login ends.
+const KEEP='menifa-leads';
+const store=()=>{try{localStorage.setItem(KEEP,JSON.stringify(raw))}catch{}};
+const forget=()=>{try{localStorage.removeItem(KEEP)}catch{}raw=null;$('list').replaceChildren()};
+function take(x){
+  evs=x.leads.map(read).sort((a,b)=>a.start-b.start);
+  cal=x.cal.filter(e=>!e.free&&!e.summary.startsWith('📞 פולואפ ·')).map(e=>({id:e.id,name:e.summary||'אירוע',start:il(e.start),end:il(e.end)}));
+  raw=x;ready=true;
+}
+// The calendar's own answer to a save goes straight into the list, without loading everything again.
+function patch(e){
+  if(!raw||!e)return;
+  const put=l=>[...l.filter(x=>x.id!==e.id),e];
+  turn++;take({leads:put(raw.leads),cal:put(raw.cal)});store();
+}
 async function load(quiet){
-  if(!quiet)$('state').textContent='טוען את הלידים מהיומן…';
+  const my=++turn;
+  if(!quiet)$('state').textContent=ready?'מתעדכן מהיומן…':'טוען את הלידים מהיומן…';
   try{
     const n=now();
     const[a,b]=await Promise.all([call('list',{start:iso(addD(n,-90)),end:iso(addD(n,90)),leads:true}),call('list',{start:iso(at(n,0)),end:iso(addD(n,21))})]);
-    evs=a.events.map(read).sort((x,y)=>x.start-y.start);
-    cal=b.events.filter(e=>!e.free&&!e.summary.startsWith('📞 פולואפ ·')).map(e=>({id:e.id,name:e.summary||'אירוע',start:il(e.start),end:il(e.end)}));
-    $('state').className='soft';ready=true;draw();
-  }catch(e){if(e.status!==401&&e.error!=='connect'){$('state').className='err';$('state').textContent=errText(e)}}
+    if(my!==turn)return;
+    take({leads:a.events,cal:b.events});store();
+    // An open answer is left alone: redrawing it would take the keyboard away.
+    $('state').className='soft';drawList();
+  }catch(e){if(my===turn&&e.status!==401&&e.error!=='connect'){$('state').className='err';$('state').textContent=ready?'היומן לא ענה. מוצגת הרשימה האחרונה.':errText(e)}}
 }
 function say(t,u){undo=u||null;$('msgt').textContent=t;$('undo').hidden=!u;$('msg').hidden=false;clearTimeout(bar);bar=setTimeout(()=>$('msg').hidden=true,15000)}
-const put=(id,summary,description,start,end)=>call('update',{id,summary,description,start:iso(start),end:iso(end)});
+const put=async(id,summary,description,start,end)=>patch((await call('update',{id,summary,description,start:iso(start),end:iso(end)})).event);
 async function save(ev,make){
-  if(busy)return;busy=true;draw();
+  if(busy)return;busy=true;draw();if(!form)say('שומר…');
   try{
     const f=read((await call('get',{id:ev.id})).event),c=make(f);
     await put(ev.id,c.summary,c.description,c.start,new Date(+c.start+(+f.end-+f.start)));
-    shut();say(c.say,f);await load(true);
+    shut();say(c.say,f);load(true);
   }catch(e){say(errText(e))}
   busy=false;draw();
 }
@@ -222,7 +240,7 @@ function submit(ev){
 }
 $('undo').onclick=async()=>{
   const u=undo;if(!u||busy)return;busy=true;draw();
-  try{await put(u.id,u.summary,u.desc,u.start,u.end);say('השינוי בוטל');await load(true)}
+  try{await put(u.id,u.summary,u.desc,u.start,u.end);say('השינוי בוטל');load(true)}
   catch(e){say(errText(e),u)}
   busy=false;draw();
 };
@@ -306,9 +324,9 @@ async function create(){
     const n=now(),s=wall(v.when+':00'),intl='972'+ph.slice(1),show=ph.length===10?ph.slice(0,3)+'-'+ph.slice(3):ph.slice(0,2)+'-'+ph.slice(2);
     const text=`היי ${name.split(' ')[0]}, כאן תמיר גרמה ממניפה פיננסית. אתקשר אליך ${dated(s)} ב-${hm(s)}. לשינוי השעה: 052-4502821`;
     const body=`<b>טלפון:</b> <a href="tel:+${intl}">${show}</a><br><b>מקור:</b> ${esc(v.src)}<br><b>נכנס:</b> ${dm(n)}.${n.getUTCFullYear()} בשעה ${hm(n)}, נוסף ידנית<br><br><a href="https://wa.me/${intl}?text=${encodeURIComponent(text).replace(/'/g,'%27')}">שליחת הודעת וואטסאפ מוכנה</a><br><br>מזהה ליד: manual-${Date.now()}`;
-    await call('create',{summary:`${PRE}: ${name}`,start:iso(s),end:iso(new Date(+s+18e5)),
+    const made=await call('create',{summary:`${PRE}: ${name}`,start:iso(s),end:iso(new Date(+s+18e5)),
       description:build({log:'',body},{status:'טרם סומן',stage:'new',quote:'',sum:'',docs:[],note:line(v.note),when:`${dm(s)} ${hm(s)}`,rec:addRec('',v.text)},`${dm(n)} ${hm(n)} נוסף ידנית`)});
-    busy=false;shut();say(`${name}: נוסף ליומן, ${day(s)} ב־${hm(s)}`);await load(true);
+    patch(made.event);busy=false;shut();say(`${name}: נוסף ליומן, ${day(s)} ב־${hm(s)}`);draw();load(true);
   }catch(e){say(errText(e));busy=false;if(fresh&&!gate)drawNew()}
 }
 /* ---------- speaking instead of typing ---------- */
@@ -380,7 +398,7 @@ function drawHeard(){
     foot(btn(busy?'שומר…':'שמירה',go,{className:'go',disabled:busy}),btn('להקליט שוב',()=>record(v.id),{className:'plain',disabled:busy})));
 }
 function login(){
-  if(gate)return;gate=true;
+  if(gate)return;gate=true;forget();
   const pw=el('input',{id:'pw',type:'password',autocomplete:'current-password'}),er=el('p',{className:'err',role:'alert'});
   const f=el('form',{onsubmit:async e=>{e.preventDefault();er.textContent='';try{await post('login',{password:pw.value});await back()}catch(x){er.textContent=x.status===403?'סיסמה שגויה':'לא ניתן להתחבר כרגע'}}},
     el('label',{},'סיסמה',pw),er,el('div',{className:'row two'},el('button',{type:'submit',className:'go',textContent:'כניסה'})));
@@ -406,6 +424,7 @@ function card(ev){
   if(!closed)a.append(el('div',{className:'time '+(over?'err':'soft'),textContent:ev.kind==='done'?'בלי מועד חזרה':day(ev.start)+' ב־'+hm(ev.start)}));
   a.append(el('div',{className:'tags'},el('b',{className:ev.stage,textContent:STAGES[ev.stage]}),...(ev.kind==='miss'?[el('b',{className:'miss',textContent:ev.n===1?'לא ענה פעם אחת':`לא ענה ${ev.n} פעמים`})]:[])));
   const fact=(k,t)=>t&&a.append(el('p',{className:'fact'},el('b',{textContent:k+': '}),t));
+  if(ev.kind==='new'&&ev.came)fact('נכנס',`${day(ev.came)} ב־${hm(ev.came)}`);
   fact('סרטון',(txt.match(/סרטון:\s*(.+)/)||[])[1]);fact('הצעת מחיר',ev.quote);fact('נחתם',ev.sum);fact('חסר',ev.docs.join(', '));fact('הצעד הבא',ev.note);
   const r=el('div',{className:'row two'});
   if(tel)r.append(el('a',{className:'btn',href:'tel:'+tel.replace(/-/g,''),ariaLabel:'חיוג '+tel,textContent:'חיוג'}));
@@ -418,17 +437,18 @@ function card(ev){
   if(info)a.append(el('details',{},el('summary',{textContent:'מקור, תשובות והיסטוריה'}),el('pre',{textContent:info})));
   return a;
 }
-function draw(){
-  if(form&&!gate)drawForm();
+function draw(){if(form&&!gate)drawForm();drawList()}
+function drawList(){
   if(!ready)return;
   const F=$('filters'),n=now(),t=+at(addD(n,1),0),td=evs.filter(isToday).length;
   $('hello').textContent=!td?'אין שיחות להיום':td===1?'שיחה אחת להיום':td+' שיחות להיום';
   F.replaceChildren(...FILTERS.map(([k,x,f])=>{const b=btn(`${x} ${evs.filter(f).length}`,()=>{filter=k;draw()},{className:'small'});b.setAttribute('aria-pressed',filter===k);return b}));
   const q=$('q').value.trim(),dig=q.replace(/\D/g,''),L=$('list');
   const hit=e=>!q||(e.name+' '+plain(e.desc)).includes(q)||(dig.length>3&&plain(e.desc).replace(/-/g,'').includes(dig));
-  const keep=FILTERS.find(f=>f[0]===filter)[2],o=evs.filter(e=>hit(e)&&keep(e)),w=o.filter(e=>e.kind!=='done');
+  const keep=FILTERS.find(f=>f[0]===filter)[2],o=evs.filter(e=>hit(e)&&keep(e)),fr=o.filter(e=>e.kind==='new').sort((a,b)=>(b.came||0)-(a.came||0)),w=o.filter(e=>e.kind!=='done'&&e.kind!=='new');
   L.replaceChildren();
-  for(const[h,a]of[['לחזור עכשיו',w.filter(e=>+e.start<=+n)],['בהמשך היום',w.filter(e=>+e.start>+n&&+e.start<t)],['בימים הבאים',w.filter(e=>+e.start>=t)],['פתוחים בלי מועד חזרה',o.filter(e=>e.kind==='done')]])
+  // A lead nobody called yet always comes first, the latest one on top.
+  for(const[h,a]of[['לידים חדשים',fr],['לחזור עכשיו',w.filter(e=>+e.start<=+n)],['בהמשך היום',w.filter(e=>+e.start>+n&&+e.start<t)],['בימים הבאים',w.filter(e=>+e.start>=t)],['פתוחים בלי מועד חזרה',o.filter(e=>e.kind==='done')]])
     if(a.length)L.append(el('section',{},el('h2',{textContent:`${h} (${a.length})`}),...a.map(card)));
   if(!o.length&&evs.length)L.append(el('p',{className:'soft',textContent:'אין כאן לידים.',style:'margin-top:20px'}));
   const d=evs.filter(e=>!openLead(e)&&hit(e)).reverse();
@@ -440,7 +460,10 @@ $('q').oninput=draw;
 $('reload').onclick=()=>load();
 const jump=()=>{const h=location.hash.slice(1);if(/^lead-/.test(h)&&ready){draw();$(h)?.scrollIntoView({block:'start'})}};
 addEventListener('hashchange',jump);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&!busy&&!form&&!fresh&&!voice)load(true)});
+const quiet=()=>{if(!document.hidden&&ready&&!gate&&!busy&&!form&&!fresh&&!voice)load(true)};
+document.addEventListener('visibilitychange',quiet);
+setInterval(quiet,12e4);
+try{const x=JSON.parse(localStorage.getItem(KEEP));if(x&&x.leads&&x.cal){take(x);draw();jump()}}catch{}
 load().then(jump);
 }
 </script>
