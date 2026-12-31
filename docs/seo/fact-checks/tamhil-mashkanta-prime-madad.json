@@ -1,0 +1,469 @@
+{
+ "article": "tamhil-mashkanta-prime-madad.html",
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "text": "שלושה תמהילים על 1,200,000 ₪ ל-30 שנה: כמה משלמים היום, כמה אם הפריים עולה בשתי נקודות, ומה אינפלציה של 3% עושה לקרן.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "היום ההחזר ההתחלתי כמעט זהה: על 400,000 ₪ ל-30 שנה, 2,087 ₪ בפריים נקי ו-2,094 ₪ בקבועה לא צמודה לפי הממוצע.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "המגבלה הנפרדת על פריים בוטלה בדצמבר 2020.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, חוזר 2647",
+     "url": "https://www.boi.org.il/media/medasuqv/h2647.pdf",
+     "published": "2020-12-27",
+     "quote": "התיקון להוראה מבטל את מגבלת ריבית הפריים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 329, סעיף 7",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היחס בין חלק ההלוואה לדיור בריבית משתנה, לבין סך ההלוואה, אינו עולה על 66.66%"
+    }
+   ]
+  },
+  {
+   "text": "לפי הממוצעים של נובמבר 2026 נקודת האיזון היא אינפלציה של כ-1.4% בשנה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "במשכנתא של 1,200,000 ₪ ל-30 שנה, תמהיל של חצי קבועה וחצי פריים מתחיל כמעט באותו החזר כמו 100% קבועה, כ-6,270 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "אם הפריים עולה בשתי נקודות, הוא מטפס ל-7,032 ₪, והקבועה לא זזה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "משכנתא היא כמעט תמיד כמה הלוואות קטנות יותר, שנקראות מסלולים.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "המלצה או הסבר כללי, לא נתון."
+  },
+  {
+   "text": "ריבית ממוצעת, נובמבר 2026",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "Funder, לפי לוחות בנק ישראל",
+     "url": "https://www.funder.co.il/article/217706",
+     "published": "2026-12-13",
+     "quote": "במסלול הקבוע הלא צמוד עלתה הריבית מ-4.72% ל-4.78% בתוך חודש."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20053324",
+     "published": "2026-12-17",
+     "quote": "ובמסלול קבוע לא צמוד על 4.78%."
+    },
+    {
+     "name": "Funder, לפי לוחות בנק ישראל",
+     "url": "https://www.funder.co.il/article/217706",
+     "published": "2026-12-13",
+     "quote": "במסלולים צמודי המדד ירדה הריבית הממוצעת מ-3.36% ל-3.32%, לפני ההצמדה."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20053324",
+     "published": "2026-12-17",
+     "quote": "בכלל המסלולים הצמודים, קבועים ומשתנים, הממוצע היה 3.32%, ובכלל המסלולים הלא צמודים 4.53%."
+    }
+   ]
+  },
+  {
+   "text": "4.78%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "Funder, לפי לוחות בנק ישראל",
+     "url": "https://www.funder.co.il/article/217706",
+     "published": "2026-12-13",
+     "quote": "במסלול הקבוע הלא צמוד עלתה הריבית מ-4.72% ל-4.78% בתוך חודש."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20053324",
+     "published": "2026-12-17",
+     "quote": "ובמסלול קבוע לא צמוד על 4.78%."
+    }
+   ]
+  },
+  {
+   "text": "הפריים עצמו: 4.75%",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "3.32% (כל המסלולים הצמודים)",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "Funder, לפי לוחות בנק ישראל",
+     "url": "https://www.funder.co.il/article/217706",
+     "published": "2026-12-13",
+     "quote": "במסלולים צמודי המדד ירדה הריבית הממוצעת מ-3.36% ל-3.32%, לפני ההצמדה."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20053324",
+     "published": "2026-12-17",
+     "quote": "בכלל המסלולים הצמודים, קבועים ומשתנים, הממוצע היה 3.32%, ובכלל המסלולים הלא צמודים 4.53%."
+    }
+   ]
+  },
+  {
+   "text": "הממוצעים: נתוני בנק ישראל לנובמבר 2026, פורסמו ב-13.12.2026.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "Funder, לפי לוחות בנק ישראל",
+     "url": "https://www.funder.co.il/article/217706",
+     "published": "2026-12-13",
+     "quote": "במסלול הקבוע הלא צמוד עלתה הריבית מ-4.72% ל-4.78% בתוך חודש."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20053324",
+     "published": "2026-12-17",
+     "quote": "ובמסלול קבוע לא צמוד על 4.78%."
+    }
+   ]
+  },
+  {
+   "text": "הפריים: החלטת בנק ישראל מ-23.11.2026.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "הוועדה המוניטרית החליטה ב-23/11/2026 להותיר את הריבית ללא שינוי ברמה של 3.25%"
+    }
+   ]
+  },
+  {
+   "text": "ההחלטה הבאה ב-4.1.2027.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הודעת הריבית",
+     "url": "https://boi.org.il/publications/pressreleases/23-11-26/",
+     "published": "2026-11-23",
+     "quote": "החלטת המדיניות המוניטרית הבאה תתפרסם ביום שני, ה-04.01.2027."
+    }
+   ]
+  },
+  {
+   "text": "משכנתא של 1,200,000 ₪ ל-30 שנה, לפי הריביות שבטבלה למעלה ופריים בלי מרווח.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "הפריים עולה ב-1",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "הפריים עולה ב-2",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "אחרי 5 שנים של אינפלציה 3%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "100% קבועה לא צמודה",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,281 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,271 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,642 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "7,032 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "5,937 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,184 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,444 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,216 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "בין א ל-ב יש הפרש של 10 ₪ בחודש הראשון.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "אחרי עלייה של שתי נקודות ההפרש הוא 751 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "אם שניהם קורים יחד, ההחזר מגיע ל-6,724 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "על כל 400,000 ₪ בפריים ל-30 שנה, ההחזר הוא 2,087 ₪ היום, 2,334 ₪ אם הפריים מגיע ל-5.75%, ו-2,594 ₪ ב-6.75%.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כלומר כ-250 ₪ בחודש לכל נקודה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "הנה 400,000 ₪ במסלול צמוד בריבית 3.32% ל-30 שנה, אחרי חמש שנים של תשלומים:",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "החזר אחרי 5 שנים",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "יתרת הקרן אחרי 5 שנים",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "0%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "1,756 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כ-357,700 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "1.4%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "1,883 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כ-383,400 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "3%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "2,036 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כ-414,600 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "בשורה האחרונה שילמתם חמש שנים, ואתם חייבים יותר ממה שלקחתם.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "נקודת האיזון פשוטה לחישוב: הפער בין 4.78% ל-3.32% שווה לאינפלציה של כ-1.4% בשנה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "בנובמבר 2026 המדד השנתי עמד בדיוק על 1.4%.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "דבר",
+     "url": "https://www.davar1.co.il/712854/",
+     "published": "2026-12-15",
+     "quote": "בשנים עשר החודשים האחרונים (נובמבר 2026 לעומת נובמבר 2025) עלה מדד המחירים לצרכן ב-1.4%."
+    },
+    {
+     "name": "Funder",
+     "url": "https://www.funder.co.il/article/218037",
+     "published": "2026-12-15",
+     "quote": "האינפלציה השנתית עומדת על 1.4%"
+    }
+   ]
+  },
+  {
+   "text": "לפי הוראה 329 של בנק ישראל, עד 66.66% מהמשכנתא יכולים להיות בריבית משתנה.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329, סעיף 7",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היחס בין חלק ההלוואה לדיור בריבית משתנה, לבין סך ההלוואה, אינו עולה על 66.66%"
+    }
+   ]
+  },
+  {
+   "text": "המגבלה הנפרדת על פריים בוטלה בדצמבר 2020, ולכן אפשר להגיע עד שני שלישים פריים.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, חוזר 2647",
+     "url": "https://www.boi.org.il/media/medasuqv/h2647.pdf",
+     "published": "2020-12-27",
+     "quote": "התיקון להוראה מבטל את מגבלת ריבית הפריים"
+    },
+    {
+     "name": "בנק ישראל, הוראה 329, סעיף 7",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היחס בין חלק ההלוואה לדיור בריבית משתנה, לבין סך ההלוואה, אינו עולה על 66.66%"
+    }
+   ]
+  },
+  {
+   "text": "מקורות: בנק ישראל, הוראה 329, סעיף 7; חוזר 2647 מ-27.12.2020.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329, סעיף 7",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היחס בין חלק ההלוואה לדיור בריבית משתנה, לבין סך ההלוואה, אינו עולה על 66.66%"
+    },
+    {
+     "name": "בנק ישראל, חוזר 2647",
+     "url": "https://www.boi.org.il/media/medasuqv/h2647.pdf",
+     "published": "2020-12-27",
+     "quote": "התיקון להוראה מבטל את מגבלת ריבית הפריים"
+    }
+   ]
+  },
+  {
+   "text": "קובעים את ההחזר הגבוה ביותר שאתם מחזיקים, ולא את ההחזר הנוח.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "המלצה או הסבר כללי, לא נתון."
+  },
+  {
+   "text": "אם אחרי עלייה של 2 בפריים אתם מעל המספר הזה, מקטינים את הפריים.",
+   "kind": "advice",
+   "verdict": "verified",
+   "note": "המלצה או הסבר כללי, לא נתון."
+  }
+ ],
+ "removed": [
+  {
+   "text": "וזה לא תחליף ליועץ ביטוח מורשה",
+   "verdict": "unsupported",
+   "why": "ניסוח שלא משתמשים בו באתר."
+  }
+ ]
+}

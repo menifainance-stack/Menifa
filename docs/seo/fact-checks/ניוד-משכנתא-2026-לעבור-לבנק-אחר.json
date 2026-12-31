@@ -1,0 +1,336 @@
+{
+ "article": "blog/ניוד-משכנתא-2026-לעבור-לבנק-אחר.html",
+ "checked": "2026-12-28",
+ "claims": [
+  {
+   "text": "ניוד משכנתא לבנק אחר: מה עולה המעבר, דוגמה על 800,000 ₪ שמראה מתי הוא מכסה את עצמו, ומה הבנק החדש חייב לעשות במקומכם.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ב1",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי החדש יציע ללווה להודיע באמצעותו לתאגיד הבנקאי המקורי על כוונתו לבצע פירעון מוקדם."
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא הגרסה שמופיעה באתר בנק ישראל בבדיקה מ-28.12.2026."
+  },
+  {
+   "text": "עמלת פירעון מוקדם בבנק הישן, אם יש, פתיחת תיק של 0.25% עד 360 ₪, ושמאות של 350 עד 950 ₪ בדרך כלל.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "0.25% מסכום ההלוואה"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "הבנק חייב למסור לכם את היתרות והעמלות עד שלושה ימי עסקים, ולהעביר את מכתב הכוונות ישירות לבנק החדש.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ב(ה)",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "עד שלושה ימי עסקים ממועד הודעתו של הלווה"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ב1",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "יעביר את מכתב הכוונות ומסמכים נוספים הנדרשים ממנו"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ג",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "לאחר ביצוע פירעון מלא של ההלוואה, ימסור התאגיד הבנקאי ללווה, תוך חמישה ימי עסקים, אישור סילוק"
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא הגרסה שמופיעה באתר בנק ישראל בבדיקה מ-28.12.2026."
+  },
+  {
+   "text": "אפשרי, אבל אז שני בנקים רשומים על אותה דירה, ודרושה הסכמה של הבנק הראשון.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 19א",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "אישור כאמור יימסר ללווה תוך שבעה ימים"
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא הגרסה שמופיעה באתר בנק ישראל בבדיקה מ-28.12.2026."
+  },
+  {
+   "text": "מעבר לעמלת הפירעון המוקדם, העלויות הרגילות נמוכות: פתיחת תיק עד 360 ₪ ושמאות של 350 עד 950 ₪ בדרך כלל.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "0.25% מסכום ההלוואה"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "לפי הוראה 451, הבנק החדש יציע להודיע במקומכם לבנק הישן שאתם מתכוונים לפרוע.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ב1",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי החדש יציע ללווה להודיע באמצעותו לתאגיד הבנקאי המקורי על כוונתו לבצע פירעון מוקדם."
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא הגרסה שמופיעה באתר בנק ישראל בבדיקה מ-28.12.2026."
+  },
+  {
+   "text": "מקור: בנק ישראל, הוראה 451, סעיף 15ב1.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 15ב1",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "התאגיד הבנקאי החדש יציע ללווה להודיע באמצעותו לתאגיד הבנקאי המקורי על כוונתו לבצע פירעון מוקדם."
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא הגרסה שמופיעה באתר בנק ישראל בבדיקה מ-28.12.2026."
+  },
+  {
+   "text": "0.25%, עד 360 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "0.25% מסכום ההלוואה"
+    }
+   ]
+  },
+  {
+   "text": "350 עד 950 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "לרוב נדרשת רק במעבר בנק",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    },
+    {
+     "name": "תעריפון עמלות למשכנתאות, הבנק הבינלאומי",
+     "url": "https://www.fibi.co.il/media/xp3jynrd/עמלות-למשכנתאות.pdf",
+     "published": null,
+     "quote": "שווי הנכס עד 450,000 ש\"ח 380.0 + מע\"מ"
+    }
+   ]
+  },
+  {
+   "text": "דוגמה על 800,000 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "יתרה של 800,000 ₪, נשארו 15 שנה, ריבית של 5%.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "ההחזר היום הוא 6,326 ₪:",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "הבנק הנוכחי: 4.8%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,243 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "83 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כ-14,900 ₪",
+   "kind": "tamir",
+   "verdict": "verified",
+   "note": "מחיר מאושר, כולל מע\"מ: אישור תמיר 22.12.2026."
+  },
+  {
+   "text": "בנק אחר: 4.6%",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "6,161 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "165 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "כ-29,800 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "ההפרש בין שתי ההצעות הוא כ-14,800 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "עלויות המעבר, בלי עמלת הפירעון, הן פחות מ-1,500 ₪, ולכן כאן שווה לעבור.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "חישוב לוח שפיצר ב-Python לפי הנתונים שמוצגים בדף. להמחשה בלבד."
+  },
+  {
+   "text": "בנובמבר 2026 כ-89% ממחזורי המשכנתא נעשו בתוך אותו בנק.",
+   "kind": "market",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "גלובס",
+     "url": "https://www.globes.co.il/news/article.aspx?did=1001568345",
+     "published": "2026-12-21",
+     "quote": "מנתוני בנק ישראל עולה כי בנובמבר כ-89% מהמיחזורים היו פנימיים"
+    },
+    {
+     "name": "ice",
+     "url": "https://www.ice.co.il/realestate/news/article/1142349",
+     "published": "2026-12-25",
+     "quote": "82% מסכום המחזורים בעשרת החודשים הראשונים של השנה, 36.2 מיליארד שקל, בוצעו בתוך אותו בנק"
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "text": "סה\"כ עלות ניוד טיפוסית: 3,500–8,000 ₪",
+   "verdict": "unsupported",
+   "why": "לא נמצא מקור. פתיחת תיק ושמאות נמוכות בהרבה."
+  },
+  {
+   "text": "שמאות נכס: 1,200–2,500 ₪",
+   "verdict": "contradicted",
+   "why": "350 עד 950 ₪ בדרך כלל."
+  },
+  {
+   "text": "מסלול קבועה לא צמודה יכול להיות בעמלה אפסית, בעוד מסלול צמוד יכול לגרור עמלה גבוהה",
+   "verdict": "unsupported",
+   "why": "העמלה תלויה בפער הריביות ולא בהצמדה."
+  },
+  {
+   "text": "אחרי שיחות עם מאות לקוחות",
+   "verdict": "unsupported",
+   "why": "מספר לקוחות ללא תיעוד."
+  },
+  {
+   "text": "ציטוט של תמיר על לקוח עם 4.6%",
+   "verdict": "unsupported",
+   "why": "אין תיעוד למקרה."
+  },
+  {
+   "text": "נקודת איזון 32 חודשים",
+   "verdict": "unsupported",
+   "why": "נשענה על עלות מעבר ללא מקור."
+  }
+ ]
+}
