@@ -461,6 +461,24 @@
     if (/; wv\)/.test(ua) || brands.some(function (b) { return /WebView/i.test(b.brand); }) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua))) return 'אפליקציה לא מזוהה';
     return 'לא ידוע (כניסה ישירה)';
   }
+  /* Every WhatsApp link to Tamir carries the visitor's origin. Runs on document, after the link's own handlers
+     rebuilt their message, so the text is final. Campaign tags already in the message win. A bare click id says
+     nothing to a reader, so it is replaced by the readable origin. Unknown origin: no line, the visitor sees this text. */
+  function addWaOrigin(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/' + CONFIG.whatsapp + '"]');
+    if (!a) return;
+    try {
+      var u = new URL(a.href), text = (u.searchParams.get('text') || '').replace(/\n?מקור: (gclid|fbclid):\S*$/, '');
+      if (/(^|\n)מקור: /.test(text)) return;
+      var att = {}; try { att = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'); } catch (er) {}
+      var tag = function (k) { var v = String(att[k] || ''); return /@|(\+972|0)5\d/.test(v) ? '' : v.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32); };
+      var origin = ['utm_source', 'utm_medium', 'utm_campaign'].map(tag).filter(Boolean).join('/') || leadOrigin(att);
+      if (/^לא ידוע|לא מזוהה$/.test(origin)) return;
+      a.href = waLink((text || 'שלום תמיר, אשמח לתאם שיחת ייעוץ') + '\nמקור: ' + origin);
+    } catch (er) {}
+  }
+  document.addEventListener('click', addWaOrigin);
+  document.addEventListener('auxclick', addWaOrigin);
   // remember campaign attribution for the whole visit (first landing page)
   try { var qp = new URLSearchParams(location.search), att0 = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'), got = false;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (k) { if (qp.get(k)) { att0[k] = qp.get(k); got = true; } });
