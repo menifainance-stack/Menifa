@@ -6,7 +6,7 @@
    "value": "4.75",
    "published": "2026-11-23",
    "next": "2027-01-04",
-   "source": "https://www.boi.org.il/PublicApi/GetInterest",
+   "source": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/MNT_RIB_BOI_D?format=csv&lastNObservations=1",
    "places": [
     [
      "ribit-prime-hayom.html",
