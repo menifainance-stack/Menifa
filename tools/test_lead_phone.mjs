@@ -26,13 +26,13 @@ for (const url of ['/lp/mihzur/', '/contact.html']) {
         sent.push(new URLSearchParams(r.request().postData() || ''));
         return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: 'Accepted' });
       }
-      if (u.hostname !== 'menifa.test') return r.abort();
+      if (u.hostname !== 'menifa.org') return r.abort();
       let f = path.join(root, decodeURIComponent(u.pathname));
       if (f.endsWith('/')) f += 'index.html';
       if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
       return r.fulfill({ status: 200, contentType: types[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
     });
-    await page.goto('http://menifa.test' + url, { waitUntil: 'domcontentloaded' });
+    await page.goto('https://menifa.org' + url, { waitUntil: 'domcontentloaded' });
     await page.evaluate((v) => {
       const f = document.querySelector('form[data-lead]');
       f.querySelector('[name=name]').value = 'בדיקה';
