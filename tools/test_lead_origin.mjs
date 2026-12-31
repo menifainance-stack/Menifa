@@ -45,7 +45,7 @@ for (const [name, page, query, referer, userAgent, webview, expected, utm] of ca
   await p.goto('https://menifa.org' + page + query, { waitUntil: 'domcontentloaded' });
   await p.evaluate(() => {
     const f = document.querySelector('form[data-lead]');
-    f.querySelector('[name=name]').value = 'בדיקה'; f.querySelector('[name=phone]').value = '0501234567'; f.querySelector('[name=consent]').checked = true;
+    f.querySelector('[name=name]').value = 'בדיקה'; f.querySelector('[name=phone]').value = '0527318846'; f.querySelector('[name=consent]').checked = true;
     f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
   });
   await p.waitForFunction(() => document.querySelector('.form-ok.show'), null, { timeout: 5000 });

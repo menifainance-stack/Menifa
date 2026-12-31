@@ -133,6 +133,10 @@
   function isPreviewHost() {
     return /\.vercel\.app$/i.test(location.hostname);
   }
+  /* Leads are sent only from the live domain. Previews and local copies must never create a real lead. */
+  function isLiveHost() {
+    return /(^|\.)menifa\.org$/i.test(location.hostname);
+  }
   function gaOff() {
     if (window.MENIFA_GA_OFF) return true;
     var meta = document.querySelector('meta[name="menifa-ga"]');
@@ -856,7 +860,7 @@
           ok.focus();
         }
       };
-      if (CONFIG.leadWebhook) {
+      if (CONFIG.leadWebhook && isLiveHost()) {
         // form-urlencoded + cors, so a non-2xx Make response is visible. keepalive survives page navigation.
         var body = new URLSearchParams();
         Object.keys(data).forEach(function (k) { var v = data[k]; body.append(k, Array.isArray(v) ? v.join(' | ') : (v === true ? 'כן' : v === false ? 'לא' : String(v == null ? '' : v))); });
@@ -874,7 +878,10 @@
               if (!isCampaignLead(data.source) && !form.hasAttribute('data-no-todah')) location.assign('/todah.html?f=' + encodeURIComponent(String(data.source || '').slice(0, 40)));
             } else finish(false);
           }, function () { if (!done) { done = true; clearTimeout(t); finish(false); } });
-      } else finish(false);
+      } else {
+        finish(false);
+        if (ok && !isLiveHost()) $('[data-f=okmsg]', ok).textContent = 'זו תצוגה מקדימה של האתר, ולכן הפרטים לא נשלחו.';
+      }
     });
   });
 
@@ -979,9 +986,9 @@
 
   /* ===== palette switcher (preview) ===== */
   (function () {
-    var KEY = 'menifa-palette', valid = ['privatebank', 'maison', 'atelier', 'emerald', 'navy', 'onyx', 'bordeaux', 'petrol', 'sapphire', 'ivory', 'white', 'royal', 'sand'], light = ['ivory', 'white', 'royal', 'sand', 'atelier'], sig = ['privatebank', 'maison', 'atelier'];
+    var KEY = 'menifa-palette', valid = ['goldday', 'privatebank', 'maison', 'atelier', 'emerald', 'navy', 'onyx', 'bordeaux', 'petrol', 'sapphire', 'ivory', 'white', 'royal', 'sand'], light = ['goldday', 'ivory', 'white', 'royal', 'sand', 'atelier'], sig = ['privatebank', 'maison', 'atelier'];
     var fromHash = (location.hash || '').replace('#palette-', '');
-    var cur = 'privatebank'; // נבחר סופית: Private Bank
+    var cur = root.getAttribute('data-palette') === 'goldday' ? 'goldday' : 'privatebank';
     var apply = function (k) { root.classList.toggle('light', light.indexOf(k) > -1); if (k === 'emerald') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', k); $$('[data-pal]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pal') === k)); }); };
     apply(cur);
     var FXKEY = 'menifa-fx';
@@ -997,7 +1004,7 @@
   /* ===== refined effects: reveal, count-up, fan tilt ===== */
   (function () {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var targets = $$('.sec-head, .card, .svc, .panel, .prose > h2');
+    var targets = $$('.sec-head, .card, .svc, .panel, .prose > h2, .rv');
     targets.forEach(function (el) { el.classList.add('rv'); });
     if (!('IntersectionObserver' in window) || reduce) { targets.forEach(function (el) { el.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
