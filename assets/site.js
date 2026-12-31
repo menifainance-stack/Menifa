@@ -38,7 +38,11 @@
   }
   $$('.nav-dd').forEach(function (dd) {
     var b = $('button', dd);
-    b.addEventListener('click', function (e) { e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      $$('.nav-dd.open').forEach(function (d) { if (d !== dd) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });
+      var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
     document.addEventListener('click', function () { dd.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
   });
   document.addEventListener('keydown', function (e) {
