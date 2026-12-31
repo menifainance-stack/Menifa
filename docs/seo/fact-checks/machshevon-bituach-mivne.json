@@ -1,0 +1,32 @@
+{
+ "article": "machshevon-bituach-mivne.html",
+ "checked": "2026-12-30",
+ "claims": [
+  {
+   "text": "לביטוח מבנה של מיליון ₪, בדירת ביניים בבניין בן 20 שנה, נמצאו 14 פוליסות.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר, על בסיס מחשבון רשות שוק ההון (הדף עודכן 25.12.2026, המחירים מ-4.12.2026)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "verdict": "verified",
+   "text": "ההפרש בין הזולה ליקרה הוא 996 ₪ בשנה על אותה דירה; 107, 126 ו-190 ₪ לחודש בערך.",
+   "note": "2,277 פחות 1,281; כל מחיר שנתי חלקי 12."
+  }
+ ],
+ "removed": []
+}

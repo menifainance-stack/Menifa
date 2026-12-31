@@ -441,6 +441,30 @@
     return zone.tagName.toLowerCase();
   }
   function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  /* Readable origin of a lead, shown to Tamir in the existing `referrer` field.
+     Order: Google ad click, referring site, the app whose built-in browser opened the page, fbclid, unnamed in-app browser.
+     fbclid is also added to organic links, so on its own it never means "ad". */
+  function leadOrigin(att) {
+    var host = att.referrer && att.referrer !== 'direct' ? String(att.referrer).toLowerCase() : '';
+    var ua = navigator.userAgent || '';
+    if (att.gclid || att.gbraid || att.wbraid) return 'גוגל, מודעה';
+    var known = [
+      [/(^|\.)instagram\.com$/, 'אינסטגרם'], [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, 'פייסבוק'], [/(^|\.)tiktok\.com$/, 'טיקטוק'],
+      [/(^|\.)(youtube\.com|youtu\.be)$/, 'יוטיוב'], [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'לינקדאין'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'וואטסאפ'],
+      [/^mail\.google\.com$/, 'מייל'], [/^gemini\.google\.com$/, 'Gemini'],
+      [/^((www|m)\.)?google(\.[a-z]{2,3}){1,2}$|^com\.google\.android\.googlequicksearchbox$/, 'גוגל, חיפוש'],
+      [/(^|\.)bing\.com$/, 'בינג, חיפוש'], [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, 'ChatGPT'], [/(^|\.)perplexity\.ai$/, 'Perplexity'], [/(^|\.)claude\.ai$/, 'Claude']
+    ];
+    for (var i = 0; host && i < known.length; i++) if (known[i][0].test(host)) return known[i][1];
+    if (host && !/(^|\.)menifa\.org$/.test(host)) return 'אתר אחר: ' + host;
+    var apps = [[/Instagram/i, 'אינסטגרם'], [/FBAN|FBAV|FB_IAB/, 'פייסבוק'], [/musical_ly|BytedanceWebview|TikTok/i, 'טיקטוק'], [/LinkedInApp/i, 'לינקדאין'], [/WhatsApp/i, 'וואטסאפ'], [/Telegram/i, 'טלגרם']];
+    for (var j = 0; j < apps.length; j++) if (apps[j][0].test(ua)) return apps[j][1] + ' (מתוך האפליקציה)';
+    if (att.fbclid) return 'פייסבוק או אינסטגרם';
+    // Some apps fake the user agent, but the browser brand list still says WebView.
+    var brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    if (/; wv\)/.test(ua) || brands.some(function (b) { return /WebView/i.test(b.brand); }) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua))) return 'אפליקציה לא מזוהה';
+    return 'לא ידוע (כניסה ישירה)';
+  }
   // remember campaign attribution for the whole visit (first landing page)
   try { var qp = new URLSearchParams(location.search), att0 = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'), got = false;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (k) { if (qp.get(k)) { att0[k] = qp.get(k); got = true; } });
@@ -779,6 +803,12 @@
   });
 
   /* ===== lead forms ===== */
+  // An Israeli mobile, local or +972. Seven identical digits (050-0000000) or 1234567 are filler, not a phone:
+  // stopping them here keeps them out of the leads sheet and out of Meta's Lead event.
+  function isRealMobile(raw) {
+    var d = String(raw || '').replace(/\D/g, '').replace(/^(00)?972/, '').replace(/^0/, '');
+    return /^5\d{8}$/.test(d) && !/(\d)\1{6}$/.test(d) && !/1234567$/.test(d);
+  }
   $$('form[data-lead]').forEach(function (form) {
     var err = $('.form-err', form), ok = form.parentNode.querySelector('.form-ok');
     var leadKey = form.getAttribute('data-lead') || '';
@@ -800,7 +830,7 @@
       $$('input, select, textarea', form).forEach(function (el) { if (!el.name) return; if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; return; } data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
       $$('fieldset[data-q]', form).forEach(function (fs) { var c = $('input:checked', fs); if (c) extra.push($('legend', fs).textContent.trim() + ' ' + c.value); });
       if (!data.name || data.name.length < 2) { err.textContent = 'נא למלא שם מלא.'; $('[name=name]', form).focus(); return; }
-      if (!/^0?5\d[-\s]?\d{3}[-\s]?\d{4}$/.test((data.phone || '').replace(/\s/g, '')) && !/^\+?972/.test(data.phone || '')) { err.textContent = 'נא למלא מספר נייד תקין, לדוגמה 050-1234567.'; $('[name=phone]', form).focus(); return; }
+      if (!isRealMobile(data.phone)) { err.textContent = 'נא למלא מספר נייד תקין, 10 ספרות שמתחילות ב-05.'; $('[name=phone]', form).focus(); return; }
       if (!data.consent) { err.textContent = 'כדי שתמיר יוכל לחזור אליכם יש לאשר את מדיניות הפרטיות.'; $('[name=consent]', form).focus(); return; }
       err.textContent = '';
       var calcBox = form.getAttribute('data-calc-note') && document.getElementById(form.getAttribute('data-calc-note'));
@@ -811,6 +841,7 @@
       data.event_id = ids.event_id || '';
       var att = {}; try { att = JSON.parse(sessionStorage.getItem('menifa-att') || '{}'); } catch (er) {}
       Object.keys(att).forEach(function (k) { data[k] = att[k]; });
+      data.referrer = leadOrigin(att);
       data.fbp = ids.fbp || '';
       data.fbc = ids.fbc || '';
       data.ua = navigator.userAgent;

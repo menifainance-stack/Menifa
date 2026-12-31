@@ -1,0 +1,26 @@
+{
+ "article": "calculators.html",
+ "checked": "2026-12-30",
+ "claims": [
+  {
+   "kind": "calculation",
+   "verdict": "verified",
+   "text": "טבלאות ההחזר, 1,259 ₪ בחודש, כ-306,000 ₪ ריבית וכ-300 ₪ לכל חצי אחוז.",
+   "note": "לוח שפיצר, ריבית קבועה בלי הצמדה, חושב ב-Python. 6,326 פחות 5,067; 360×5,067 פחות 240×6,326; 5,368 פחות 5,067."
+  },
+  {
+   "kind": "regulation",
+   "verdict": "verified",
+   "text": "מדרגות מס רכישה לדירה יחידה ולדירה נוספת, 16.1.2024 עד 15.1.2028.",
+   "sources": [
+    {
+     "name": "רשות המסים, דע זכויותיך במקרקעין 2026",
+     "url": "https://www.gov.il/BlobFolder/generalpage/guide-for-seller-right-in-land/he/Guides_knowrightinland_2026.pdf",
+     "published": "2026",
+     "quote": "מיום 16.1.2024 ועד 15.01.2028: 1,978,745; 2,347,040; 6,055,070; 20,183,565"
+    }
+   ]
+  }
+ ],
+ "removed": []
+}

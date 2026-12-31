@@ -1,0 +1,198 @@
+{
+ "article": "mashkanta-dira-rishona.html",
+ "checked": "2026-12-29",
+ "claims": [
+  {
+   "text": "מימון עד 75% לדירה יחידה",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "המהווים דירה יחידה - .75%"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "מימון של עד 75% משווי הדירה, כלומר הון עצמי של 25% לפחות."
+    }
+   ]
+  },
+  {
+   "text": "מדרגות מס רכישה לדירה יחידה, מוקפאות עד ינואר 2028",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "עד 1,978,745 ₪ | 0%; עד 2,347,040 ₪ | 3.5%; עד 6,055,070 ₪ | 5%"
+    },
+    {
+     "name": "אפשטיין רואי חשבון",
+     "url": "https://www.epcpa.co.il/%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99%D7%9D/purchase-tax-additional-apartment-extended-10-2-2027",
+     "published": "2026-11-01",
+     "quote": "מוקפאים עד 15.1.2028: פטור עד 1,978,745 ₪, 3.5% עד 2,347,040 ₪, 5% עד 6,055,070 ₪"
+    }
+   ],
+   "note": "הציטוטים כאן הם תמצית של טבלת המדרגות בשני המקורות, לא משפט רצוף."
+  },
+  {
+   "text": "שכר טרחת עורך דין כ-0.5% ומע\"מ; תיווך עד 2% ומע\"מ",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "שכר טרחת עורך דין בסביבות חצי אחוז ממחיר הדירה בתוספת מע״מ בשיעור 18%"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "דמי תיווך של עד 2% בתוספת מע״מ כשיש מתווך"
+    }
+   ],
+   "note": "מקור אחד. בדף כתוב \"הערכה\" עם שם המקור."
+  },
+  {
+   "text": "שמאי 350 עד 950 ₪, פתיחת תיק עד 360 ₪, יחד עד 1,310 ₪",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "0.25% מסכום ההלוואה ועד תקרה של 360 שקל."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "מגולגלת עליכם: 350 עד 950 שקל."
+    }
+   ]
+  },
+  {
+   "text": "המימון לפי הנמוך מבין המחיר להערכת השמאי",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "השווי לצורך החישוב הוא הנמוך מבין מחיר העסקה לבין הערכת השמאי"
+    },
+    {
+     "name": "בנק ישראל, הבהרות להוראה 329, שאלה 2.17",
+     "url": "https://www.boi.org.il/media/emunmobp/202601.pdf",
+     "published": "2026-02-08",
+     "quote": "הערכת השמאי עשויה לשמש תקרה (אם היא נמוכה מעלות הרכישה)."
+    }
+   ]
+  },
+  {
+   "text": "עזרה בהון עצמי רק מקרוב מדרגה ראשונה; אין הלוואה נוספת מהבנק להון עצמי",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הבהרות, שאלה 2.7",
+     "url": "https://www.boi.org.il/media/emunmobp/202601.pdf",
+     "published": "2026-02-08",
+     "quote": "אין מניעה שהלווה יקבל עזרה בהון עצמי מצד ג' ובלבד שהוא קרוב משפחה מדרגה ראשונה."
+    },
+    {
+     "name": "בנק ישראל, הבהרות, שאלה 2.6",
+     "url": "https://www.boi.org.il/media/emunmobp/202601.pdf",
+     "published": "2026-02-08",
+     "quote": "תאגיד בנקאי אינו רשאי להעמיד הלוואה נוספת ללווה"
+    }
+   ]
+  },
+  {
+   "text": "מכתב מתנה, תלושים ותדפיסי עובר ושב",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "הבנק דורש מכתב מתנה חתום שבו נכתב שהכסף ניתן במתנה"
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038026",
+     "published": "2026-08-06",
+     "quote": "שכיר מציג תלושים אחרונים ותדפיסי עובר ושב"
+    }
+   ]
+  },
+  {
+   "text": "יחס החזר עד 50%, התחייבויות מעל 18 חודשים",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 329",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "בשיעור החזר מהכנסה העולה על .50%"
+    },
+    {
+     "name": "בנק ישראל, הוראה 329",
+     "url": "https://www.boi.org.il/media/ez4npagt/329.pdf",
+     "published": "2026-06-30",
+     "quote": "היא הוצאה שמקורה בהתחייבות של הלווה שיתרת תקופתה עולה על 18 חודשים."
+    }
+   ],
+   "note": "\"רוב הבנקים עוצרים סביב 40%\": ביזפורטל 6.8.2026."
+  },
+  {
+   "text": "אישור עקרוני: 5 ימי עסקים, 24 ימים, בלי עלות",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "בנק ישראל, הוראה 451",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "יודיע לו התאגיד הבנקאי בכתב, האם נענה לבקשה או לא נענה לבקשה, תוך 5 ימי עסקים מיום הגשתה"
+    },
+    {
+     "name": "בנק ישראל, הוראה 451",
+     "url": "https://www.boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "זאת בשלב בו לא מושתות על מבקש ההלוואה עלויות כלשהן."
+    }
+   ]
+  },
+  {
+   "text": "טבלאות ההחזר, הריבית, המס והדוגמאות",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "שפיצר ב-Python, 29.12.2026, ריבית 4.42% (ממוצע משוקלל נובמבר 2026, בנק ישראל, 13.12.2026). מס ב-2.5 מיליון: 368,295×3.5% + 152,960×5% = 20,538. הלוואת רכב: 600 ÷ (7,529/1,500,000) ≈ 119,500."
+  }
+ ],
+ "removed": [
+  {
+   "text": "ראה מהצד השני של הדלפק זוגות שנכנסו להתחייבות ובחודש הראשון כבר נחנקו",
+   "verdict": "unsupported",
+   "why": "אין תיעוד."
+  },
+  {
+   "text": "מס רכישה 8% עד סוף 2026",
+   "verdict": "stale",
+   "why": "הוארך עד 10.2.2027, ונוגע לדירה נוספת ולא לדירה ראשונה."
+  }
+ ]
+}

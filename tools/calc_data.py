@@ -16,6 +16,7 @@ is something to update or something that could not be checked.
 
 import argparse
 import calendar
+import csv
 import datetime
 import io
 import json
@@ -29,7 +30,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "calc_data.json")
 MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי",
           "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
-BOI_RATE = "https://www.boi.org.il/PublicApi/GetInterest"
+# the daily series moves on the day a decision takes effect, the site figure on the day it is announced
+BOI_RATE_DAILY = ("https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0/"
+                  "MNT_RIB_BOI_D?startPeriod=%s&format=csv")
+BOI_RATE_SITE = "https://www.boi.org.il/PublicApi/GetInterest"
 BOI_BOOK = "https://www.boi.org.il/boi_files/Pikuah/dy%02d%02d%02d.xlsx"
 CBS = ("https://api.cbs.gov.il/index/data/price?id=%d&format=json&download=false"
        "&startPeriod=12-%d&endPeriod=12-%d&PageSize=100")
@@ -74,8 +78,24 @@ def cbs_months(series, today):
     return {(m["year"], m["month"]): m["percentYear"] for m in data["month"][0]["date"]}
 
 
+class SourcesDisagree(Exception):
+    pass
+
+
 def live_prime(today):
-    return {"prime": "%.2f" % (json.loads(fetch(BOI_RATE))["currentInterest"] + 1.5)}
+    start = today - datetime.timedelta(days=14)
+    rows = csv.DictReader(io.StringIO(fetch(BOI_RATE_DAILY % start).decode("utf-8-sig")))
+    rates = {row["TIME_PERIOD"]: float(row["OBS_VALUE"]) for row in rows
+             if row["OBS_VALUE"] and row["TIME_PERIOD"] <= today.isoformat()}
+    daily = rates[max(rates)]
+    site = json.loads(fetch(BOI_RATE_SITE))["currentInterest"]
+    if daily != site:
+        # 30.12.2026: the site showed 1.5 while the rate was 3.25
+        raise SourcesDisagree(
+            "prime: לא לעדכן לפני בדיקה. ריבית בנק ישראל בסדרה היומית %.2f, בכותרת האתר שלו %.2f. "
+            "או החלטה חדשה שעוד לא נכנסה לתוקף, או טעות באתר הבנק. "
+            "קובעת ההודעה לעיתונות: https://www.boi.org.il/publications/pressreleases/" % (daily, site))
+    return {"prime": "%.2f" % (daily + 1.5)}
 
 
 def live_inputs_index(today):
@@ -127,6 +147,9 @@ def check_live(values, today):
     for source in (live_prime, live_averages, live_inputs_index, live_cpi):
         try:
             official = source(today)
+        except SourcesDisagree as e:
+            problems.append(str(e))
+            continue
         except Exception as e:  # one source being down must not hide the others
             problems.append("%s: לא נבדק, המקור לא נקרא (%s: %s)" % (source.__name__, type(e).__name__, e))
             continue
