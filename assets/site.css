@@ -876,5 +876,6 @@ body{font-weight:400}
 .offer-buy{display:grid;gap:16px;justify-items:start}
 .offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:var(--muted)}
 .offer-price b{font-family:var(--f-display);font-size:clamp(2.6rem,4.6vw,3.6rem);line-height:1.1;font-weight:500;color:var(--gold-hi);white-space:nowrap}
+.offer-market{color:var(--ivory);max-width:36ch}
 .offer-note{font-size:.875rem;color:var(--muted-2)}
 @media (max-width:820px){.offer{grid-template-columns:minmax(0,1fr)}.offer-buy .btn{width:100%}}
