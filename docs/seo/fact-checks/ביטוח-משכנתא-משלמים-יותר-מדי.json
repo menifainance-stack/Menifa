@@ -1,33 +1,7 @@
 {
  "article": "blog/ביטוח-משכנתא-משלמים-יותר-מדי.html",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "claims": [
-  {
-   "text": "הבנקים דורשים ביטוח חיים וביטוח מבנה למשכנתא, אבל לא חובה לקנות אותם דרך הבנק.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
-    },
-    {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/guides/news/article/20038735",
-     "published": "2026-12-07",
-     "quote": "שני ביטוחים נדרשים כתנאי לקבלת משכנתא: ביטוח חיים על הלווים וביטוח מבנה על הנכס."
-    }
-   ],
-   "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026."
-  },
   {
    "text": "הבנקים דורשים ביטוח חיים, שפורע את יתרת המשכנתא אם הלווה נפטר, וביטוח מבנה, שמכסה נזקים פיזיים לנכס.",
    "kind": "regulation",
@@ -87,31 +61,6 @@
     }
    ],
    "still_valid": "נוסח 22 הוא הנוסח הנוכחי באתר בנק ישראל, נבדק 22.12.2026.",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
-   "text": "לפי בדיקות של ביזפורטל וסופרמרקר מ-2026, ההפרשים בין פוליסות מגיעים לאלפי שקלים לאורך ההלוואה.",
-   "kind": "practice",
-   "verdict": "verified",
-   "sources": [
-    {
-     "name": "סופרמרקר, TheMarker",
-     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/MortgageInsuranceThroughBankOrInsurer.aspx",
-     "published": "2026-10-25",
-     "quote": "ההפרשים בין הפוליסות מגיעים לאלפי שקלים."
-    },
-    {
-     "name": "ביזפורטל",
-     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
-     "published": "2026-08-09",
-     "quote": "95 שקל בחודש דרך סוכנות הבנק, מול 65 שקל אצל מבטח מתחרה"
-    }
-   ]
-  },
-  {
-   "text": "להמחשה: הפרש של 50 ₪ בחודש שווה 15,000 ₪ לאורך 25 שנה.",
-   "kind": "calculation",
-   "verdict": "verified",
    "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
   },
   {
@@ -312,37 +261,104 @@
    "note": "המלצה או הסבר, לא נתון."
   },
   {
-   "text": "כדי להבין את סדר הגודל, כך מצטבר הפרש חודשי קבוע לאורך 25 שנה (חישוב להמחשה, לא הצעת מחיר):",
-   "kind": "calculation",
-   "verdict": "verified",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
-   "text": "הפרש של 30 ₪ בחודש: 9,000 ₪",
-   "kind": "calculation",
-   "verdict": "verified",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
-   "text": "הפרש של 50 ₪ בחודש: 15,000 ₪",
-   "kind": "calculation",
-   "verdict": "verified",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
-   "text": "הפרש של 100 ₪ בחודש: 30,000 ₪",
-   "kind": "calculation",
-   "verdict": "verified",
-   "note": "חישוב שפיצר, הורץ ב-Python ב-22.12.2026: תשלום = קרן × ריבית חודשית ÷ (1 − (1 + ריבית חודשית)^−חודשים). בלי מרווח הבנק, אלא אם כתוב אחרת."
-  },
-  {
    "text": "קבלו לפחות 3 הצעות.",
    "kind": "advice",
    "verdict": "verified",
    "note": "המלצה או הסבר, לא נתון."
   },
   {
-   "text": "הבנק רשאי לדרוש ביטוח חיים וביטוח מבנה, אבל לא חייבים לקנות אותם דרכו.",
+   "text": "מחירים לביטוח חיים ולביטוח מבנה, מה משתנה ב-1.2.2027, ואיך מחליפים פוליסה בלי עמלה ובלי להישאר בלי כיסוי.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "פאנדר",
+     "url": "https://www.funder.co.il/article/212745",
+     "published": "2026-10-25",
+     "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+    },
+    {
+     "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
+     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
+     "published": "2023-07-19",
+     "quote": "הלקוח יכול לבטל את הפוליסה בכל עת ללא עמלה, אם יציג בפני התאגיד הבנקאי פוליסת ביטוח חילופית"
+    }
+   ],
+   "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+  },
+  {
+   "text": "לזוג בני 35 שלא מעשנים, עם משכנתא של מיליון ₪ ל-25 שנה: ביטוח חיים בערך 50 עד 70 ₪ בחודש בהתחלה, וביטוח מבנה 107 עד 190 ₪ בחודש.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (מחשבון רשות שוק ההון)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    }
+   ],
+   "note": "ביטוח מבנה: 1,281 ÷ 12 = 107, 2,277 ÷ 12 = 190. יחד: 50 + 107 = 157, 70 + 190 = 260."
+  },
+  {
+   "text": "יחד 157 עד 260 ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "ביטוח מבנה: 1,281 ÷ 12 = 107, 2,277 ÷ 12 = 190. יחד: 50 + 107 = 157, 70 + 190 = 260."
+  },
+  {
+   "text": "מ-1.2.2027 שיעור ההנחה בביטוח חיים למקרה מוות לא יוכל לקטון במשך עשר שנים לפחות.",
+   "kind": "regulation",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "פאנדר",
+     "url": "https://www.funder.co.il/article/212745",
+     "published": "2026-10-25",
+     "quote": "ההוראות החדשות מקבעות שיעור הנחה קבוע למשך מינימום של עשר שנים"
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HowToChooseMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "שיעור ההנחה שנקבע בפוליסה לא יקטן במשך עשר שנים לפחות."
+    }
+   ]
+  },
+  {
+   "text": "לזוג בני 35 שלא מעשנים, עם משכנתא של מיליון ₪ ל-25 שנה, שניהם יחד עולים בערך 157 עד 260 ₪ בחודש בהתחלה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (מחשבון רשות שוק ההון)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    }
+   ],
+   "note": "ביטוח מבנה: 1,281 ÷ 12 = 107, 2,277 ÷ 12 = 190. יחד: 50 + 107 = 157, 70 + 190 = 260."
+  },
+  {
+   "text": "הבנק רשאי לדרוש את הביטוחים, אבל אתם בוחרים באיזו חברה לקנות אותם, ואפשר להחליף פוליסה קיימת בלי עמלה.",
    "kind": "regulation",
    "verdict": "verified",
    "sources": [
@@ -353,20 +369,6 @@
      "quote": "תאגיד בנקאי רשאי לדרוש מהלווה לבטח את הנכס המשמש כערובה להלוואה, וכן לבצע ביטוח חיים"
     },
     {
-     "name": "בנק ישראל, הוראה 451, סעיף 11(ב)(1)",
-     "url": "https://boi.org.il/media/utld2tgp/451.pdf",
-     "published": "2023-07-19",
-     "quote": "התאגיד הבנקאי יודיע ללווה כי הוא רשאי לבצע את הביטוחים הנ\"ל במישרין"
-    }
-   ],
-   "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
-  },
-  {
-   "text": "אפשר להחליף גם פוליסה קיימת בלי עמלה, ואת הישנה מבטלים רק אחרי שהבנק אישר את החדשה.",
-   "kind": "regulation",
-   "verdict": "verified",
-   "sources": [
-    {
      "name": "בנק ישראל, הוראה 451, סעיף 11(ה)(3)",
      "url": "https://boi.org.il/media/utld2tgp/451.pdf",
      "published": "2023-07-19",
@@ -374,6 +376,171 @@
     }
    ],
    "still_valid": "גרסה 22 (19.7.2023) היא החדשה ביותר שנמצאה באתר בנק ישראל ב-24.12.2026."
+  },
+  {
+   "text": "הנה דוגמה למשכנתא של מיליון ₪ ל-25 שנה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (מחשבון רשות שוק ההון)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    }
+   ]
+  },
+  {
+   "text": "ביטוח החיים חושב לזוג בני 35 שלא מעשנים, וביטוח המבנה לדירה בקומת ביניים בבניין בן 20 שנה, בסכום ביטוח של מיליון ₪.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker (מחשבון רשות שוק ההון)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    }
+   ]
+  },
+  {
+   "text": "לכל 25 השנים",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "כותרת עמודה."
+  },
+  {
+   "text": "50 עד 70 ₪, אחרי הנחות",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+    }
+   ]
+  },
+  {
+   "text": "38,310 עד 52,010 ₪, במחירון",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    }
+   ],
+   "note": "הסכומים מופיעים בטבלת ההשוואה של סופרמרקר, נפתחה שוב ב-31.12.2026."
+  },
+  {
+   "text": "107 עד 190 ₪",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "ביטוח מבנה: 1,281 ÷ 12 = 107, 2,277 ÷ 12 = 190. יחד: 50 + 107 = 157, 70 + 190 = 260."
+  },
+  {
+   "text": "32,025 עד 56,925 ₪, אם המחיר לא משתנה",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "1,281 × 25 = 32,025. 2,277 × 25 = 56,925."
+  },
+  {
+   "text": "מקורות: ביטוח חיים, ביזפורטל, 9.8.2026 וסופרמרקר, 25.10.2026.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    },
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+    }
+   ]
+  },
+  {
+   "text": "ביטוח מבנה, סופרמרקר לפי מחשבון רשות שוק ההון, 4.12.2026.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker (מחשבון רשות שוק ההון)",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/HomeOwnersInsurance.aspx",
+     "published": "2026-12-04",
+     "quote": "התעריפים של 14 הפוליסות נעים בין 1,281 ₪ ל-2,277 ₪ בשנה, והחציון הוא 1,511 ₪."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/realestates/news/article/20038031",
+     "published": "2026-08-06",
+     "quote": "עולה כ-50 עד 100 שקל בחודש."
+    }
+   ]
+  },
+  {
+   "text": "בין הפוליסה הזולה ליקרה באותה דירה יש פער של 996 ₪ בשנה.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "2,277 − 1,281 = 996."
+  },
+  {
+   "text": "לאורך 25 שנה זה כ-24,900 ₪, ואין שם הצהרת בריאות שמקשה על המעבר.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "996 × 25 = 24,900, בהנחה שהמחירים לא משתנים. ביטוח מבנה הוא ביטוח רכוש ולא ביטוח חיים."
+  },
+  {
+   "text": "באותה השוואה, פוליסה שהתחילה ב-100 ₪ עלתה בסך הכול 45,110 ₪, ופוליסה שהתחילה ב-102 ₪ עלתה 38,310 ₪.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "סופרמרקר, TheMarker",
+     "url": "https://www.supermarker.themarker.com/MortgageLifeInsurance/WhatToCompareInMortgageLifeInsurance.aspx",
+     "published": "2026-10-25",
+     "quote": "הדרך הנכונה היא לחשב כמה תשלמו בסך הכול עד סוף המשכנתא, אחרי ההנחה."
+    },
+    {
+     "name": "ביזפורטל",
+     "url": "https://www.bizportal.co.il/Insurance/news/article/20038359",
+     "published": "2026-08-09",
+     "quote": "זוג בני 35 שלוקח משכנתא של מיליון שקל ל-25 שנה ישלם על ביטוח חיים כ-50 עד 70 שקל בחודש"
+    }
+   ],
+   "note": "הסכומים מופיעים בטבלת ההשוואה של סופרמרקר, נפתחה שוב ב-31.12.2026."
   }
  ],
  "removed": [
@@ -401,6 +568,11 @@
    "text": "החלפה לוקחת 2 עד 4 שבועות",
    "verdict": "unsupported",
    "why": "הוראה 451 קובעת 14 יום להודעת הבנק."
+  },
+  {
+   "text": "עשרות אלפי שקלים (פתיח המאמר)",
+   "verdict": "unsupported",
+   "why": "לא היה מקור. הוחלף במחירים לדוגמה של משכנתא של מיליון ₪."
   }
  ]
 }
