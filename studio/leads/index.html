@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <title>לידים · מניפה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f3f8f5;--card:#fff;--ink:#12312a;--soft:#5a6f68;--line:#d9e5df;--main:#0a7a5a;--deep:#0f3a2d;--tint:#e2f2ea;--gold:#fbeccb;--goldink:#6a4a0c;--bad:#b3263e;--badbg:#fce8eb}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -54,6 +54,7 @@ label,.lab{display:block;font-weight:500;margin-top:20px}
 details{margin-top:12px}summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--soft);font-size:15px}
 pre{white-space:pre-wrap;font:15px/1.6 Rubik,Arial,sans-serif;margin:0;overflow-wrap:anywhere}
 main{padding-bottom:130px}
+.clock{font-size:72px;font-weight:600;text-align:center;margin:12vh 0;color:var(--main)}
 /* One question on a screen, big answers, the button at the thumb. */
 .sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 .sheet .in{min-height:100%;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 0}
@@ -91,7 +92,7 @@ const line=s=>(s||'').trim().replace(/\s*\n\s*/g,' / ').replace(/\|/g,'/');
 const STAGES={new:'חדש',call:'התקיימה שיחה',quote:'הצעת מחיר נשלחה',docs:'ממתין למסמכים',file:'נפתח תיק',signed:'חתם',lost:'לא מתאים'};
 const DOCS=['צילומי ת״ז וספח','תלושי שכר','תדפיס עו״ש','דוח נתוני אשראי','יתרות לסילוק','נסח טאבו'];
 const SOURCES=['המלצה','האתר','פייסבוק','אינסטגרם','טיקטוק','גוגל','אחר'];
-let ready=false,evs=[],cal=[],busy=false,undo=null,bar=0,filter='all',form=null,fresh=null,gate=false;
+let ready=false,evs=[],cal=[],busy=false,undo=null,bar=0,filter='all',form=null,fresh=null,gate=false,voice=null,raw=null,turn=0;
 
 // All times are Israel wall-clock time, held as a Date read through UTC getters.
 const p2=n=>String(n).padStart(2,'0');
@@ -124,7 +125,7 @@ const plain=h=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>/gi,'\n').re
 function split(desc){
   const m=desc.match(/<b>\s*טלפון:|(?:^|\n|<br\s*\/?>)\s*טלפון:/);
   const i=m?m.index:-1,head=i>0?desc.slice(0,i):'',body=i>=0?desc.slice(i).replace(/^(\s|<br\s*\/?>)+/,''):desc;
-  const f={};for(const l of plain(head).split('\n')){const k=l.match(/^\s*(סטטוס|שלב|הצעת מחיר|סכום שנחתם|מסמכים חסרים|פולואפ|היסטוריה):\s*(.*)$/);if(k)f[k[1]]=k[2].trim()}
+  const f={};for(const l of plain(head).split('\n')){const k=l.match(/^\s*(סטטוס|שלב|הצעת מחיר|סכום שנחתם|מסמכים חסרים|פולואפ|תיעוד לתיק|היסטוריה):\s*(.*)$/);if(k)f[k[1]]=k[2].trim()}
   return{body,f};
 }
 function read(e){
@@ -133,13 +134,22 @@ function read(e){
   const desc=e.description||'',{body,f}=split(desc),log=f['היסטוריה']||'';
   let stage=Object.keys(STAGES).find(k=>STAGES[k]===f['שלב']);
   if(!stage)stage=kind==='signed'||kind==='lost'?kind:kind==='done'||kind==='follow'||/(^|\| )[\d.: ]*ענה/.test(log)?'call':'new';
-  return{id:e.id,start:il(e.start),end:il(e.end),summary:t,desc,body,kind,n:m&&m[2]?+m[2]:0,stage,log,
+  const c=desc.match(/נכנס:(?:<\/b>)?\s*(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s*בשעה\s*(\d{1,2}):(\d{2}))?/);
+  return{came:c?new Date(Date.UTC(+c[3],c[2]-1,+c[1],+(c[4]||0),+(c[5]||0))):null,id:e.id,start:il(e.start),end:il(e.end),summary:t,desc,body,kind,n:m&&m[2]?+m[2]:0,stage,log,rec:f['תיעוד לתיק']||'',
     name:(m?t.slice(0,m.index):t).slice(PRE.length).replace(/^[:\s]+/,''),
     quote:f['הצעת מחיר']||'',sum:f['סכום שנחתם']||'',docs:(f['מסמכים חסרים']||'').split(',').map(s=>s.trim()).filter(Boolean),
     note:(f['פולואפ']||'').replace(/(^| · )מועד: .*$/,'')};
 }
 const nis=n=>Number(n).toLocaleString('en-US')+' ש״ח';
 const amount=s=>(s.match(/\d[\d,]*/)||[''])[0].replace(/,/g,'');
+// What was said, waiting to be copied into the client's file. The hourly task turns ⏳ into ✅ once it is there.
+function addRec(old,text){
+  if(!text)return old;
+  const n=now(),keep=old.split(' | ').filter(Boolean);keep.push(`⏳ ${dm(n)} ${hm(n)}: ${line(text)}`);
+  while(keep.join(' | ').length>4500&&keep.some(x=>x[0]==='✅'))keep.splice(keep.findIndex(x=>x[0]==='✅'),1);
+  if(keep.join(' | ').length>4500)throw{error:'full'};
+  return keep.join(' | ');
+}
 // The part of the event above the phone line. Everything from the phone line down stays as it was.
 function build(ev,s,entry,text){
   let log=[ev.log,entry].filter(Boolean).join(' | ');
@@ -151,10 +161,10 @@ function build(ev,s,entry,text){
     return`href="${u}?text=${encodeURIComponent(hi+'. '+text).replace(/'/g,'%27')}"`});
   const L=(k,v)=>`<b>${k}:</b> ${esc(v)}<br>`,O=(k,v)=>v?L(k,v):'';
   return L('סטטוס',s.status)+L('שלב',STAGES[s.stage])+O('הצעת מחיר',s.quote)+O('סכום שנחתם',s.sum)+O('מסמכים חסרים',s.docs.join(', '))+
-    L('פולואפ',[s.note,s.when?`מועד: ${s.when}`:''].filter(Boolean).join(' · '))+L('היסטוריה',log)+
+    L('פולואפ',[s.note,s.when?`מועד: ${s.when}`:''].filter(Boolean).join(' · '))+O('תיעוד לתיק',s.rec)+L('היסטוריה',log)+
     `<b>לסימון:</b> <a href="${PAGE}${ev.id?'#lead-'+ev.id:''}">עדכון הליד</a><br><br>`+body;
 }
-const errText=e=>({key:'המפתח בסקריפט של Google לא תואם. צריך להדביק אותו מחדש.',missing:'הליד כבר לא נמצא ביומן.',setup:'חסרה הגדרה ב־Vercel.'}[e&&e.error]||'היומן לא ענה, והשינוי לא נשמר. אפשר לנסות שוב.');
+const errText=e=>({key:'המפתח בסקריפט של Google לא תואם. צריך להדביק אותו מחדש.',missing:'הליד כבר לא נמצא ביומן.',setup:'חסרה הגדרה ב־Vercel.',full:'יש כאן הקלטות ארוכות שעוד לא עברו לתיק. אפשר לנסות שוב אחרי השעה העגולה.'}[e&&e.error]||'היומן לא ענה, והשינוי לא נשמר. אפשר לנסות שוב.');
 async function post(path,data){
   const r=await fetch('/api/studio/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   const j=await r.json().catch(()=>({}));
@@ -163,31 +173,48 @@ async function post(path,data){
   throw{status:r.status,error:j.error};
 }
 const call=(op,input)=>post('leads',{op,input});
+// The last list is kept on this device, so the page opens at once and refreshes behind it. It is erased when the login ends.
+const KEEP='menifa-leads';
+const store=()=>{try{localStorage.setItem(KEEP,JSON.stringify(raw))}catch{}};
+const forget=()=>{try{localStorage.removeItem(KEEP)}catch{}raw=null;$('list').replaceChildren()};
+function take(x){
+  evs=x.leads.map(read).sort((a,b)=>a.start-b.start);
+  cal=x.cal.filter(e=>!e.free&&!e.summary.startsWith('📞 פולואפ ·')).map(e=>({id:e.id,name:e.summary||'אירוע',start:il(e.start),end:il(e.end)}));
+  raw=x;ready=true;
+}
+// The calendar's own answer to a save goes straight into the list, without loading everything again.
+function patch(e){
+  if(!raw||!e)return;
+  const put=l=>[...l.filter(x=>x.id!==e.id),e];
+  turn++;take({leads:put(raw.leads),cal:put(raw.cal)});store();
+}
 async function load(quiet){
-  if(!quiet)$('state').textContent='טוען את הלידים מהיומן…';
+  const my=++turn;
+  if(!quiet)$('state').textContent=ready?'מתעדכן מהיומן…':'טוען את הלידים מהיומן…';
   try{
     const n=now();
     const[a,b]=await Promise.all([call('list',{start:iso(addD(n,-90)),end:iso(addD(n,90)),leads:true}),call('list',{start:iso(at(n,0)),end:iso(addD(n,21))})]);
-    evs=a.events.map(read).sort((x,y)=>x.start-y.start);
-    cal=b.events.filter(e=>!e.free&&!e.summary.startsWith('📞 פולואפ ·')).map(e=>({id:e.id,name:e.summary||'אירוע',start:il(e.start),end:il(e.end)}));
-    $('state').className='soft';ready=true;draw();
-  }catch(e){if(e.status!==401&&e.error!=='connect'){$('state').className='err';$('state').textContent=errText(e)}}
+    if(my!==turn)return;
+    take({leads:a.events,cal:b.events});store();
+    // An open answer is left alone: redrawing it would take the keyboard away.
+    $('state').className='soft';drawList();
+  }catch(e){if(my===turn&&e.status!==401&&e.error!=='connect'){$('state').className='err';$('state').textContent=ready?'היומן לא ענה. מוצגת הרשימה האחרונה.':errText(e)}}
 }
 function say(t,u){undo=u||null;$('msgt').textContent=t;$('undo').hidden=!u;$('msg').hidden=false;clearTimeout(bar);bar=setTimeout(()=>$('msg').hidden=true,15000)}
-const put=(id,summary,description,start,end)=>call('update',{id,summary,description,start:iso(start),end:iso(end)});
+const put=async(id,summary,description,start,end)=>patch((await call('update',{id,summary,description,start:iso(start),end:iso(end)})).event);
 async function save(ev,make){
-  if(busy)return;busy=true;draw();
+  if(busy)return;busy=true;draw();if(!form)say('שומר…');
   try{
     const f=read((await call('get',{id:ev.id})).event),c=make(f);
     await put(ev.id,c.summary,c.description,c.start,new Date(+c.start+(+f.end-+f.start)));
-    shut();say(c.say,f);await load(true);
+    shut();say(c.say,f);load(true);
   }catch(e){say(errText(e))}
   busy=false;draw();
 }
-const miss=ev=>save(ev,f=>{
+const miss=(ev,text)=>save(ev,f=>{
   const n=now(),s=free(new Date(+n+72e5),f.id),k=f.n+1;
   return{start:s,summary:`${PRE}: ${f.name} · לא ענה ×${k}`,
-    description:build(f,{...f,status:`לא ענה ×${k}`,when:`${dm(s)} ${hm(s)}`},`${dm(n)} ${hm(n)} לא ענה`,`ניסיתי להתקשר ולא הצלחתי להשיג אותך. אנסה שוב ${dated(s)} ב-${hm(s)}. אפשר גם לכתוב לי כאן מתי נוח לך לדבר.`),
+    description:build(f,{...f,status:`לא ענה ×${k}`,when:`${dm(s)} ${hm(s)}`,rec:addRec(f.rec,text)},`${dm(n)} ${hm(n)} לא ענה`,`ניסיתי להתקשר ולא הצלחתי להשיג אותך. אנסה שוב ${dated(s)} ב-${hm(s)}. אפשר גם לכתוב לי כאן מתי נוח לך לדבר.`),
     say:`${f.name}: יקפוץ שוב ${day(s)} ב־${hm(s)}`};
 });
 const quoteText=v=>+v.price>0?`${nis(v.price)} ${v.vat==='in'?'כולל מע״מ':'+ מע״מ'}`:'';
@@ -207,22 +234,22 @@ function submit(ev){
     const when=s?`${dm(s)} ${hm(s)}`:'',meet=s?` אתקשר אליך ${dated(s)} ב-${hm(s)}.`:'';
     const text=closed?'':docs.length?`כדי שנוכל להתקדם, אשמח לקבל: ${docs.join(', ')}.${meet} תודה!`:v.stage==='quote'?`רציתי לשמוע אם עברת על הצעת המחיר ואם יש שאלות.${meet}`:s?`תודה על השיחה. נדבר שוב ${dated(s)} ב-${hm(s)}. לשינוי השעה: 052-4502821`:'';
     return{start:s||f.start,summary:`${PRE}: ${name} · ${tag}`,
-      description:build(f,{status:tag.replace(' ✅',''),stage:v.stage,quote,sum,docs,note,when},`${dm(n)} ${hm(n)} ענה${ch.length?': '+ch.join(', '):''}`,text),
+      description:build(f,{status:tag.replace(' ✅',''),stage:v.stage,quote,sum,docs,note,when,rec:addRec(f.rec,v.text)},`${dm(n)} ${hm(n)} ענה${ch.length?': '+ch.join(', '):''}`,text),
       say:s?`${name}: נשמר. חזרה ${day(s)} ב־${hm(s)}`:`${name}: נשמר ביומן`};
   });
 }
 $('undo').onclick=async()=>{
   const u=undo;if(!u||busy)return;busy=true;draw();
-  try{await put(u.id,u.summary,u.desc,u.start,u.end);say('השינוי בוטל');await load(true)}
+  try{await put(u.id,u.summary,u.desc,u.start,u.end);say('השינוי בוטל');load(true)}
   catch(e){say(errText(e),u)}
   busy=false;draw();
 };
 
 /* ---------- one question on a screen ---------- */
 function sheet(...k){const S=$('sheet');S.replaceChildren(el('div',{className:'in'},...k));S.hidden=false;S.scrollTop=0;document.body.classList.add('lock')}
-function shut(){form=fresh=null;$('sheet').hidden=true;document.body.classList.remove('lock')}
+function shut(){form=fresh=null;dropVoice();$('sheet').hidden=true;document.body.classList.remove('lock')}
 // Back from the login screen: an answer that was being filled in is still there.
-async function back(){gate=false;if(form)drawForm();else if(fresh)drawNew();else shut();await load(true);jump()}
+async function back(){gate=false;if(voice)drawVoice();else if(form)drawForm();else if(fresh)drawNew();else shut();await load(true);jump()}
 const foot=(...k)=>el('div',{className:'foot'},...k);
 function whenField(v,none){
   const n=now(),row=el('div',{className:'picks'}),warn=el('p',{className:'soft',role:'status'});
@@ -256,6 +283,7 @@ function openForm(ev){
   $('msg').hidden=true;drawForm();
 }
 function drawForm(){
+  if(form.heard)return drawHeard();
   const v=form,ev=evs.find(e=>e.id===v.id),steps=stepsOf(v),k=steps[v.step],last=v.step===steps.length-1;
   const go=d=>{v.step+=d;if(v.step<0)shut();else drawForm()};
   const next=()=>{
@@ -279,6 +307,7 @@ function drawForm(){
 function drawNew(){
   const v=fresh,src=el('select',{onchange:e=>v.src=e.target.value},...SOURCES.map(s=>el('option',{value:s,textContent:s})));src.value=v.src;
   sheet(el('div',{className:'bar'},btn('סגירה',shut,{className:'small',disabled:busy})),el('h1',{textContent:'ליד חדש'}),
+    btn(v.text?'🎙 להקליט שוב':'🎙 להקליט במקום להקליד',()=>record('new'),{className:'go',disabled:busy}),...(v.text?[el('p',{className:'fact soft',textContent:v.text})]:[]),
     field('שם',v,'name'),field('טלפון',v,'phone',{type:'tel',dir:'ltr'}),el('label',{},'מאיפה הגיע',src),field('הערות',v,'note',{rows:2}),
     el('div',{className:'lab',textContent:'מתי לחזור'}),...whenField(v,false),foot(btn(busy?'שומר…':'הוספה ליומן',create,{className:'go',disabled:busy})));
 }
@@ -295,13 +324,81 @@ async function create(){
     const n=now(),s=wall(v.when+':00'),intl='972'+ph.slice(1),show=ph.length===10?ph.slice(0,3)+'-'+ph.slice(3):ph.slice(0,2)+'-'+ph.slice(2);
     const text=`היי ${name.split(' ')[0]}, כאן תמיר גרמה ממניפה פיננסית. אתקשר אליך ${dated(s)} ב-${hm(s)}. לשינוי השעה: 052-4502821`;
     const body=`<b>טלפון:</b> <a href="tel:+${intl}">${show}</a><br><b>מקור:</b> ${esc(v.src)}<br><b>נכנס:</b> ${dm(n)}.${n.getUTCFullYear()} בשעה ${hm(n)}, נוסף ידנית<br><br><a href="https://wa.me/${intl}?text=${encodeURIComponent(text).replace(/'/g,'%27')}">שליחת הודעת וואטסאפ מוכנה</a><br><br>מזהה ליד: manual-${Date.now()}`;
-    await call('create',{summary:`${PRE}: ${name}`,start:iso(s),end:iso(new Date(+s+18e5)),
-      description:build({log:'',body},{status:'טרם סומן',stage:'new',quote:'',sum:'',docs:[],note:line(v.note),when:`${dm(s)} ${hm(s)}`},`${dm(n)} ${hm(n)} נוסף ידנית`)});
-    busy=false;shut();say(`${name}: נוסף ליומן, ${day(s)} ב־${hm(s)}`);await load(true);
+    const made=await call('create',{summary:`${PRE}: ${name}`,start:iso(s),end:iso(new Date(+s+18e5)),
+      description:build({log:'',body},{status:'טרם סומן',stage:'new',quote:'',sum:'',docs:[],note:line(v.note),when:`${dm(s)} ${hm(s)}`,rec:addRec('',v.text)},`${dm(n)} ${hm(n)} נוסף ידנית`)});
+    patch(made.event);busy=false;shut();say(`${name}: נוסף ליומן, ${day(s)} ב־${hm(s)}`);draw();load(true);
   }catch(e){say(errText(e));busy=false;if(fresh&&!gate)drawNew()}
 }
+/* ---------- speaking instead of typing ---------- */
+const MAXSEC=180;
+function dropVoice(){const v=voice;voice=null;if(v){clearInterval(v.tick);try{if(v.mr&&v.mr.state!=='inactive')v.mr.stop()}catch{}v.stream&&v.stream.getTracks().forEach(t=>t.stop())}}
+async function record(id){
+  dropVoice();const v=voice={id,state:'ask',sec:0};drawVoice();
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    if(voice!==v){st.getTracks().forEach(t=>t.stop());return}
+    const type=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[];
+    v.stream=st;v.mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:32000});
+    v.mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+    // Also fires when a phone call or a locked screen cuts the recording: what was said until then is kept.
+    v.mr.onstop=()=>{if(voice!==v)return;clearInterval(v.tick);st.getTracks().forEach(t=>t.stop());v.blob=new Blob(parts,{type:v.mr.mimeType||type});hear()};
+    v.mr.start(1000);v.state='on';
+    v.tick=setInterval(()=>{v.sec++;const t=$('clock');if(t)t.textContent=clock(v.sec);if(v.sec>=MAXSEC)v.mr.stop()},1000);
+  }catch(e){if(voice!==v)return;v.state='err';v.err=e&&e.name==='NotAllowedError'?'אין גישה למיקרופון. צריך לאשר אותה: הגדרות האייפון, ספארי, מיקרופון.':'לא הצלחתי להפעיל את המיקרופון.'}
+  drawVoice();
+}
+const clock=s=>Math.floor(s/60)+':'+p2(s%60);
+async function hear(){
+  const v=voice;if(!v||!v.blob)return;v.state='wait';drawVoice();
+  try{
+    const audio=await new Promise((y,n)=>{const f=new FileReader();f.onload=()=>y(f.result.split(',')[1]||'');f.onerror=n;f.readAsDataURL(v.blob)});
+    const{text,fields}=await post('voice',{audio,type:v.blob.type});
+    if(voice!==v)return;
+    voice=null;use(v.id,text,fields||{});
+  }catch(e){
+    if(voice!==v)return;v.state='err';
+    v.err={setup:'התמלול עוד לא הופעל ב־Vercel.',silent:'לא שמעתי מילים בהקלטה.',audio:'ההקלטה קצרה מדי.'}[e.error]||'התמלול לא הצליח. ההקלטה עדיין כאן.';
+    if(!gate)drawVoice();
+  }
+}
+function use(id,text,x){
+  if(id==='new'){
+    const f=fresh;f.text=text;if(x.name)f.name=x.name;if(x.phone)f.phone=x.phone;if(x.source)f.src=x.source;if(x.when)f.when=x.when;f.note=x.note||f.note;
+    return drawNew();
+  }
+  const ev=evs.find(e=>e.id===id);openForm(ev);const f=form;
+  f.heard=true;f.text=text;f.miss=x.answered===false;f.stage=x.stage||f.stage||'call';
+  if(x.price)f.price=x.price;if(x.vat)f.vat=x.vat;if(x.sum)f.sum=x.sum;if(x.when)f.when=x.when;if(x.note)f.note=x.note;
+  if(x.docs){f.docs=x.docs.filter(d=>DOCS.includes(d));f.other=x.docs.filter(d=>!DOCS.includes(d)).join(', ')}
+  drawForm();
+}
+function drawVoice(){
+  const v=voice,who=v.id==='new'?'ליד חדש':(evs.find(e=>e.id===v.id)||{}).name;
+  const quit=()=>{dropVoice();if(fresh)drawNew();else shut()};
+  const T={ask:'רגע, מפעיל מיקרופון',on:'אני מקשיב',wait:'מתמלל…',err:'לא נשמר עדיין'}[v.state];
+  sheet(el('div',{className:'bar'},btn('ביטול',quit,{className:'small'}),el('span',{className:'soft',textContent:who})),el('h1',{textContent:T}),
+    ...(v.state==='on'?[el('p',{className:'soft',textContent:v.id==='new'?'שם, טלפון, מאיפה הגיע ומתי לחזור.':'מה סוכם, מה חסר ומתי לחזור.'}),el('div',{className:'clock time',id:'clock',textContent:clock(v.sec)}),foot(btn('סיום',()=>v.mr.stop(),{className:'go'}))]:[]),
+    ...(v.state==='err'?[el('p',{className:'err',role:'alert',textContent:v.err}),foot(...(v.blob?[btn('לנסות שוב לתמלל',hear,{className:'go'})]:[]),btn('הקלטה חדשה',()=>record(v.id),{className:v.blob?'plain':'go'}))]:[]));
+}
+// What was understood, on one screen. Nothing is saved before Tamir approves it.
+function drawHeard(){
+  const v=form,ev=evs.find(e=>e.id===v.id),row=(k,t)=>t?[el('p',{className:'fact'},el('b',{textContent:k+': '}),t)]:[];
+  const d=v.when&&wall(v.when+':00'),bad=d&&d<now(),c=d&&clash(d,v.id),closed=v.stage==='signed'||v.stage==='lost';
+  const edit=step=>{v.heard=false;v.step=Math.max(0,stepsOf(v).indexOf(step));drawForm()};
+  const go=()=>{
+    if(v.miss)return miss(ev,v.text);
+    if(v.stage==='signed'&&!(+v.sum>0)){edit('sum');say('חסר הסכום שנחתם');return}
+    if(!closed&&bad){edit('when');say('המועד כבר עבר');return}
+    submit(ev);
+  };
+  sheet(el('div',{className:'bar'},btn('סגירה',shut,{className:'small',disabled:busy}),btn('תיקון ידני',()=>{v.miss=false;edit('stage')},{className:'small',disabled:busy})),el('h1',{textContent:v.miss?`${ev.name}: לא ענה`:ev.name}),
+    el('article',{style:'margin-top:16px'},...(v.miss?[el('p',{textContent:'יקפוץ שוב בעוד שעתיים.'})]:[...row('שלב',STAGES[v.stage]),...row('הצעת מחיר',v.stage==='signed'?'':quoteText(v)),...row('נחתם',v.stage==='signed'&&+v.sum>0?nis(v.sum):''),
+      ...row('חסר',[...v.docs,v.other].filter(Boolean).join(', ')),...(closed?[]:row('לחזור',d?`${day(d)} ב־${hm(d)}`:'בלי מועד')),...(!closed&&(bad||c)?[el('p',{className:'err',textContent:bad?'המועד כבר עבר':`באותה שעה ביומן: ${c.name}`})]:[]),...row('סוכם',v.note)])),
+    field('מה שאמרת, ייכנס לתיק',v,'text',{rows:7}),
+    foot(btn(busy?'שומר…':'שמירה',go,{className:'go',disabled:busy}),btn('להקליט שוב',()=>record(v.id),{className:'plain',disabled:busy})));
+}
 function login(){
-  if(gate)return;gate=true;
+  if(gate)return;gate=true;forget();
   const pw=el('input',{id:'pw',type:'password',autocomplete:'current-password'}),er=el('p',{className:'err',role:'alert'});
   const f=el('form',{onsubmit:async e=>{e.preventDefault();er.textContent='';try{await post('login',{password:pw.value});await back()}catch(x){er.textContent=x.status===403?'סיסמה שגויה':'לא ניתן להתחבר כרגע'}}},
     el('label',{},'סיסמה',pw),er,el('div',{className:'row two'},el('button',{type:'submit',className:'go',textContent:'כניסה'})));
@@ -327,27 +424,31 @@ function card(ev){
   if(!closed)a.append(el('div',{className:'time '+(over?'err':'soft'),textContent:ev.kind==='done'?'בלי מועד חזרה':day(ev.start)+' ב־'+hm(ev.start)}));
   a.append(el('div',{className:'tags'},el('b',{className:ev.stage,textContent:STAGES[ev.stage]}),...(ev.kind==='miss'?[el('b',{className:'miss',textContent:ev.n===1?'לא ענה פעם אחת':`לא ענה ${ev.n} פעמים`})]:[])));
   const fact=(k,t)=>t&&a.append(el('p',{className:'fact'},el('b',{textContent:k+': '}),t));
+  if(ev.kind==='new'&&ev.came)fact('נכנס',`${day(ev.came)} ב־${hm(ev.came)}`);
   fact('סרטון',(txt.match(/סרטון:\s*(.+)/)||[])[1]);fact('הצעת מחיר',ev.quote);fact('נחתם',ev.sum);fact('חסר',ev.docs.join(', '));fact('הצעד הבא',ev.note);
   const r=el('div',{className:'row two'});
   if(tel)r.append(el('a',{className:'btn',href:'tel:'+tel.replace(/-/g,''),ariaLabel:'חיוג '+tel,textContent:'חיוג'}));
   if(wa)r.append(el('a',{className:'btn',href:wa.replace(/&amp;/g,'&'),target:'_blank',rel:'noopener',textContent:'וואטסאפ'}));
   if(r.children.length)a.append(r);
-  a.append(el('div',{className:'row two'},btn(ev.kind==='new'?'ענה':'עדכון',()=>openForm(ev),{className:'go',disabled:busy}),...(closed?[]:[btn('לא ענה',()=>miss(ev),{disabled:busy})])));
-  const info=[...txt.split('\n').map(s=>s.trim()).filter(s=>/^(מקור|נכנס|סרטון|תשובות בטופס|•)/.test(s)),...(ev.log?['','היסטוריה:',...ev.log.split(' | ').reverse()]:[])].join('\n').trim();
+  a.append(el('div',{className:'row two'},btn('🎙 הקלטה',()=>record(ev.id),{className:'go',disabled:busy}),...(closed?[]:[btn('לא ענה',()=>miss(ev),{disabled:busy})])));
+  a.append(btn('עדכון בלי הקלטה',()=>openForm(ev),{className:'small plain',disabled:busy}));
+  if(ev.rec)a.append(el('p',{className:'soft',textContent:/⏳/.test(ev.rec)?'הקלטה ממתינה לתיק הלקוח':'ההקלטות נמצאות בתיק הלקוח'}));
+  const info=[...txt.split('\n').map(s=>s.trim()).filter(s=>/^(מקור|נכנס|סרטון|תשובות בטופס|•)/.test(s)),...(ev.rec?['','הקלטות:',...ev.rec.split(' | ')]:[]),...(ev.log?['','היסטוריה:',...ev.log.split(' | ').reverse()]:[])].join('\n').trim();
   if(info)a.append(el('details',{},el('summary',{textContent:'מקור, תשובות והיסטוריה'}),el('pre',{textContent:info})));
   return a;
 }
-function draw(){
-  if(form&&!gate)drawForm();
+function draw(){if(form&&!gate)drawForm();drawList()}
+function drawList(){
   if(!ready)return;
   const F=$('filters'),n=now(),t=+at(addD(n,1),0),td=evs.filter(isToday).length;
   $('hello').textContent=!td?'אין שיחות להיום':td===1?'שיחה אחת להיום':td+' שיחות להיום';
   F.replaceChildren(...FILTERS.map(([k,x,f])=>{const b=btn(`${x} ${evs.filter(f).length}`,()=>{filter=k;draw()},{className:'small'});b.setAttribute('aria-pressed',filter===k);return b}));
   const q=$('q').value.trim(),dig=q.replace(/\D/g,''),L=$('list');
   const hit=e=>!q||(e.name+' '+plain(e.desc)).includes(q)||(dig.length>3&&plain(e.desc).replace(/-/g,'').includes(dig));
-  const keep=FILTERS.find(f=>f[0]===filter)[2],o=evs.filter(e=>hit(e)&&keep(e)),w=o.filter(e=>e.kind!=='done');
+  const keep=FILTERS.find(f=>f[0]===filter)[2],o=evs.filter(e=>hit(e)&&keep(e)),fr=o.filter(e=>e.kind==='new').sort((a,b)=>(b.came||0)-(a.came||0)),w=o.filter(e=>e.kind!=='done'&&e.kind!=='new');
   L.replaceChildren();
-  for(const[h,a]of[['לחזור עכשיו',w.filter(e=>+e.start<=+n)],['בהמשך היום',w.filter(e=>+e.start>+n&&+e.start<t)],['בימים הבאים',w.filter(e=>+e.start>=t)],['פתוחים בלי מועד חזרה',o.filter(e=>e.kind==='done')]])
+  // A lead nobody called yet always comes first, the latest one on top.
+  for(const[h,a]of[['לידים חדשים',fr],['לחזור עכשיו',w.filter(e=>+e.start<=+n)],['בהמשך היום',w.filter(e=>+e.start>+n&&+e.start<t)],['בימים הבאים',w.filter(e=>+e.start>=t)],['פתוחים בלי מועד חזרה',o.filter(e=>e.kind==='done')]])
     if(a.length)L.append(el('section',{},el('h2',{textContent:`${h} (${a.length})`}),...a.map(card)));
   if(!o.length&&evs.length)L.append(el('p',{className:'soft',textContent:'אין כאן לידים.',style:'margin-top:20px'}));
   const d=evs.filter(e=>!openLead(e)&&hit(e)).reverse();
@@ -359,7 +460,10 @@ $('q').oninput=draw;
 $('reload').onclick=()=>load();
 const jump=()=>{const h=location.hash.slice(1);if(/^lead-/.test(h)&&ready){draw();$(h)?.scrollIntoView({block:'start'})}};
 addEventListener('hashchange',jump);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready&&!busy&&!form&&!fresh)load(true)});
+const quiet=()=>{if(!document.hidden&&ready&&!gate&&!busy&&!form&&!fresh&&!voice)load(true)};
+document.addEventListener('visibilitychange',quiet);
+setInterval(quiet,12e4);
+try{const x=JSON.parse(localStorage.getItem(KEEP));if(x&&x.leads&&x.cal){take(x);draw();jump()}}catch{}
 load().then(jump);
 }
 </script>
