@@ -892,7 +892,7 @@
     var KEY = 'menifa-club', DAY = 864e5, MAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
     var CONSENT = 'אני מאשר/ת למניפה פיננסית לשלוח לי למייל עדכון שבועי, הכולל גם דברי פרסומת. אפשר להסיר בכל עת בלחיצה.';
     // Previews and local copies never create a real subscriber.
-    var live = /(^|\.)menifa\.org$/i.test(location.hostname);
+    var live = isLiveHost();
     function post(o, cb) {
       if (!live) { setTimeout(function () { cb(true); }, 200); return; }
       var done = false, end = function (ok) { if (!done) { done = true; clearTimeout(t); cb(ok); } };
