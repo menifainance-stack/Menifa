@@ -1282,27 +1282,18 @@
     }
     function place() {
       if (!ensure()) return;
-      var shell = link.closest('.fab-wa') || link;
       document.documentElement.style.setProperty('--wa-fab-bottom', baseLift() + 'px');
       if (heldFocus || fieldFocused(document.activeElement)) {
         hold(true);
         return;
       }
-      shell.classList.remove('wa-float-stack');
-      var step;
-      for (step = 0; step <= 8; step++) {
-        document.documentElement.style.setProperty('--wa-float-extra', (step * 56) + 'px');
+      /* Middle of the screen first, then the nearest free spot above or below it. */
+      var steps = [0, 1, -1, 2, -2, 3, -3];
+      for (var i = 0; i < steps.length; i++) {
+        document.documentElement.style.setProperty('--wa-float-extra', (steps[i] * 56) + 'px');
         if (!hits(link)) { hold(false); return; }
       }
-      if (document.querySelector('.fab-a11y')) {
-        shell.classList.add('wa-float-stack');
-        for (step = 0; step <= 4; step++) {
-          document.documentElement.style.setProperty('--wa-float-extra', (step * 56) + 'px');
-          if (!hits(link)) { hold(false); return; }
-        }
-      }
       document.documentElement.style.setProperty('--wa-float-extra', '0px');
-      shell.classList.remove('wa-float-stack');
       hold(true);
     }
     function schedule() {
