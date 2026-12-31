@@ -312,6 +312,13 @@
     <priority>0.88</priority>
   </url>
   <url>
+    <loc>https://menifa.org/moadon.html</loc>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/moadon.html"/>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://menifa.org/shutafim.html</loc>
     <xhtml:link rel="alternate" hreflang="he-IL" href="https://menifa.org/shutafim.html"/>
     <lastmod>2026-10-15</lastmod>
