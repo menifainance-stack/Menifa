@@ -799,6 +799,12 @@
   });
 
   /* ===== lead forms ===== */
+  // An Israeli mobile, local or +972. Seven identical digits (050-0000000) or 1234567 are filler, not a phone:
+  // stopping them here keeps them out of the leads sheet and out of Meta's Lead event.
+  function isRealMobile(raw) {
+    var d = String(raw || '').replace(/\D/g, '').replace(/^(00)?972/, '').replace(/^0/, '');
+    return /^5\d{8}$/.test(d) && !/(\d)\1{6}$/.test(d) && !/1234567$/.test(d);
+  }
   $$('form[data-lead]').forEach(function (form) {
     var err = $('.form-err', form), ok = form.parentNode.querySelector('.form-ok');
     var leadKey = form.getAttribute('data-lead') || '';
@@ -820,7 +826,7 @@
       $$('input, select, textarea', form).forEach(function (el) { if (!el.name) return; if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; return; } data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
       $$('fieldset[data-q]', form).forEach(function (fs) { var c = $('input:checked', fs); if (c) extra.push($('legend', fs).textContent.trim() + ' ' + c.value); });
       if (!data.name || data.name.length < 2) { err.textContent = 'נא למלא שם מלא.'; $('[name=name]', form).focus(); return; }
-      if (!/^0?5\d[-\s]?\d{3}[-\s]?\d{4}$/.test((data.phone || '').replace(/\s/g, '')) && !/^\+?972/.test(data.phone || '')) { err.textContent = 'נא למלא מספר נייד תקין, לדוגמה 050-1234567.'; $('[name=phone]', form).focus(); return; }
+      if (!isRealMobile(data.phone)) { err.textContent = 'נא למלא מספר נייד תקין, 10 ספרות שמתחילות ב-05.'; $('[name=phone]', form).focus(); return; }
       if (!data.consent) { err.textContent = 'כדי שתמיר יוכל לחזור אליכם יש לאשר את מדיניות הפרטיות.'; $('[name=consent]', form).focus(); return; }
       err.textContent = '';
       var calcBox = form.getAttribute('data-calc-note') && document.getElementById(form.getAttribute('data-calc-note'));
