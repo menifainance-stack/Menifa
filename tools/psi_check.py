@@ -52,12 +52,21 @@ def run(url):
     row = {"page": urllib.parse.unquote(url), "score": round(lh["categories"]["performance"]["score"] * 100)}
     for k, aid in METRICS.items():
         row[k] = round(a[aid]["numericValue"], 3 if k == "cls" else 0)
-    opps = [(v.get("numericValue") or 0, k) for k, v in a.items()
-            if v.get("details", {}).get("type") == "opportunity" and (v.get("numericValue") or 0) > 150]
+    # Lighthouse 13 הסיר את details.type=="opportunity"; החיסכון המשוער נמצא ב-metricSavings.
+    opps = [(max((v.get("metricSavings") or {}).values(), default=0), k) for k, v in a.items()]
+    opps = [o for o in opps if o[0] >= 150]
     row["top_opportunities"] = [k for _, k in sorted(opps, reverse=True)[:3]]
     field = d.get("loadingExperience", {}).get("overall_category")
     row["field"] = field or ""
     return row
+
+
+def measure(url):
+    """דף הבית נמדד ראשון על מכונה קרה, ולכן הציון שלו קופץ: 3 ריצות, שומרים את האמצעית."""
+    if url != PAGES[0]:
+        return run(url)
+    rows = sorted((run(url) for _ in range(3)), key=lambda r: r["score"])
+    return {**rows[1], "runs": [r["score"] for r in rows]}
 
 
 def main():
@@ -66,7 +75,7 @@ def main():
     for u in PAGES:
         for attempt in range(3):
             try:
-                rows.append(run(u))
+                rows.append(measure(u))
                 print("OK", rows[-1])
                 break
             except Exception as e:  # noqa
