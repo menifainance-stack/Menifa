@@ -1,0 +1,83 @@
+{
+ "article": "mashkanta-hafucha.html",
+ "checked": "2026-12-31",
+ "claims": [
+  {
+   "text": "גיל, שיעור מימון לפי גיל, ריבית ומועד פירעון.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אחוזי המימון מתחילים ב- 10% ומגיעים עד 50% או 60% מימון"
+    },
+    {
+     "name": "מרכז הנדל\"ן",
+     "url": "https://www.nadlancenter.co.il/article/3789",
+     "published": "2026-05-10",
+     "quote": "אחוז מימון משכנתא הפוכה נע בדרך כלל בין 15% מערך הנכס לבין 50 % מערך הנכס"
+    }
+   ]
+  },
+  {
+   "text": "העלויות הנלוות: שמאות, עורך דין, נוטריון, רישום וביטוח מבנה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מאניפלאן",
+     "url": "https://moneyplan.co.il/?p=61235",
+     "published": "2026-12-17",
+     "quote": "הוצאות על שמאות, עורך דין, נוטריון, רישום וביטוח מבנה"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    }
+   ]
+  },
+  {
+   "text": "גופים רבים מבקשים שהילדים יחתמו שהם יודעים על ההלוואה.",
+   "kind": "practice",
+   "verdict": "verified",
+   "sources": [
+    {
+     "name": "מדלן",
+     "url": "https://www.madlan.co.il/blog/משכנתא-הפוכה/",
+     "published": "2026-12-13",
+     "quote": "גופים רבים מבקשים שהילדים יחתמו שהם יודעים על ההלוואה"
+    },
+    {
+     "name": "TheMarker סופרמרקר",
+     "url": "https://www.supermarker.themarker.com/Mortgage/ReverseMortgage/ReverseMortgage-LoanForElderly.aspx",
+     "published": "2026-11-01",
+     "quote": "אדם או בני זוג בגיל 60 שנה לפחות (או 55 אצל מספר מלווים)"
+    }
+   ],
+   "note": "נוהג, לא הוראה רשמית. בדף כתוב לבקש את התנאים מהגוף המלווה בכתב."
+  },
+  {
+   "text": "טבלת החוב אחרי 10 ו-15 שנה לדירה של 2 מיליון ₪.",
+   "kind": "calculation",
+   "verdict": "verified",
+   "note": "קרן × 1.05^שנים. 400,000 → 651,600 / 831,600. 500,000 → 814,400 / 1,039,500. 600,000 → 977,300 / 1,247,400. בלי הצמדה למדד."
+  }
+ ],
+ "removed": [
+  {
+   "text": "משך התהליך וסכום מינימום של 250,000 ₪",
+   "verdict": "unsupported",
+   "why": "נמצא מקור אחד בלבד."
+  }
+ ]
+}
