@@ -1,72 +1,78 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "strategy": "mobile",
  "source": "lighthouse",
  "pages": [
   {
    "page": "https://menifa.org/",
-   "score": 46,
-   "lcp": 5680.0,
-   "fcp": 1148.0,
-   "tbt": 4962.0,
-   "cls": 0.0,
-   "si": 4364.0,
+   "score": 79,
+   "lcp": 3642.0,
+   "fcp": 1207.0,
+   "tbt": 454,
+   "cls": 0,
+   "si": 1934.0,
    "top_opportunities": [],
    "field": ""
   },
   {
    "page": "https://menifa.org/kama-ole-yoetz-mashkantaot.html",
    "score": 100,
-   "lcp": 1154.0,
-   "fcp": 1154.0,
-   "tbt": 51,
+   "lcp": 1220.0,
+   "fcp": 1220.0,
+   "tbt": 40,
    "cls": 0.038,
-   "si": 1154.0,
+   "si": 1220.0,
    "top_opportunities": [],
    "field": ""
   },
   {
    "page": "https://menifa.org/calculators.html",
-   "score": 98,
-   "lcp": 1457.0,
-   "fcp": 1457.0,
-   "tbt": 146,
-   "cls": 0.014,
-   "si": 1457.0,
-   "top_opportunities": [],
+   "score": 99,
+   "lcp": 1404.0,
+   "fcp": 1404.0,
+   "tbt": 65,
+   "cls": 0.012,
+   "si": 1404.0,
+   "top_opportunities": [
+    "server-response-time"
+   ],
    "field": ""
   },
   {
    "page": "https://menifa.org/blog/הלוואת-גישור-לקניית-דירה.html",
    "score": 100,
-   "lcp": 1176.0,
-   "fcp": 1176.0,
-   "tbt": 11,
-   "cls": 0.03,
-   "si": 1176.0,
-   "top_opportunities": [],
+   "lcp": 1268.0,
+   "fcp": 1268.0,
+   "tbt": 0,
+   "cls": 0.019,
+   "si": 1338.0,
+   "top_opportunities": [
+    "server-response-time"
+   ],
    "field": ""
   },
   {
    "page": "https://menifa.org/blog/ריבית-משכנתא-היום.html",
    "score": 100,
-   "lcp": 1246.0,
-   "fcp": 1246.0,
-   "tbt": 67,
-   "cls": 0.031,
-   "si": 1246.0,
+   "lcp": 1289.0,
+   "fcp": 1289.0,
+   "tbt": 46,
+   "cls": 0,
+   "si": 1289.0,
    "top_opportunities": [],
    "field": ""
   },
   {
    "page": "https://menifa.org/yoetz-mashkantaot-tel-aviv.html",
    "score": 100,
-   "lcp": 1158.0,
-   "fcp": 1158.0,
-   "tbt": 55.0,
+   "lcp": 1143.0,
+   "fcp": 1143.0,
+   "tbt": 39,
    "cls": 0.0,
-   "si": 1158.0,
-   "top_opportunities": [],
+   "si": 1270.0,
+   "top_opportunities": [
+    "server-response-time"
+   ],
    "field": ""
   }
  ]
