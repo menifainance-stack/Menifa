@@ -81,6 +81,7 @@ PAGES = [
     ("/mechir-dira-memutza-lefi-ir.html", "0.88", "monthly"),
     ("/madad-menifa.html", "0.88", "monthly"),
     ("/hatraat-mihzur.html", "0.88", "monthly"),
+    ("/moadon.html", "0.7", "monthly"),
     ("/shutafim.html", "0.6", "monthly"),
     ("/yoetz-mashkantaot-tel-aviv.html", "0.84", "monthly"),
     ("/yoetz-mashkantaot-yerushalayim.html", "0.84", "monthly"),

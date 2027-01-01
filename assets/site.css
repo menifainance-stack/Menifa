@@ -863,6 +863,20 @@ body{font-weight:400}
   .hero-portrait .portrait-frame::after{inset:5px}
 }
 
+/* ---------- weekly club: pop-up and inline form (colours come from the tokens, so both site designs fit) ---------- */
+.club-pop .modal-box{position:relative;max-width:520px;gap:14px;border-top:4px solid var(--g-1)}
+.club-pop h2{padding-inline-end:44px;line-height:1.25}
+.club-x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.1rem;cursor:pointer}
+.club-body,.club-form{display:flex;flex-direction:column;gap:12px}
+.club-form label{font-weight:500}
+.club-form [type=email]{width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;color:#14241E;background:#fff;border:1px solid #7b7464;border-radius:8px;text-align:left}
+.club-form .club-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;line-height:1.5;cursor:pointer}
+.club-ck input{flex:none;width:22px;height:22px;margin:0;color-scheme:light;accent-color:var(--gold-ink)}
+.club-ck a{color:inherit}
+.club-form .form-err:empty{display:none}
+.club-pop .form-err{color:#a3231c}
+.club-no{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){.club-pop{align-items:flex-end;padding:0}.club-pop .modal-box{max-width:none;max-height:85vh;border-radius:18px 18px 0 0;padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px))}.club-pop h2{font-size:1.35rem}.club-pop p{font-size:.95rem}}
 /* ---------- refinance offer (31.12.2026): home page + mihzur-mashkanta. Tokens only, so every palette re-colours it ---------- */
 .offer-sec{background:var(--em-900);padding-block:clamp(40px,6vw,72px)}
 .offer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding:clamp(24px,3.6vw,44px);border:1px solid var(--gold);border-radius:var(--radius);background:var(--em-800);color:var(--ivory)}

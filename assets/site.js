@@ -10,6 +10,8 @@
     leadWebhook: 'https://hook.us2.make.com/9pclkzy81xfnlh1nfyista793l9hbdig',
     // Meta Conversions API (scenario 7379937). Same body, fire-and-forget; Make sends Lead with eventID only when cookie_marketing=כן.
     capiWebhook: 'https://hook.us2.make.com/hash85v8nzw6cwxma5d9l7tao957141o',
+    // Weekly club: sign-up and removal (scenario 7667875). Separate from the leads.
+    clubWebhook: 'https://hook.us2.make.com/3nfmn9gjttgta9i53j148e75ppulva18',
     // Tracking IDs load ONLY after the visitor consents to that category.
     // IDs are set in parts.py -> TRACKING and injected as window.MENIFA_TRACK
     ga4: (window.MENIFA_TRACK || {}).ga4 || 'G-8ZP1G2VP40', // statistics. Property 557328779.
@@ -886,6 +888,105 @@
       }
     });
   });
+
+  /* ===== weekly club: sign-up forms and the exit pop-up =====
+     Every form[data-club] posts {action:join} to its own Make webhook (scenario 7667875), never to the leads one:
+     a subscriber gave an e-mail for a newsletter, not a phone for a call. */
+  (function () {
+    var KEY = 'menifa-club', DAY = 864e5, MAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
+    var CONSENT = 'אני מאשר/ת למניפה פיננסית לשלוח לי למייל עדכון שבועי, הכולל גם דברי פרסומת. אפשר להסיר בכל עת בלחיצה.';
+    // Previews and local copies never create a real subscriber.
+    var live = isLiveHost();
+    function post(o, cb) {
+      if (!live) { setTimeout(function () { cb(true); }, 200); return; }
+      var done = false, end = function (ok) { if (!done) { done = true; clearTimeout(t); cb(ok); } };
+      var t = setTimeout(function () { end(false); }, 8000);
+      fetch(CONFIG.clubWebhook, { method: 'POST', mode: 'cors', keepalive: true, body: new URLSearchParams(o) }).then(function (r) { end(r.ok); }, function () { end(false); });
+    }
+    function bind(form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var mail = $('[name=email]', form), ok = $('[name=consent]', form), err = $('.form-err', form), b = $('[type=submit]', form);
+        if (!MAIL.test(mail.value.trim())) { err.textContent = 'נא למלא כתובת מייל תקינה.'; mail.focus(); return; }
+        if (!ok.checked) { err.textContent = 'כדי שנוכל לשלוח את העדכון, צריך לסמן את האישור.'; ok.focus(); return; }
+        err.textContent = ''; b.disabled = true;
+        post({ action: 'join', email: mail.value.trim(), consent: 'כן', consent_text: CONSENT, page: location.pathname, source: form.getAttribute('data-club') }, function (sent) {
+          b.disabled = false;
+          if (!sent) { err.textContent = 'ההרשמה לא נקלטה. נסו שוב בעוד רגע, או כתבו לנו: menifainance@gmail.com'; return; }
+          store.set(KEY, { joined: Date.now() });
+          window.menifaTrack('newsletter_signup', { form_id: form.getAttribute('data-club'), page_path: location.pathname });
+          var done = form.parentNode.querySelector('.club-ok');
+          form.hidden = true; done.hidden = false; done.focus();
+        });
+      });
+    }
+    $$('form[data-club]').forEach(bind);
+
+    var leave = $('[data-club-leave]');
+    if (leave) {
+      var token = new URLSearchParams(location.search).get('t') || '', msg = $('[data-club-leave-msg]');
+      if (!/^[0-9a-f]{64}$/.test(token)) { leave.hidden = true; msg.textContent = 'הקישור לא מלא. שלחו מייל עם המילה "הסרה" לכתובת menifainance@gmail.com ונסיר אתכם.'; }
+      leave.addEventListener('click', function () {
+        leave.disabled = true;
+        post({ action: 'leave', token: token }, function (sent) {
+          leave.disabled = false; leave.hidden = sent;
+          msg.textContent = sent ? 'הבקשה התקבלה, והכתובת שלכם תוסר מהרשימה.' : 'הבקשה לא נקלטה. נסו שוב, או שלחו מייל עם המילה "הסרה" לכתובת menifainance@gmail.com.';
+        });
+      });
+    }
+
+    /* Exit pop-up. Not on campaign, legal, thank-you or club pages, and not for someone who started a lead form. */
+    var p = location.pathname;
+    if (/^\/(lp|q|g|studio)\//.test(p) || /\/(todah|moadon|hasara|privacy|terms|cookies|accessibility|contact|bdikat-tik)(\.html)?$/.test(p) || $('form[data-club]')) return;
+    var s = (!live && location.hash === '#club') ? {} : store.get(KEY) || {};
+    if (s.joined || (s.shown && Date.now() - s.shown < 30 * DAY)) return;
+    var t0 = Date.now(), busy = false, box = null, back = null, deepest = 0, trail = [];
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('form[data-lead]')) busy = true; });
+    function close() {
+      if (!box) return;
+      document.body.removeChild(box); box = null;
+      document.removeEventListener('keydown', onKey, true);
+      if (back && back.focus) back.focus({ preventScroll: true });
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('button, input, a[href]', box).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+    function open() {
+      if (box || busy || (modal && !modal.hidden) || (waPop && !waPop.hidden) || (a11yPanel && !a11yPanel.hidden) || (mnav && mnav.classList.contains('open'))) return;
+      off(); store.set(KEY, { shown: Date.now() }); back = document.activeElement;
+      box = document.createElement('div'); box.className = 'modal club-pop';
+      box.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="club-t"><button class="club-x" type="button" aria-label="סגירה">✕</button>' +
+        '<h2 id="club-t">רגע לפני שיוצאים: חשוב לכם להישאר מעודכנים?</h2>' +
+        '<div class="club-body"><p>פעם בשבוע, מייל קצר אחד מתמיר גרמה: מה קרה במשכנתאות, בנדל"ן ובקרנות הפנסיה והגמל, ומה זה אומר על הכסף שלכם. ללא עלות.</p>' +
+        '<form class="club-form" data-club="popup" novalidate><label for="club-e">המייל שלכם</label><input id="club-e" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>' +
+        '<label class="club-ck"><input name="consent" type="checkbox" required><span>' + CONSENT + ' <a href="/privacy.html">מדיניות הפרטיות</a></span></label>' +
+        '<p class="form-err" role="alert"></p><button class="btn btn-a" type="submit">אני רוצה להצטרף</button><button class="club-no" type="button">לא עכשיו</button></form>' +
+        '<p class="club-ok" hidden tabindex="-1" role="status"><b>נרשמתם.</b> בדקות הקרובות יגיע אליכם מייל אישור. אם הוא לא מופיע, בדקו בתיקיית קידומי המכירות או הספאם.</p></div></div>';
+      document.body.appendChild(box); bind($('form', box));
+      $('.club-x', box).addEventListener('click', close); $('.club-no', box).addEventListener('click', close);
+      box.addEventListener('mousedown', function (e) { if (e.target === box) close(); });
+      document.addEventListener('keydown', onKey, true);
+      $('.club-x', box).focus({ preventScroll: true });
+      window.menifaTrack('newsletter_popup_view', { page_path: p });
+    }
+    /* Desktop: the pointer leaves through the top of the window. Phone: no such signal, so a fast scroll back up after real reading. */
+    function onOut(e) { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 12000) open(); }
+    function onScroll() {
+      var y = window.pageYOffset, now = Date.now(), room = document.documentElement.scrollHeight - innerHeight;
+      deepest = Math.max(deepest, room > 0 ? y / room : 0);
+      trail.push([now, y]);
+      trail = trail.filter(function (q) { return now - q[0] <= 350; });
+      if (now - t0 > 30000 && deepest > .35 && Math.max.apply(null, trail.map(function (q) { return q[1]; })) - y > innerHeight * .6) open();
+    }
+    function off() { document.removeEventListener('mouseout', onOut); window.removeEventListener('scroll', onScroll); }
+    if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('mouseout', onOut);
+    else window.addEventListener('scroll', onScroll, { passive: true });
+    if (!live && location.hash === '#club') setTimeout(open, 600); // preview link: opens at once, never on the live site
+  })();
 
   /* ===== palette switcher (preview) ===== */
   (function () {
