@@ -188,11 +188,11 @@
    ]
   },
   "income_tax": {
-   "label": "מדרגות מס הכנסה מיגיעה אישית (2026)",
+   "label": "מדרגות מס הכנסה מיגיעה אישית (2026 ו-2027)",
    "value": "[[84120, .10], [120720, .14], [228000, .20], [301200, .31], [560280, .35], [721560, .47], [Infinity, .50]]",
    "published": "2026-03-31",
-   "next": "2027-01-01",
-   "source": "רשות המסים; אימות ב-docs/seo/fact-checks/מדריך-מסים-לעצמאי-2026.json",
+   "next": "2028-01-01",
+   "source": "סעיף 120ב לפקודה מקפיא את ההצמדה עד סוף 2027; https://www.bizportal.co.il/israel_economy/news/article/20055929 (31.12.2026), https://www.biroclick.co.il/articles/tax-brackets-2027 (25.12.2026)",
    "places": [
     [
      "assets/site.js",
@@ -204,8 +204,8 @@
    "label": "נקודת זיכוי, שווי שנתי בש\"ח",
    "value": "2904",
    "published": "2026-01-01",
-   "next": "2027-01-01",
-   "source": "רשות המסים",
+   "next": "2028-01-01",
+   "source": "סעיף 120ב לפקודה מקפיא את ההצמדה עד סוף 2027; https://www.bizportal.co.il/israel_economy/news/article/20055929 (31.12.2026), https://www.biroclick.co.il/articles/tax-brackets-2027 (25.12.2026)",
    "places": [
     [
      "assets/site.js",
