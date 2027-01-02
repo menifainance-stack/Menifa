@@ -1,36 +1,36 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "strategy": "mobile",
  "source": "lighthouse",
  "pages": [
   {
    "page": "https://menifa.org/",
    "score": 82,
-   "lcp": 2217.0,
-   "fcp": 1081.0,
-   "tbt": 122.0,
+   "lcp": 2359.0,
+   "fcp": 1137.0,
+   "tbt": 98,
    "cls": 0.308,
-   "si": 1294.0,
+   "si": 1317.0,
    "top_opportunities": [
     "cache-insight",
-    "render-blocking-insight",
-    "image-delivery-insight"
+    "unused-css-rules",
+    "unminified-javascript"
    ],
    "field": "",
    "runs": [
-    70,
+    78,
     82,
-    84
+    83
    ]
   },
   {
    "page": "https://menifa.org/kama-ole-yoetz-mashkantaot.html",
    "score": 94,
-   "lcp": 1330.0,
-   "fcp": 1330.0,
-   "tbt": 22,
-   "cls": 0.15,
-   "si": 1330.0,
+   "lcp": 1518.0,
+   "fcp": 1518.0,
+   "tbt": 92.0,
+   "cls": 0.13,
+   "si": 1518.0,
    "top_opportunities": [
     "render-blocking-insight",
     "cache-insight",
@@ -40,57 +40,54 @@
   },
   {
    "page": "https://menifa.org/calculators.html",
-   "score": 90,
-   "lcp": 1612.0,
-   "fcp": 1612.0,
-   "tbt": 216.0,
-   "cls": 0.14,
-   "si": 1612.0,
+   "score": 93,
+   "lcp": 1415.0,
+   "fcp": 1415.0,
+   "tbt": 76,
+   "cls": 0.16,
+   "si": 1415.0,
    "top_opportunities": [
     "render-blocking-insight",
-    "mainthread-work-breakdown",
-    "long-tasks"
+    "cache-insight"
    ],
    "field": ""
   },
   {
    "page": "https://menifa.org/blog/הלוואת-גישור-לקניית-דירה.html",
-   "score": 90,
-   "lcp": 1422.0,
-   "fcp": 1422.0,
-   "tbt": 56.0,
-   "cls": 0.202,
-   "si": 1422.0,
+   "score": 89,
+   "lcp": 1177.0,
+   "fcp": 1177.0,
+   "tbt": 9,
+   "cls": 0.223,
+   "si": 1177.0,
    "top_opportunities": [
     "render-blocking-insight",
-    "cache-insight",
-    "unused-javascript"
+    "cache-insight"
    ],
    "field": ""
   },
   {
    "page": "https://menifa.org/blog/ריבית-משכנתא-היום.html",
-   "score": 93,
-   "lcp": 1305.0,
-   "fcp": 1305.0,
-   "tbt": 21,
-   "cls": 0.163,
-   "si": 1305.0,
+   "score": 94,
+   "lcp": 1329.0,
+   "fcp": 1329.0,
+   "tbt": 80,
+   "cls": 0.143,
+   "si": 1329.0,
    "top_opportunities": [
     "render-blocking-insight",
-    "cache-insight",
-    "unused-javascript"
+    "cache-insight"
    ],
    "field": ""
   },
   {
    "page": "https://menifa.org/yoetz-mashkantaot-tel-aviv.html",
    "score": 88,
-   "lcp": 1282.0,
-   "fcp": 1282.0,
-   "tbt": 7,
+   "lcp": 1340.0,
+   "fcp": 1340.0,
+   "tbt": 6,
    "cls": 0.244,
-   "si": 1282.0,
+   "si": 1340.0,
    "top_opportunities": [
     "render-blocking-insight",
     "cache-insight",
