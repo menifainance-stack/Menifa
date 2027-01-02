@@ -461,7 +461,7 @@
     consentBox.type = "checkbox";
     consentBox.name = "consent";
     var consentText = document.createElement("span");
-    consentText.appendChild(document.createTextNode("אני מאשר/ת שמניפה פיננסית תחזור אליי בטלפון או בוואטסאפ בנוגע לפנייה, ושקראתי את "));
+    consentText.appendChild(document.createTextNode("אני מאשר/ת שמניפה פיננסית תחזור אליי בטלפון או בוואטסאפ בנוגע לפנייה, שפרטי הפנייה יועברו גם לסוכנות הביטוח של אלי יעיש, שעובדת איתנו, לבדיקת ביטוח המשכנתא, ושקראתי את "));
     var privacy = document.createElement("a");
     privacy.href = "https://menifa.org/privacy.html";
     privacy.target = "_blank";
