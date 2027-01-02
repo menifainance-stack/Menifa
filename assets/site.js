@@ -935,13 +935,27 @@
       });
     }
 
-    /* Exit pop-up. Not on campaign, legal, thank-you or club pages, and not for someone who started a lead form. */
-    var p = location.pathname;
-    if (/^\/(lp|q|g|studio)\//.test(p) || /\/(todah|moadon|hasara|privacy|terms|cookies|accessibility|contact|bdikat-tik)(\.html)?$/.test(p) || $('form[data-club]')) return;
-    var s = (!live && location.hash === '#club') ? {} : store.get(KEY) || {};
+    var p = location.pathname, s = (!live && location.hash === '#club') ? {} : store.get(KEY) || {}, clubPage = !!$('form[data-club]');
+
+    /* Every blog article ends with the sign-up form, after the lead card. Built here so the consent wording has one source. */
+    var art = /^\/blog\//.test(p) && !clubPage && !s.joined && $('article.prose');
+    if (art) {
+      var end = document.createElement('section');
+      end.className = 'card club-end'; end.setAttribute('aria-labelledby', 'club-end-t');
+      end.innerHTML = '<h2 id="club-end-t">רוצים להישאר מעודכנים?</h2>' +
+        '<p>פעם בשבוע, מייל קצר אחד מתמיר גרמה: מה קרה במשכנתאות, בנדל"ן ובקרנות הפנסיה והגמל, ומה זה אומר על הכסף שלכם. ללא עלות.</p>' +
+        '<form class="club-form" data-club="article" novalidate><label for="club-a">המייל שלכם</label><input id="club-a" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>' +
+        '<label class="club-ck"><input name="consent" type="checkbox" required><span>' + CONSENT + ' <a href="/privacy.html">מדיניות הפרטיות</a></span></label>' +
+        '<p class="form-err" role="alert"></p><button class="btn btn-a" type="submit">אני רוצה להצטרף</button></form>' +
+        '<p class="club-ok" hidden tabindex="-1" role="status"><b>נרשמתם.</b> בדקות הקרובות יגיע אליכם מייל אישור. אם הוא לא מופיע, בדקו בתיקיית קידומי המכירות או הספאם.</p>';
+      art.appendChild(end); bind($('form', end));
+    }
+
+    /* Exit pop-up. Not on campaign, legal, thank-you or club pages, and not for someone who started a lead or club form. */
+    if (/^\/(lp|q|g|studio)\//.test(p) || /\/(todah|moadon|hasara|privacy|terms|cookies|accessibility|contact|bdikat-tik)(\.html)?$/.test(p) || clubPage) return;
     if (s.joined || (s.shown && Date.now() - s.shown < 30 * DAY)) return;
     var t0 = Date.now(), busy = false, box = null, back = null, deepest = 0, trail = [];
-    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('form[data-lead]')) busy = true; });
+    document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('form[data-lead], form[data-club]')) busy = true; });
     function close() {
       if (!box) return;
       document.body.removeChild(box); box = null;

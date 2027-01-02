@@ -875,6 +875,9 @@ body{font-weight:400}
 .club-ck a{color:inherit}
 .club-form .form-err:empty{display:none}
 .club-pop .form-err{color:#a3231c}
+.club-end{margin:36px 0 0;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.prose .card.club-end h2{margin:0;padding:0;font-size:1.5rem}.prose .card.club-end p{margin:0}
+.club-end .btn{align-self:flex-start}
 .club-no{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){.club-pop{align-items:flex-end;padding:0}.club-pop .modal-box{max-width:none;max-height:85vh;border-radius:18px 18px 0 0;padding:20px 18px calc(12px + env(safe-area-inset-bottom,0px))}.club-pop h2{font-size:1.35rem}.club-pop p{font-size:.95rem}}
 /* ---------- refinance offer (31.12.2026): home page + mihzur-mashkanta. Tokens only, so every palette re-colours it ---------- */
